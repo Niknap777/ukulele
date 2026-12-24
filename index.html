@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdJIFZe57Z2lGNo0akzfUVwtjvWVC+PrA1vt2V7Y59I=' 'sha256-n2c4xD1SPpwoABzVXbaMpIQzAsRdX5hD+BaVKejTBws=' 'sha256-qKlxe0w8NPsR/vRKC5Gnjg/JjpvPcSpz8eOnjlHUQtk=' 'sha256-b3RXP02XBDcKxwS7idoTJk7nJ9MkOtTeTf2XYBbwOpI=' 'sha256-mZXjpNoJWMIHtg51U1VQffYoysDENx7/z0iUA1HcgQI='; style-src-elem 'sha256-jFgML82eBSTCAgccfWKANF07BG9xxBFJBDqgZv9zBfA=' 'sha256-HsBaQxudIhzkIGquLzQ7sdVjqZMRuIKvgQ4CBgQoU2I='; style-src-attr 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdJIFZe57Z2lGNo0akzfUVwtjvWVC+PrA1vt2V7Y59I=' 'sha256-n2c4xD1SPpwoABzVXbaMpIQzAsRdX5hD+BaVKejTBws=' 'sha256-qKlxe0w8NPsR/vRKC5Gnjg/JjpvPcSpz8eOnjlHUQtk=' 'sha256-b3RXP02XBDcKxwS7idoTJk7nJ9MkOtTeTf2XYBbwOpI=' 'sha256-7UaEDXVmtvfvsv0n8I7Ou6StI64c3DWWxTjs7kVw5Tc='; style-src-elem 'sha256-jzv8caHwDDcbJ7t4ZoE8/YFa4drbrQd1Ju2D6S0aanM=' 'sha256-wyGmjok3WeFg4QdH1lRUBDKKvdL1JLw4XXjZXaSG/lY='; style-src-attr 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Укулеле: вчуся грати</title>
 <meta name="description" content="Уроки гри на укулеле, які слухають і підказують. Є тюнер, акорди й пісні.">
 <meta name="theme-color" content="#fdf1e3">
@@ -115,6 +115,8 @@ main.full{display:flex;flex-direction:column;padding:0;overflow:hidden}
 .info .body{justify-content:center;gap:22px}.info .scene{flex:0 1 270px}
 .lead{margin:0;font-size:20px;line-height:1.4;text-wrap:pretty}
 .info .tools button{flex-direction:row;gap:10px;font-size:16px;min-height:52px}
+
+#nv{margin:0;font-size:16px;line-height:1.35;color:var(--bad);font-weight:600}#nv:empty{display:none}
 
 /* стрілки */
 .arrows{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;height:calc(88px + env(safe-area-inset-bottom));padding:0 18px env(safe-area-inset-bottom)}
@@ -274,7 +276,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
 .scene,.side{display:contents}
 .stage{--bg:#143f38;--card:#215449;--ink:#fff;--soft:#c4d8cf;--line:#3a6b5f;--good:#8be0b8;--good-bg:#1b5140;--bad:#ffbd98;--bad-bg:#54361f;--mark:#ffcf90;--t0:#ff9f3d;--t1:#ff6f5a;--t2:#5fb9ea;--t3:#5ccb8f;color:var(--ink);background-color:var(--bg);grid-column:1;grid-row:1/-1;align-self:center;height:100%;max-height:640px;width:100%;border-radius:40px;padding:26px 28px 22px;gap:14px;box-shadow:0 12px 30px rgba(20,63,56,.2)}
 :root[data-theme=dark] .stage{--bg:#19483f}
-.score,.tabwrap,.beats,.say,.tools,.lead{grid-column:2;min-width:0}.score{grid-row:2}.tabwrap,.beats{grid-row:3}.say,.lead{grid-row:4}.tools{grid-row:5}
+.score,.tabwrap,.beats,.say,.tools,.lead{grid-column:2;min-width:0}.score{grid-row:2}.tabwrap,.beats{grid-row:3}.say,.lead{grid-row:4}.tools{grid-row:5}#nv{grid-column:2;grid-row:6;align-self:start;font-size:18px}
 #what{font-size:28px}
 .score{gap:18px}.score b{font-size:32px;min-width:98px}.score small{font-size:18px}.rail{height:38px}.rail i::before{width:15px;height:15px}
 .say{min-height:140px;font-size:22px;padding:20px 26px;gap:18px;border-radius:28px}.say>.ic{width:32px;height:32px;padding:16px}
@@ -1478,11 +1480,13 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     again = () => lessonDone(l);
     if (first('done ' + l.id)) Voice.say(n ? `Молодець! Урок пройдено. Далі: ${n.title}.` : 'Молодець! Усі уроки пройдено, далі на тебе чекають пісні.');
   }
+  // кнопка голосу не має мовчати без пояснення
+  const whyMute = () => !S.settings.voice ? 'Голосові підказки вимкнено. Увімкни їх в «Опціях».' : Voice.status() === 'missing' ? voiceText() : '';
   const explain = (step, o) => { if (o.drill ? !o.returning && first(o.key) : first(o.key)) Voice.say(`${step.title}. ${step.text}`); };
   function infoStep(raw, o) {
     const step = { ...raw, text: hand(raw.text) };
-    screen(`<section class="lesson info">${topBar(step.title)}<div class="body"><div class="scene"><div class="stage"><div class="pic"><div id="art">${ART[step.art]()}</div></div></div></div><div class="side"><p class="lead">${step.text}</p><div class="tools">${tool('say', 'talk', 'Прочитати вголос')}</div></div></div>${EDGES}${arrowBar(o.pos, true)}</section>`, { bar: false, onBack: o.exit, full: true, arrows: o });
-    view.onclick = e => { const a = e.target.closest('button')?.dataset.a; if (a === 'say') Voice.say(step.text); else if (a === 'exit') o.exit(); };
+    screen(`<section class="lesson info">${topBar(step.title)}<div class="body"><div class="scene"><div class="stage"><div class="pic"><div id="art">${ART[step.art]()}</div></div></div></div><div class="side"><p class="lead">${step.text}</p><div class="tools">${tool('say', 'talk', 'Прочитати вголос')}</div><p class="novoice" id="nv" role="status"></p></div></div>${EDGES}${arrowBar(o.pos, true)}</section>`, { bar: false, onBack: o.exit, full: true, arrows: o });
+    view.onclick = e => { const a = e.target.closest('button')?.dataset.a; if (a === 'say') { $('#nv').textContent = whyMute(); Voice.say(step.text); } else if (a === 'exit') o.exit(); };
     explain(step, o);
   }
 
