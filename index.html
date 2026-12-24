@@ -3,126 +3,141 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdJIFZe57Z2lGNo0akzfUVwtjvWVC+PrA1vt2V7Y59I=' 'sha256-n2c4xD1SPpwoABzVXbaMpIQzAsRdX5hD+BaVKejTBws=' 'sha256-B22yR2cz1tG6tn9gEDCgczxMQSlFXkmNFPRyBirfCos=' 'sha256-b3RXP02XBDcKxwS7idoTJk7nJ9MkOtTeTf2XYBbwOpI=' 'sha256-S9e7N3oz/SXm9XVwgsoap0kHGSemEPZglDh/uKW+mQo='; style-src-elem 'sha256-lybKml+1Q4CR1+GvzhTS4kCIjnHQKoVWJ4538I7KmOc=' 'sha256-bDIIa6UXrZ241LyZW4z3v3iR/m2O68tdcnjIahFxHCw='; style-src-attr 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdJIFZe57Z2lGNo0akzfUVwtjvWVC+PrA1vt2V7Y59I=' 'sha256-n2c4xD1SPpwoABzVXbaMpIQzAsRdX5hD+BaVKejTBws=' 'sha256-B22yR2cz1tG6tn9gEDCgczxMQSlFXkmNFPRyBirfCos=' 'sha256-b3RXP02XBDcKxwS7idoTJk7nJ9MkOtTeTf2XYBbwOpI=' 'sha256-aJ803qpNJbapxGaOl13z8eIVuHYj62xG0XPWQd2rmto='; style-src-elem 'sha256-jFgML82eBSTCAgccfWKANF07BG9xxBFJBDqgZv9zBfA=' 'sha256-HsBaQxudIhzkIGquLzQ7sdVjqZMRuIKvgQ4CBgQoU2I='; style-src-attr 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Укулеле: вчуся грати</title>
 <meta name="description" content="Уроки гри на укулеле, які слухають і підказують. Є тюнер, акорди й пісні.">
-<meta name="theme-color" content="#12302f">
+<meta name="theme-color" content="#fdf1e3">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--bg:#e6f0ee;--card:#fff;--ink:#12302f;--soft:#4c6a68;--line:#c3d6d3;--acc:#c8372d;--on-acc:#fff;--good:#17734f;--good-bg:#d3efe0;--bad:#9c3412;--bad-bg:#fde5d6;
---neck:#4a2a1c;--neck2:#5b3524;--neck-ink:#fff4e8;--neck-soft:#e2c5b0;--fret:#cdbfae;
---s0:#d9822b;--s1:#c8372d;--s2:#2378a8;--s3:#2e8b57}
-@media (prefers-color-scheme:dark){:root{--bg:#0e1f1f;--card:#183030;--ink:#eaf5f2;--soft:#a5c0bc;--line:#2f4b4a;--acc:#ff7a66;--on-acc:#2b0a05;--good:#8be0b8;--good-bg:#14402f;--bad:#ffbd98;--bad-bg:#4a2415;--neck:#3a2016;--neck2:#4a2a1c;
---s0:#f0a354;--s1:#ff7a66;--s2:#63b6e4;--s3:#62c48d}}
+:root{--bg:#fdf1e3;--side:#fffaf2;--card:#fffaf3;--ink:#17222b;--soft:#5d5a57;--line:#ecd9c0;--good:#17734f;--good-bg:#d3efe0;--bad:#9c3412;--bad-bg:#fde0cc;
+--chip:#f8eadb;--wave:#fde3c4;--wave2:#fbd3a3;--note:#f8cf9c;--now1:#ffdca6;--now2:#fdca86;--nowchip:#ffe9c9;--nowink:#17222b;--navon:#143f38;--navink:#fff;--icon:#143f38;--mark:#b4500a;--sh:0 5px 16px rgba(120,72,20,.1);
+--neck:#4c2714;--neck2:#6a391c;--neck-ink:#fff4e8;--neck-soft:#e2c5b0;--fret:#cdbda6;--nut:#e8cfa8;--cta:linear-gradient(#ffbf5c,#ff9a2c);--on-cta:#241203;
+--s0:#ff9f3d;--s1:#ff6f5a;--s2:#5fb9ea;--s3:#5ccb8f;--t0:#d9822b;--t1:#c8372d;--t2:#2378a8;--t3:#2e8b57}
+:root[data-theme=dark]{--bg:#0f1f1d;--side:#142a27;--card:#1a3430;--ink:#f6eee2;--soft:#b9c6bf;--line:#2d4d45;--good:#8be0b8;--good-bg:#14402f;--bad:#ffbd98;--bad-bg:#4a2f1a;
+--chip:#24433d;--wave:#1a3732;--wave2:#21463f;--note:#24473f;--now1:#ffd296;--now2:#f6b765;--nowchip:#ffe6c2;--nowink:#2b1604;--navon:#ffcf90;--navink:#2b1604;--icon:#9fd0bf;--mark:#ffcf90;--sh:0 5px 16px rgba(0,0,0,.28);
+--t0:#ff9f3d;--t1:#ff6f5a;--t2:#5fb9ea;--t3:#5ccb8f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{height:100%}
+html{height:100%;color-scheme:light}html[data-theme=dark]{color-scheme:dark}
 body{margin:0;height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,Roboto,sans-serif;user-select:none;-webkit-user-select:none}
-main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;outline:none;padding:16px 16px 28px}
+main{position:relative;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;outline:none;padding:16px 16px 28px}
 main>*{max-width:560px;margin-inline:auto}
-h1{font-size:30px;line-height:1.12;font-weight:800;letter-spacing:-.02em;margin:4px auto 6px}
+h1{font-size:30px;line-height:1.12;font-weight:800;letter-spacing:-.01em;margin:4px auto 6px}
 h2{font-size:20px;font-weight:750;margin:26px auto 10px}
 p{margin:0 0 12px}.soft{color:var(--soft)}
 [hidden]{display:none!important}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:48px;padding:0 16px;border-radius:14px}
-button:focus-visible,input:focus-visible,select:focus-visible,.tabwrap:focus-visible{outline:3px solid var(--s2);outline-offset:2px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:48px;padding:0 16px;border-radius:18px}
+button:focus-visible,input:focus-visible,select:focus-visible,.tabwrap:focus-visible{outline:3px solid #2378a8;outline-offset:2px}
 .btn{background:var(--card);border:1.5px solid var(--line);font-weight:650}
-.main{background:#ffd9a8;color:#4a1d05;font-weight:750;min-height:64px;width:100%;font-size:19px;line-height:1.2;padding:8px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left}
-.main small{display:block;font-size:14px;font-weight:650}
-.btn:active,.main:active,.ar:active,.redo:active,.fret:active .dot{transform:scale(.95)}
+.main{background:var(--cta);color:var(--on-cta);font-weight:800;min-height:68px;width:100%;font-size:20px;line-height:1.15;padding:9px 11px 9px 20px;border-radius:26px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;box-shadow:0 7px 16px rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.35)}
+.main small{display:block;font-size:15px;font-weight:600}
+.main>.ic{box-sizing:content-box;padding:12px;border-radius:50%;background:#ffdca6}
+.btn:active,.main:active,.ar:active,.redo:active,.round:active,.fret:active .dot{transform:scale(.95)}
 svg{display:block}
-.ic,nav svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic,nav svg.i{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.round{flex:none;display:grid;place-items:center;width:48px;height:48px;padding:0;border-radius:50%;background:var(--card);box-shadow:var(--sh)}
+.logo{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
+.defs{position:absolute;width:0;height:0}
 
 /* розділи */
-nav{flex:none;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;min-height:64px;padding:6px 0;border-radius:0;font-size:13px;font-weight:650;color:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-nav button svg{box-sizing:content-box;padding:3px 14px;border-radius:15px}
-nav button[aria-current]{color:var(--ink);font-weight:750}nav button[aria-current] svg{background:#ffd9a8;color:#4a1d05}
+nav{position:relative;z-index:1;flex:none;display:flex;background:var(--side);border-radius:24px 24px 0 0;padding:4px 6px env(safe-area-inset-bottom);box-shadow:0 -4px 16px rgba(120,72,20,.1)}
+nav button{flex:1;min-height:66px;padding:4px 0 6px;font-size:13px;font-weight:650;color:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+nav button svg.i{box-sizing:content-box;padding:5px 15px;border-radius:17px;color:var(--icon)}
+nav button[aria-current]{color:var(--ink);font-weight:750}nav button[aria-current] svg.i{background:var(--navon);color:var(--navink)}
+nav .logo,.motto,.notes{display:none}
 
-/* темна сцена: власні світлі відтінки, однакові в обох темах */
-.dark,.tn,.lesson{--bg:#12302f;--card:#1d4140;--ink:#eaf5f2;--soft:#a5c0bc;--line:#35605d;--acc:#ff7a66;--on-acc:#2b0a05;--good:#8be0b8;--good-bg:#1b5140;--s0:#f0a354;--s1:#ff7a66;--s2:#63b6e4;--s3:#62c48d;--bad:#ffbd98;--bad-bg:#54361f;
-color:var(--ink);background-color:var(--bg);background-image:linear-gradient(rgba(165,192,188,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(165,192,188,.07) 1px,transparent 1px);background-size:26px 26px;background-position:50% 0}
+/* зелена сцена: світлі відтінки, однакові в обох темах */
+.dark{--bg:#143f38;--card:#215449;--ink:#fff;--soft:#c4d8cf;--line:#3a6b5f;--good:#8be0b8;--good-bg:#1b5140;--bad:#ffbd98;--bad-bg:#54361f;--mark:#ffcf90;--t0:#ff9f3d;--t1:#ff6f5a;--t2:#5fb9ea;--t3:#5ccb8f;color:var(--ink);background-color:var(--bg)}
+:root[data-theme=dark] .dark{--bg:#19483f}
 main.full{display:flex;flex-direction:column;padding:0;overflow:hidden}
-.tn,.lesson{flex:1;min-height:0;width:100%;max-width:none;display:flex;flex-direction:column}
+.tn,.lesson{position:relative;flex:1;min-height:0;width:100%;max-width:none;display:flex;flex-direction:column}
 
 /* головний екран */
-.hero{position:relative;overflow:hidden;border-radius:22px;padding:20px 18px 18px;min-height:216px;display:flex;flex-direction:column;align-items:flex-start}
-.hero>:not(.hero-art){position:relative}
-.hero h1{margin:0 0 10px;max-width:215px;font-size:27px}
-.hero-art{position:absolute;right:-62px;top:-12px;width:232px;transform:rotate(14deg)}
-.hero .str[data-w="0"],.trophy .str[data-w="0"]{stroke:var(--s0)}.hero .str[data-w="1"],.trophy .str[data-w="1"]{stroke:var(--s1)}.hero .str[data-w="2"],.trophy .str[data-w="2"]{stroke:var(--s2)}.hero .str[data-w="3"],.trophy .str[data-w="3"]{stroke:var(--s3)}
-.today{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;font-size:16px;font-weight:600}.today span{display:flex;align-items:center;gap:8px}.today .ic{width:20px;height:20px;color:var(--soft)}
+.hometop{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:20px 18px 18px;min-height:256px;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 10px 26px rgba(20,63,56,.2)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:#2a5a50;opacity:.5}.hero::before{width:150px;height:170px;left:-76px;top:96px}.hero::after{display:none}
+.hero>:not(.hero-art){position:relative;z-index:1}
+.hero h1{margin:0 0 10px;max-width:178px;font-size:28px}
+.hero-art{position:absolute;right:-46px;top:-6px;width:216px;transform:rotate(12deg)}
+.str{fill:none;stroke:#fff1dc;stroke-width:2.6;stroke-linecap:round}.str.on{stroke-width:5}
+.trophy .str[data-w="0"],.tn .str[data-w="0"]{stroke:var(--s0)}.trophy .str[data-w="1"],.tn .str[data-w="1"]{stroke:var(--s1)}.trophy .str[data-w="2"],.tn .str[data-w="2"]{stroke:var(--s2)}.trophy .str[data-w="3"],.tn .str[data-w="3"]{stroke:var(--s3)}
+.today{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;font-size:16px;font-weight:600}.today span{display:flex;align-items:center;gap:8px}.today .ic{width:22px;height:22px;color:var(--soft)}
 .hero .main{margin-top:auto}
-.ghost{width:100%;margin-top:10px;padding:8px 18px;background:var(--card);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;line-height:1.25}.ghost .ic{flex:none}.ghost b,.ghost small{display:block}.ghost small{color:var(--soft);font-size:14.5px}
-/* гриф: кожен урок це лад, а крапки йдуть струнами */
-.neck{--s0:#f0a354;--s1:#ff7a66;--s2:#63b6e4;--s3:#62c48d;position:relative;background:linear-gradient(90deg,var(--neck),var(--neck2) 45%,var(--neck));border-radius:10px;margin-top:16px;border-top:12px solid #f3ead9;overflow:hidden}
-.neck::before{content:"";position:absolute;inset:0 auto 0 28px;width:76px;pointer-events:none;background:linear-gradient(var(--s0) 0 0) 0 0/3px 100% no-repeat,linear-gradient(var(--s1) 0 0) 24px 0/4px 100% no-repeat,linear-gradient(var(--s2) 0 0) 49px 0/3px 100% no-repeat,linear-gradient(var(--s3) 0 0) 73px 0/3px 100% no-repeat;opacity:.75}
-.fret{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:88px;padding:10px 14px 10px 0;text-align:left;border-radius:0;border-bottom:4px solid var(--fret);color:var(--neck-ink)}
-.fret:last-child{border-bottom:0}
-.fret:focus-visible{outline-offset:-5px;outline-color:#ffd9a8}
-.lane{flex:none;position:relative;width:124px;height:46px}
-.dot{position:absolute;left:calc(29.5px + var(--n)*24.4px);top:0;margin-left:-23px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:800;background:#2c170e;border:2.5px solid var(--neck-soft);color:var(--neck-ink)}
-.dot .ic{stroke-width:3.2}
-.fret.done .dot{background:#bfe8d2;border-color:#bfe8d2;color:#0f4a33}.fret.next .dot{background:#ffd9a8;border-color:#fff;color:#4a1d05}
-.fret.next .dot::after,.ar.lit::before{content:"";position:absolute;inset:-3px;border-radius:50%;border:4px solid #ffd9a8;animation:halo 1.8s ease-out infinite}
-.fret b{display:block;font-size:18px;line-height:1.2}.fret small{display:block;font-size:15px;line-height:1.3;color:var(--neck-soft)}
-.fret em{display:block;margin-top:3px;font-style:normal;font-size:14.5px;font-weight:700;color:#bfe8d2}.fret.next em{color:#ffd9a8}
+.ghost{width:100%;margin-top:10px;padding:8px 18px;border-radius:22px;background:var(--card);display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;line-height:1.25}.ghost b,.ghost small{display:block}.ghost small{color:var(--soft);font-size:14.5px}
+/* гриф: кожен урок це лад, номери йдуть струнами, а поруч картка */
+.neck{--fw:104px;--d:40px;margin-top:16px}
+.fret{display:grid;grid-template-columns:var(--fw) minmax(0,1fr);width:100%;min-height:86px;padding:0;border-radius:18px;text-align:left}
+.fret:focus-visible{outline-offset:-2px}
+.lane{position:relative;overflow:hidden;border-bottom:4px solid var(--fret);background:linear-gradient(var(--s0) 0 0) 23% 0/4px 100% no-repeat,linear-gradient(var(--s1) 0 0) 41% 0/4px 100% no-repeat,linear-gradient(var(--s2) 0 0) 59% 0/4px 100% no-repeat,linear-gradient(var(--s3) 0 0) 77% 0/4px 100% no-repeat,repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 1px,transparent 1px 5px,rgba(255,220,180,.05) 5px 6px,transparent 6px 11px),linear-gradient(90deg,#4c2714,#74401f 30%,#6a391c 65%,#472412)}
+.fret:first-child .lane{border-radius:14px 14px 0 0;border-top:10px solid var(--nut)}.fret:last-child .lane{border-radius:0 0 14px 14px;border-bottom:0}
+/* 23, 41, 59, 77 відсотків: центри струн; background-position рахує від вільного місця, тож зсув до 2px непомітний */
+.dot{position:absolute;left:calc(23% + var(--n)*18%);top:50%;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:800;background:#21110a;border:3px solid #ffe2b8;color:#fff6e9;box-shadow:0 3px 6px rgba(0,0,0,.4)}
+.dot .ic{width:21px;height:21px;stroke-width:3.4}
+.fret.done .dot{background:#1c7a55;border-color:#c9f0dc;color:#fff}.fret.next .dot{background:#fff1da;border-color:#fff;color:#21110a}
+.fret.next .dot::after,.ar.lit::before{content:"";position:absolute;inset:-3px;border-radius:50%;border:4px solid #ffc873;animation:halo 1.8s ease-out infinite}
+.lc{margin:0 0 9px 9px;border-radius:18px;padding:8px 10px 8px 15px;background:var(--card);box-shadow:var(--sh);display:flex;align-items:center;gap:10px}
+.txt{flex:1;min-width:0}
+.lc b{display:block;font-size:17.5px;font-weight:750;line-height:1.2}.lc small{display:block;font-size:14.5px;line-height:1.25;color:var(--soft)}
+.lc em{display:block;font-style:normal;font-size:14px;font-weight:700;line-height:1.25;color:var(--good)}
+.fret.next .lc{background:linear-gradient(100deg,var(--now1),var(--now2));color:var(--nowink)}.fret.next small,.fret.next em{color:inherit}
+.gox{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--chip)}.gox .ic{width:19px;height:19px;stroke-width:3}.fret.next .gox{background:var(--nowchip)}
 
-/* урок: заголовок, малюнок, підказка, планка зі стрілками */
-.top{flex:none;display:flex;align-items:center;gap:6px;min-height:64px;padding:4px 6px}
-.top h1{flex:1;margin:0;font-size:19px;line-height:1.15;text-align:center;letter-spacing:-.01em}
-.top>button,.ear{flex:none;width:68px;min-height:54px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:600;line-height:1.2;color:var(--soft)}
-.top>button:first-child{color:var(--ink)}
-.earic{position:relative;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--card)}
-.earic .ic{position:relative;width:21px;height:21px}.earic i{position:absolute;inset:0;border-radius:50%;background:var(--good);opacity:0}
+/* урок: заголовок, малюнок, підказка, стрілки */
+.top{flex:none;display:flex;align-items:center;gap:6px;min-height:72px;padding:10px 14px 4px}
+.top h1{flex:1;margin:0;font-size:20px;line-height:1.15;text-align:center}
+.ear{flex:none;width:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.5px;font-weight:650;line-height:1.15;color:var(--soft)}
+.top>.round{margin-right:10px}
+.earic{position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--card);box-shadow:var(--sh)}
+.earic .ic{position:relative;width:22px;height:22px}.earic i{position:absolute;inset:0;border-radius:50%;background:var(--good);opacity:0}
 .ear .slash{display:none}.ear[data-e=off] .slash{display:inline}
-.ear[data-e=on]{color:var(--good)}.ear[data-e=on] .earic i{opacity:.35}.ear[data-e=off]{color:var(--bad)}.ear[data-e=wait] .earic{background:none;border:2px dashed var(--soft)}
-.body{position:relative;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:10px;padding:0 14px 12px}
-.scene{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.ear[data-e=on]{color:var(--good)}.ear[data-e=on] .earic i{opacity:.35}.ear[data-e=off]{color:var(--bad)}.ear[data-e=wait] .earic{background:none;box-shadow:none;border:2px dashed var(--soft)}
+.body{position:relative;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:12px;padding:4px 16px 12px}
+.scene,.stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
 #what{flex:none;margin:0;font-size:21px;line-height:1.2;font-weight:800;text-align:center}
 .pic{flex:1;min-height:110px;position:relative}
 #art,#fx{position:absolute;inset:0}#fx{pointer-events:none}
 .pic svg{width:100%;height:100%}#art svg svg{width:150px;height:188px}#fx svg{overflow:visible}
 .tabwrap{flex:none;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-behavior:smooth;padding:4px 0;border-radius:10px;touch-action:pan-x}.tabwrap::-webkit-scrollbar{display:none}
 .tabwrap>svg{margin-inline:auto}
-.ribbon{display:flex;gap:8px;width:max-content;min-width:100%;justify-content:center;padding:2px}
-.ribbon span{position:relative;flex:none;width:58px;height:50px;border-radius:12px;display:grid;place-items:center;font-size:21px;font-weight:800;background:var(--card);border:2px solid var(--line)}
-.ribbon .cur{background:#ffd9a8;border-color:#fff;color:#4a1d05}.ribbon .was{color:var(--good);border-color:var(--good);padding-right:17px;font-size:18px}
-.ribbon .ic{position:absolute;right:4px;width:17px;height:17px;stroke-width:3.4}
-.side{flex:none;display:flex;flex-direction:column;gap:10px}
-.say{border-radius:16px;padding:10px 14px;min-height:104px;background:var(--card);border:1.5px solid var(--line);font-weight:600;font-size:17px;line-height:1.32;display:flex;align-items:center;gap:12px}
-.say>.ic{display:none;width:26px;height:26px}.say>.ic:nth-of-type(1){display:block;color:var(--soft)}
-.say.good>.ic,.say.bad>.ic{display:none}.say.good>.ic:nth-of-type(2),.say.bad>.ic:nth-of-type(3){display:block;color:inherit}
-.say.good>.ic{stroke-width:3.2}
-.say.good{background:var(--good-bg);border-color:transparent;color:var(--good)}.say.bad{background:var(--bad-bg);border-color:transparent;color:var(--bad)}
-.tools{display:flex;gap:8px}
-.tools button{flex:1;min-height:56px;padding:5px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:14.5px;font-weight:650;line-height:1.2;background:var(--card);border:1.5px solid var(--line)}
-.tools .go{flex:2;background:#ffd9a8;color:#4a1d05;border-color:#ffd9a8;font-size:16px;font-weight:750}.tools button:disabled{opacity:.6;cursor:default}
+.ribbon{display:flex;gap:10px;width:max-content;min-width:100%;justify-content:center;padding:2px 4px 8px}
+.ribbon span{position:relative;flex:none;width:56px;height:54px;border-radius:17px;display:grid;place-items:center;font-size:21px;font-weight:800;background:var(--card);box-shadow:var(--sh)}
+.ribbon .cur{background:var(--cta);color:var(--on-cta)}.ribbon .was{background:#1c7a55;color:#fff;padding-right:17px;font-size:18px}
+.ribbon .ic{position:absolute;right:5px;width:16px;height:16px;stroke-width:3.4}
+.side{flex:none;display:flex;flex-direction:column;gap:12px}
+.say{border-radius:24px;padding:12px 16px;min-height:96px;background:var(--card);box-shadow:var(--sh);font-weight:600;font-size:17px;line-height:1.32;display:flex;align-items:center;gap:14px}
+.say>.ic{display:none;box-sizing:content-box;padding:12px;border-radius:50%;background:#ffdca6;color:#4a2408}.say>.ic:nth-of-type(1){display:block}
+.say.good>.ic,.say.bad>.ic{display:none}.say.good>.ic:nth-of-type(2),.say.bad>.ic:nth-of-type(3){display:block}
+.say.good>.ic{stroke-width:3.2;background:#1c7a55;color:#fff}
+.say.good{background:var(--good-bg);color:var(--good)}.say.bad{background:var(--bad-bg);color:var(--bad)}
+.tools{display:flex;gap:10px}
+.tools button{flex:1;min-height:60px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14.5px;font-weight:700;line-height:1.2;background:var(--card);box-shadow:var(--sh)}
+.tools .ic{color:var(--icon)}.tools .go{flex:2;background:var(--cta);color:var(--on-cta);font-size:16px;font-weight:800}.tools .go .ic{color:inherit}.tools button:disabled{opacity:.6;cursor:default}
 .info .body{justify-content:center;gap:22px}.info .scene{flex:0 1 270px}
 .lead{margin:0;font-size:20px;line-height:1.4;text-wrap:pretty}
 .info .tools button{flex-direction:row;gap:10px;font-size:16px;min-height:52px}
 
-/* планка зі стрілками: шматок грифа */
-.arrows{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;height:calc(92px + env(safe-area-inset-bottom));padding:0 14px env(safe-area-inset-bottom);background:linear-gradient(var(--neck2),var(--neck));border-top:6px solid #f3ead9;color:var(--neck-ink)}
-.ar{position:relative;flex:none;width:72px;height:72px;padding:0;border-radius:50%;display:grid;place-items:center;background:#2c170e;border:2.5px solid var(--neck-soft);color:var(--neck-ink)}
-.ar .ic{width:36px;height:36px;stroke-width:2.6}
-.ar.lit{background:#ffd9a8;border-color:#fff;color:#4a1d05}.ar.lit .ic{animation:lean 1.8s ease-in-out infinite}
-.ar:focus-visible,.redo:focus-visible{outline-color:#63b6e4;outline-offset:3px}
-.prog{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;font-size:16px;font-weight:700;line-height:1.2;text-align:center}
-.inlays{display:flex;align-items:center;gap:8px}.inlays i{width:10px;height:10px;border-radius:50%;border:2px solid var(--neck-soft)}.inlays .was{background:var(--neck-soft)}.inlays .cur{width:16px;height:16px;background:#ffd9a8;border-color:#fff}
+/* стрілки */
+.arrows{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;height:calc(88px + env(safe-area-inset-bottom));padding:0 18px env(safe-area-inset-bottom)}
+.ar{position:relative;flex:none;width:68px;height:68px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:var(--sh)}
+.ar .ic{width:32px;height:32px;stroke-width:2.6}
+.ar.next{background:var(--now1);color:#241203}.ar.lit{background:var(--cta)}.ar.lit .ic{animation:lean 1.8s ease-in-out infinite}
+.ar:focus-visible,.redo:focus-visible{outline-offset:3px}
+.prog{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:700;line-height:1.2;text-align:center;color:var(--soft)}
+.inlays{display:flex;align-items:center;gap:8px}.inlays i{width:9px;height:9px;border-radius:50%;border:2px solid var(--soft)}.inlays .was{background:var(--soft)}.inlays .cur{width:15px;height:15px;background:#ff9a2c;border-color:#ff9a2c}
 .won .inlays,.won .tools [data-a=redo]{display:none}
-.redo{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:240px;min-height:62px;padding:0 10px;border-radius:31px;font-size:20px;font-weight:800;background:#f3ead9;color:#4a1d05}
-.redo .ic{width:28px;height:28px;stroke-width:2.8}
+.redo{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:240px;min-height:60px;padding:0 10px;border-radius:30px;font-size:20px;font-weight:800;background:var(--navon);color:var(--navink)}
+.redo .ic{width:27px;height:27px;stroke-width:2.8}
 
 /* бали відпрацювання: десять ладів, що засвічуються */
 .score{flex:none;display:flex;align-items:center;gap:12px}
-.score b{flex:none;min-width:74px;text-align:right;font-size:22px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}.score small{font-size:15px;font-weight:650;color:var(--soft)}
-.rail{flex:1;display:flex;height:34px;border-radius:6px;background:linear-gradient(var(--neck2),var(--neck));border-left:6px solid #f3ead9;overflow:hidden}
-.rail i{flex:1;display:grid;place-items:center;border-right:2px solid var(--fret)}.rail i:last-child{border-right:0}
-.rail i::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--neck-soft);opacity:.75}
-.rail .on::before,.rail .half::before{opacity:1;border-color:#ffd9a8;background:#ffd9a8;box-shadow:0 0 10px rgba(255,217,168,.55)}.rail .half::before{background:linear-gradient(90deg,#ffd9a8 50%,transparent 50%);box-shadow:none}
+.score b{flex:none;min-width:74px;text-align:right;font-size:25px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}.score small{font-size:15px;font-weight:650;color:var(--soft)}
+.rail{flex:1;display:flex;gap:2px;height:32px;border-radius:10px;background:var(--neck2);border:3px solid var(--neck2);overflow:hidden}
+.rail i{flex:1;display:grid;place-items:center;background:var(--neck)}
+.rail i::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid #b98f6c}
+.rail .on{background:#ffab40}.rail .half{background:linear-gradient(90deg,#ffab40 50%,var(--neck) 50%)}
+.rail .on::before{border-color:#fff6e9;background:#fff6e9}
 .rail .new::before{animation:lamp .6s ease-out}
-@keyframes lamp{0%{transform:scale(.3)}55%{transform:scale(1.5)}100%{transform:none}}
+@keyframes lamp{0%{transform:scale(.3)}55%{transform:scale(1.6)}100%{transform:none}}
 
 /* нагорода: струна тремтить, розлітаються медіатори */
 .wave{fill:none;stroke-width:4;stroke-linecap:round;opacity:0}
@@ -152,8 +167,8 @@ main.full{display:flex;flex-direction:column;padding:0;overflow:hidden}
 .done-page .mark{animation:none}.done-page .mark circle,.done-page .mark path{animation:tick .45s ease-out backwards;animation-delay:.25s}
 .done-page [data-m="0"] *{animation-delay:.45s}.done-page [data-m="2"] *{animation-delay:.65s}.done-page [data-m="3"] *{animation-delay:.85s}
 @keyframes tick{from{opacity:0;transform:scale(.2)}70%{transform:scale(1.25)}}
-.tally{display:flex;gap:6px;margin:12px 0 2px;padding:9px 12px;border-radius:8px;background:var(--neck2);border-left:6px solid #f3ead9}
-.tally i{width:13px;height:13px;border-radius:50%;border:2px solid var(--neck-soft)}.tally .on{background:#ffd9a8;border-color:#ffd9a8}
+.tally{display:flex;gap:6px;margin:12px 0 2px;padding:9px 12px;border-radius:8px;background:var(--neck2);border-left:6px solid var(--nut)}
+.tally i{width:13px;height:13px;border-radius:50%;border:2px solid var(--neck-soft)}.tally .on{background:#ffab40;border-color:#ffab40}
 .done-page .btn{margin-top:10px}
 .picks{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .picks i{position:absolute;left:var(--x);top:-30px;width:18px;height:20px;border-radius:50% 50% 50% 50%/35% 35% 70% 70%;background:var(--c);opacity:0;animation:fall 2.8s var(--d) ease-in 2}
@@ -161,18 +176,18 @@ main.full{display:flex;flex-direction:column;padding:0;overflow:hidden}
 .pause .main{width:auto;min-width:230px;margin-top:16px}
 
 /* списки */
-.chords{--s0:#f0a354;--s1:#ff7a66;--s2:#63b6e4;--s3:#62c48d;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.chords button{background:var(--card);border:1.5px solid var(--line);padding:8px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;line-height:1.2}
+.chords{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.chords button{border-radius:20px;background:var(--card);box-shadow:var(--sh);padding:8px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;line-height:1.2}
 .chords svg:not(.ic){width:100%;max-height:128px}.chords b{display:flex;align-items:center;gap:4px;font-size:22px;font-weight:800}.chords b .ic{width:18px;height:18px;stroke-width:3.4;color:var(--good)}.chords small{font-size:14px;color:var(--soft)}
 .list{display:grid;gap:10px}
-.item{display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:92px;padding:10px 14px 10px 10px;background:var(--card);border:1.5px solid var(--line);line-height:1.3}
-.tune{--s0:#f0a354;--s1:#ff7a66;--s2:#63b6e4;--s3:#62c48d;flex:none;width:92px;border-radius:9px;background:var(--neck2);border-left:5px solid #f3ead9;overflow:hidden}
+.item{border-radius:22px;display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:92px;padding:10px 14px 10px 10px;background:var(--card);box-shadow:var(--sh);line-height:1.3}
+.tune{flex:none;width:92px;border-radius:9px;background:var(--neck2);border-left:5px solid var(--nut);overflow:hidden}
 .item b{display:block;font-size:18px;line-height:1.2;margin-bottom:3px}.item small{display:block;color:var(--soft);font-size:15px}
 .item em{display:flex;align-items:center;gap:5px;margin-top:4px;font-style:normal;font-size:15px;font-weight:700;color:var(--good)}.item em .ic{width:17px;height:17px;stroke-width:3.2}
 
 /* опції */
 .groups{display:grid;gap:14px;margin-top:14px}
-.group{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px 16px}.group h2{margin:0 0 4px}.group p{margin:12px 0;font-size:16px}#vt{font-weight:650}#vt:empty{display:none}
+.group{background:var(--card);box-shadow:var(--sh);border-radius:24px;padding:14px 16px 16px}.group h2{margin:0 0 4px}.group p{margin:12px 0;font-size:16px}#vt{font-weight:650}#vt:empty{display:none}
 .group .btn{background:var(--bg)}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
 .set{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;border-bottom:1px solid var(--line)}.set:last-child{border-bottom:0}.set label{flex:1;line-height:1.3;padding:8px 0}.set small{display:block;color:var(--soft);font-size:15px}
@@ -184,39 +199,38 @@ select{font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--
 
 /* ритм */
 .beats{flex:none;display:flex;gap:5px}
-.beats>span{flex:1;min-width:0;text-align:center}.beats b{display:grid;place-items:center;height:62px;border-radius:12px;background:var(--card);border:2px solid var(--line)}
-.beats svg{width:22px;height:32px;fill:none;stroke:#ffd9a8;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.beats .up svg{stroke:var(--ink);stroke-width:2.6}
-.beats .rest b{border-style:dashed;background:none}.beats small{display:block;margin-top:3px;font-size:16px;font-weight:700;line-height:1.2;color:var(--soft)}
-.beats .now b{background:#ffd9a8;border-color:#fff;transform:translateY(-4px)}.beats .now svg{stroke:#4a1d05}
+.beats>span{flex:1;min-width:0;text-align:center}.beats b{display:grid;place-items:center;height:62px;border-radius:12px;background:var(--card);box-shadow:var(--sh)}
+.beats svg{width:22px;height:32px;fill:none;stroke:var(--mark);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.beats .up svg{stroke:var(--ink);stroke-width:2.6}
+.beats .rest b{border:2px dashed var(--line);background:none;box-shadow:none}.beats small{display:block;margin-top:3px;font-size:16px;font-weight:700;line-height:1.2;color:var(--soft)}
+.beats .now b{background:var(--cta);transform:translateY(-4px)}.beats .now svg{stroke:var(--on-cta)}
 
 /* тюнер */
-.tn-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 0 18px}
-.tn-top h1{font-size:20px;margin:0}
+.tn-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 10px 8px 20px}
+.tn-top h1{font-size:26px;margin:0}
+.panel{flex:1;min-height:0;margin:0 16px 16px;border-radius:32px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 26px rgba(20,63,56,.2)}
+.tnote{flex:none;padding:14px 10px 0;text-align:center;font-size:17px;font-weight:600;line-height:1.2;color:var(--soft)}.tnote b{display:block;font-size:52px;font-weight:800;line-height:1;color:var(--ink)}
 .tn-voice{flex:none;display:flex;align-items:center;gap:7px;padding:0 10px;font-size:15px;font-weight:650;color:var(--soft)}.tn-voice[aria-pressed=true]{color:var(--ink)}
 .tn-voice svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tn .say{min-height:40px;margin:0;padding:2px 18px;border:0;border-radius:0;background:none;justify-content:center;text-align:center;font-size:21px;line-height:1.25;font-weight:750;color:var(--ink)}
+.tn .say{min-height:40px;margin:0;padding:4px 18px;border-radius:0;background:none;box-shadow:none;justify-content:center;text-align:center;font-size:21px;line-height:1.25;font-weight:750;color:var(--ink)}
 .tn .say.good{color:var(--good)}.tn .say.bad{font-size:16px;font-weight:600;color:#ffbd98}
 .tn .say.up::before,.tn .say.down::before,.tn .say.good::before{content:"↑";margin-right:8px}.tn .say.down::before{content:"↓"}.tn .say.good::before{content:"✓"}
 .tn-axis{display:grid;grid-template-columns:1fr auto 1fr;padding:8px 18px 4px;font-size:14px;font-weight:600;color:var(--soft)}.tn-axis span:last-child{text-align:right}
 .tn-scope{flex:1;min-height:0;position:relative}.tn-scope canvas{position:absolute;inset:0;width:100%;height:100%}
-.tn-head{position:relative;flex:none;align-self:center;height:min(31vh,250px,66vw);aspect-ratio:340/230}
+.tn-head{position:relative;flex:none;align-self:center;height:min(31vh,250px,66vw);aspect-ratio:340/252}
 .tn-head svg{width:100%;height:100%}
-.sb{position:absolute;transform:translate(-50%,-50%);width:58px;height:58px;padding:0;border-radius:50%;background:var(--card);border:3px solid var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
-.sb b{font-size:16px;font-weight:750}.sb small{font-size:13px;color:var(--soft);font-weight:600}
-.sb.on{background:var(--c);color:var(--bg);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 30%,transparent)}.sb.ok{border-color:var(--good)}.sb.on small{color:inherit}
+.sb{position:absolute;color:#1b0f06;transform:translate(-50%,-50%);width:58px;height:58px;padding:0;border-radius:50%;background:var(--c);border:3px solid #fff6e9;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.sb b{font-size:16px;font-weight:750}.sb small{font-size:13px;font-weight:650}
+.sb.on{box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 45%,transparent)}
 .sb.ok::after{content:"✓";position:absolute;right:-7px;top:-7px;width:23px;height:23px;border-radius:50%;background:var(--good);color:var(--bg);font-size:15px;font-weight:800;line-height:23px;border:0}
 @media (max-height:700px){.sb{width:53px;height:53px}.sb b{font-size:15px}.sb.ok::after{right:-11px;top:-10px}}
-.knob{fill:#e9dfd3;stroke:#8d9a95;stroke-width:2}
-.str{fill:none;stroke:#cfc3b2;stroke-width:2.2;stroke-linecap:round}.str.on{stroke-width:4}
 .mark{display:none}.mark.up,.mark.down,.mark.ok{display:inline}.mark circle{fill:var(--ink)}.mark.ok circle{fill:var(--good)}
 .mark path{display:none;fill:none;stroke:var(--bg);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.mark.up .up,.mark.down .down,.mark.ok .tick{display:inline}
 .mark.up{animation:nudge .7s ease-in-out infinite alternate}.mark.down{animation:nudge .7s ease-in-out infinite alternate-reverse}
 @keyframes nudge{from{transform:translateY(4px)}to{transform:translateY(-4px)}}
 
-@media (prefers-color-scheme:dark){.dark,.tn,.lesson{--bg:#0a1919;--card:#183030;--line:#2f4b4a;--good-bg:#14402f;--bad-bg:#4a2f1a}}
 /* малі телефони: стискаємо відступи, а не малюнок */
 @media (min-height:741px){.lead{font-size:22px}.tools button{min-height:62px}#what{font-size:24px}}
-@media (max-height:700px){.info .body{gap:12px}.say{min-height:94px;font-size:16px;padding:8px 12px}.top{min-height:58px}.tools button{min-height:50px}.arrows{height:calc(84px + env(safe-area-inset-bottom))}.ar{width:66px;height:66px}.lead{font-size:18px}.body{gap:8px;padding-bottom:10px}.rail{height:30px}.beats b{height:52px}}
+@media (max-height:700px){.info .body{gap:12px}.say{min-height:94px;font-size:16px;padding:8px 12px}.top{min-height:62px;padding-top:6px}.tnote{padding-top:8px}.tnote b{font-size:34px}.ribbon span{height:46px}.tools button{min-height:50px}.arrows{height:calc(78px + env(safe-area-inset-bottom))}.ar{width:60px;height:60px}.lead{font-size:18px}.body{gap:8px;padding-bottom:10px}.rail{height:28px}.beats b{height:52px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}.mark,.halo,.look,.ar.lit .ic,.ar.lit::before,.fret.next .dot::after,.body,.wave,.bit,.done-page .mark *,.rail .new::before{animation:none!important}.picks{display:none}.pop{animation:show 1s linear}
 @keyframes show{0%,70%{opacity:1}100%{opacity:0}}}
 
@@ -230,34 +244,47 @@ main>*{max-width:1120px}
 h1{font-size:36px}
 
 /* розділи ліворуч */
-nav{width:208px;flex-direction:column;gap:6px;padding:36px 12px 16px;border-top:0;border-right:1px solid var(--line)}
-nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;min-height:56px;padding:0 10px;border-radius:14px;font-size:17px}
-nav button svg{padding:6px 8px;border-radius:11px}
-nav button:not([aria-current]):hover{color:var(--ink);background:var(--bg)}
-.btn:hover,.item:hover,.chords button:hover,.tools button:not(:disabled):hover{border-color:var(--soft)}
-.main:hover,.ar:hover,.redo:hover{filter:brightness(1.07)}.fret:hover{background:rgba(255,255,255,.07)}
+nav{width:224px;flex-direction:column;gap:6px;padding:32px 16px 0;border-radius:0;box-shadow:2px 0 14px rgba(120,72,20,.08);overflow:hidden}
+nav .logo{display:flex;font-size:22px;gap:11px;margin:0 0 26px 6px}
+nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:18px;min-height:58px;padding:0 18px;border-radius:21px;font-size:19px;font-weight:600;color:var(--ink)}
+nav button svg.i{padding:0;width:28px;height:28px;border-radius:0}
+nav button[aria-current],nav button[aria-current] svg.i{background:var(--navon);color:var(--navink)}
+nav button:not([aria-current]):hover{background:var(--chip)}
+.motto{display:block;position:absolute;left:0;right:0;bottom:0;height:236px;z-index:-1}.motto>svg:first-child{position:absolute;inset:0;width:100%;height:100%}
+.motto p{position:absolute;left:28px;bottom:58px;margin:0;font:700 18px/1.5 "Segoe Print","Bradley Hand",Caveat,cursive;transform:rotate(-6deg)}.motto>svg:last-child{position:absolute;right:26px;bottom:18px}
+.btn:hover{border-color:var(--soft)}
+.item:hover,.chords button:hover,.tools button:not(:disabled):not(.go):hover,.fret:not(.next):hover .lc,.round:hover{background:var(--chip)}
+.main:hover,.ar:hover,.redo:hover,.fret.next:hover .lc,.tools .go:hover{filter:brightness(1.05)}
 
 /* головний екран: що далі зліва, гриф з уроками справа */
-#view:has(>.neck){display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);column-gap:36px;align-items:start;padding-inline:max(48px,calc((100% - 1160px)/2))}
-#view:has(>.neck)>*{margin:0;width:100%}
-.hero{position:sticky;top:0;min-height:min(560px,calc(100vh - 88px));padding:28px}
-.hero h1{max-width:none;font-size:34px}.hero-art{position:relative;right:auto;top:auto;width:100%;margin:-6px 0 18px;transform:none}
+#view:has(>.neck){display:grid;grid-template-columns:min(430px,41%) minmax(0,1fr);column-gap:40px;align-items:start;align-content:start;--w:100vw;padding-inline:max(40px,calc((var(--w) - 1304px)/2)) max(92px,calc((var(--w) - 1304px)/2))}
+#view:has(>.neck)>*{margin:0}
+.hometop .logo{display:none}.hometop{position:absolute;right:24px;top:36px}.round{width:52px;height:52px}
+.hero{position:sticky;top:0;width:100%;min-height:min(690px,calc(100vh - 88px));padding:18px 32px 32px;border-radius:44px;align-items:center;text-align:center}
+.hero::before{width:150px;height:230px;left:-92px;top:38%}.hero::after{display:block;width:170px;height:190px;right:-60px;top:-50px}
+.hero h1{max-width:none;font-size:38px;margin:10px 0 14px}.hero-art{position:relative;z-index:1;right:auto;top:auto;width:min(100%,calc(62vh - 90px));margin:0;transform:none}
+.today{align-items:center;font-size:18px}
+.hero .main{min-height:90px;padding:14px 18px 14px 28px;font-size:23px;border-radius:32px}.hero .main small{font-size:17px}.hero .main>.ic{padding:16px}
+.neck{--fw:132px;--d:46px;width:100%}.fret{min-height:98px;border-radius:20px}.dot{font-size:19px}
+.lc{margin:0 0 10px 12px;padding:8px 16px 8px 22px;border-radius:20px}.lc b{font-size:19px}.lc small{font-size:15.5px}.gox{width:42px;height:42px}
 
-/* урок: малюнок зліва, підказки справа, стрілки внизу на всю ширину */
-.top{padding:10px 24px;min-height:76px}.top h1{font-size:26px}.top>button,.ear{width:84px;font-size:14px}
-.body{flex-direction:row;align-items:stretch;gap:44px;width:100%;max-width:1240px;margin-inline:auto;padding:8px 40px 24px}
-.scene{flex:1.35;min-width:0;gap:14px}
-.side{flex:1;min-width:0;justify-content:center;gap:16px}
-#what{font-size:30px}
-.score{gap:18px}.score b{font-size:28px;min-width:98px}.score small{font-size:18px}.rail{height:44px}.rail i::before{width:20px;height:20px}
-.say{min-height:168px;font-size:22px;padding:20px 24px;gap:18px}.say>.ic{width:36px;height:36px}
-.tools button{min-height:64px;font-size:16px}.tools .go{font-size:18px}
-.lead{font-size:24px}.info .scene{flex:1.35}.info .pic{flex:0 1 460px;margin-block:auto}
-.ribbon span{height:60px;font-size:24px}.ribbon .was{font-size:20px}
-.beats{gap:10px}.beats b{height:84px}.beats svg{width:30px;height:44px}.beats small{font-size:19px}
-.arrows{padding-inline:max(40px,calc((100% - 1160px)/2));height:104px}.ar{width:80px;height:80px}.prog{font-size:18px}
-.tn .top{padding-block:4px;min-height:64px}
-.done-page .body,.pause .body{flex-direction:column;align-items:center;gap:8px}
+/* урок: малюнок на зеленій картці зліва, решта справа */
+.top{padding:18px 32px 6px;min-height:80px}.top h1{font-size:28px}.ear{width:84px;font-size:14px}.top>.round{margin-right:32px}.earic{width:44px;height:44px}
+.body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:1fr repeat(4,auto) 1fr;column-gap:52px;row-gap:22px;align-items:center;width:100%;max-width:1130px;margin-inline:auto;padding:10px 32px 16px}
+.scene,.side{display:contents}
+.stage{--bg:#143f38;--card:#215449;--ink:#fff;--soft:#c4d8cf;--line:#3a6b5f;--good:#8be0b8;--good-bg:#1b5140;--bad:#ffbd98;--bad-bg:#54361f;--mark:#ffcf90;--t0:#ff9f3d;--t1:#ff6f5a;--t2:#5fb9ea;--t3:#5ccb8f;color:var(--ink);background-color:var(--bg);grid-column:1;grid-row:1/-1;align-self:center;height:100%;max-height:640px;width:100%;border-radius:40px;padding:26px 28px 22px;gap:14px;box-shadow:0 12px 30px rgba(20,63,56,.2)}
+:root[data-theme=dark] .stage{--bg:#19483f}
+.score,.tabwrap,.beats,.say,.tools,.lead{grid-column:2;min-width:0}.score{grid-row:2}.tabwrap,.beats{grid-row:3}.say,.lead{grid-row:4}.tools{grid-row:5}
+#what{font-size:28px}
+.score{gap:18px}.score b{font-size:32px;min-width:98px}.score small{font-size:18px}.rail{height:38px}.rail i::before{width:15px;height:15px}
+.say{min-height:140px;font-size:22px;padding:20px 26px;gap:18px;border-radius:28px}.say>.ic{width:32px;height:32px;padding:16px}
+.tools button{min-height:76px;font-size:16px;border-radius:22px}.tools .go{font-size:18px}
+.lead{font-size:24px}
+.ribbon span{width:62px;height:60px;font-size:23px}.ribbon .was{font-size:20px}
+.beats{gap:8px}.beats b{height:76px}.beats svg{width:28px;height:42px}.beats small{font-size:18px}
+.arrows{width:100%;max-width:1130px;margin-inline:auto;padding-inline:32px;height:100px}.ar{width:70px;height:70px}.prog{font-size:18px}
+.tn .top{padding-block:12px 4px;min-height:70px}.tn-top{padding:20px 40px 12px}.panel{width:calc(100% - 64px);max-width:1040px;margin:0 auto 24px;border-radius:40px}
+.done-page .body,.pause .body{display:flex;flex-direction:column;align-items:center;gap:8px}
 
 /* більше стовпців */
 .chords{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
@@ -265,13 +292,22 @@ nav button:not([aria-current]):hover{color:var(--ink);background:var(--bg)}
 .list{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
 .groups{grid-template-columns:1fr 1fr;align-items:start}
 }
-@media (min-width:900px) and (max-height:700px){.say{min-height:130px;font-size:19px}.arrows{height:92px}.ar{width:72px;height:72px}}
+@media (min-width:900px) and (max-width:1239px){#view:has(>.neck){column-gap:22px;padding-inline:24px 84px}.hometop{right:16px}.hero{padding:16px 18px 20px;border-radius:34px}.hero h1{font-size:27px}.hero .main{padding:10px 12px 10px 20px;min-height:76px;font-size:19px}.hero .main>.ic{padding:12px}.neck{--fw:104px;--d:42px}}
+/* нотки по краях: лише там, де є вільне поле */
+@media (min-width:1340px){.notes{display:block;position:absolute;inset:0;max-width:none;pointer-events:none;color:var(--note)}.notes svg{position:absolute}}
+@media (min-width:900px) and (max-height:700px){.say{min-height:110px;font-size:19px;padding:14px 20px}.arrows{height:86px}.ar{width:62px;height:62px}.body{row-gap:14px}.stage{padding:16px 20px}.tools button{min-height:62px}.hero h1{font-size:30px}.motto{display:none}}
 /* великий екран: усе трохи більше, бо читають з відстані */
-@media (min-width:1600px) and (min-height:850px){main,nav{zoom:1.2}.hero{min-height:560px}}
+@media (min-width:1600px) and (min-height:850px){main,nav{zoom:1.15}#view:has(>.neck){--w:calc(100vw/1.15)}.hero{min-height:min(690px,calc(87vh - 88px))}}
 
 </style>
 </head>
 <body>
+<svg class="defs" aria-hidden="true"><defs>
+<linearGradient id="wood"><stop offset="0" stop-color="#4c2714"/><stop offset=".4" stop-color="#74401f"/><stop offset="1" stop-color="#472412"/></linearGradient>
+<linearGradient id="body"><stop offset="0" stop-color="#8a431b"/><stop offset=".3" stop-color="#b9662f"/><stop offset=".7" stop-color="#ab5a28"/><stop offset="1" stop-color="#7d3b17"/></linearGradient>
+<linearGradient id="knob" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset=".6" stop-color="#efe4d5"/><stop offset="1" stop-color="#c9b8a3"/></linearGradient>
+<radialGradient id="metal" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#b9c0c2"/><stop offset="1" stop-color="#6f7779"/></radialGradient>
+</defs></svg>
 <main id="view" tabindex="-1"></main>
 <nav id="nav" aria-label="Розділи"></nav>
 <script>
@@ -1169,7 +1205,7 @@ nav button:not([aria-current]):hover{color:var(--ink);background:var(--bg)}
 
   /* ---------- памʼять ---------- */
   const KEY = 'ukulele.v1';
-  const blank = () => ({ settings: { voice: true, rate: 1, lowG: false, left: false, sens: 'mid', a4: 440 }, lessons: {}, songs: {}, chords: {}, days: {} });
+  const blank = () => ({ settings: { voice: true, rate: 1, theme: 'auto', lowG: false, left: false, sens: 'mid', a4: 440 }, lessons: {}, songs: {}, chords: {}, days: {} });
   let S = blank();
   try { const d = JSON.parse(localStorage.getItem(KEY)); if (d) S = { ...S, ...d, settings: { ...S.settings, ...d.settings } }; } catch (e) { /* пошкоджений запис: починаємо спочатку */ }
   // Лише доповнює: пройдене тут не зникає, бал береться більший, а помилок у пісні (best) менше
@@ -1186,7 +1222,18 @@ nav button:not([aria-current]):hover{color:var(--ink);background:var(--bg)}
   const day = (off = 0) => { const d = new Date(); d.setDate(d.getDate() - off); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
   const streak = () => { let n = 0, i = S.days[day()] ? 0 : 1; while (S.days[day(i)]) { n++; i++; } return n; };
   const open = () => Engine.openMidi(S.settings.lowG);
-  const applySettings = () => { Voice.enabled = S.settings.voice; Voice.rate = +S.settings.rate; };
+  /* Тема: як у системі, доки не вибрано свою. WebView системної теми не знає, тому питаємо оболонку */
+  const night = matchMedia('(prefers-color-scheme:dark)');
+  const isDark = () => ({ dark: true, light: false })[S.settings.theme] ?? (PHONE && AndroidVoice.night ? AndroidVoice.night() : night.matches);
+  function applyTheme() {
+    const d = isDark(); document.documentElement.dataset.theme = d ? 'dark' : 'light';
+    const m = $('meta[name=theme-color]'); if (m) m.content = d ? '#0f1f1d' : '#fdf1e3';
+    if (PHONE && AndroidVoice.bars) AndroidVoice.bars(d);
+    const b = $('[data-theme-btn]'); if (b) b.innerHTML = ic(d ? 'moon' : 'sun');
+  }
+  window.__onTheme = applyTheme; night.addEventListener('change', applyTheme);
+  document.addEventListener('click', e => { if (e.target.closest('[data-theme-btn]')) { S.settings.theme = isDark() ? 'light' : 'dark'; save(); applyTheme(); } });
+  const applySettings = () => { Voice.enabled = S.settings.voice; Voice.rate = +S.settings.rate; applyTheme(); };
   const micOpts = () => ({ a4: S.settings.a4, threshold: { low: 0.018, mid: 0.008, high: 0.0035 }[S.settings.sens] });
   const plural = (n, a, b, c) => { const m = n % 100, k = n % 10; return `${n} ${m > 10 && m < 20 ? c : k === 1 ? a : k > 1 && k < 5 ? b : c}`; };
 
@@ -1207,9 +1254,10 @@ nav button:not([aria-current]):hover{color:var(--ink);background:var(--bg)}
 
   /* ---------- навігація ---------- */
   const ICON = {
-    learn: '<path d="M9 3h6v18H9zM9 8h6M9 13h6M9 17h6"/>', tuner: '<path d="M4 17a8 8 0 0 1 16 0M12 17l4-6"/>',
-    chords: '<path d="M5 4v16M12 4v16M19 4v16M5 4h14M5 12h14M5 20h14"/>', songs: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
-    settings: '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/>',
+    learn: '<path d="M3.5 11.5 12 4l8.5 7.5V20h-6v-5.5h-5V20h-6Z" fill="currentColor"/>', tuner: '<path d="M4 18.5V15a8 8 0 0 1 16 0v3.5M12 15.5l3.5-5M4 18.5h3M17 18.5h3"/>',
+    chords: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M4 12h16"/>', songs: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+    settings: '<circle cx="12" cy="12" r="3.2"/><path d="m10.3 3-.6 2.3-2 .9-2.1-1.2-2 2.5 1.5 1.9-.4 2.2L2.8 13l.9 3 2.4-.1 1.5 1.7-.3 2.4 2.9 1 1.3-2h2l1.5 1.9 2.8-1.2-.3-2.3 1.4-1.7 2.4-.1.6-3.1-2.1-1.1-.4-2.2 1.4-1.9-2-2.5-2.1 1.2-2-.9-.6-2.3Z"/>',
+    sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>', moon: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>', more: '<path d="m9 5 7 7-7 7"/>',
     close: '<path d="M6 6l12 12M18 6L6 18"/>', prev: '<path d="M20 12H5M11 5l-7 7 7 7"/>', next: '<path d="M4 12h15M13 5l7 7-7 7"/>',
     play: '<path d="M7 4.5v15l12-7.5Z"/>', stop: '<path d="M6 6h12v12H6z"/>', again: '<path d="M5 12a7 7 0 1 0 2.4-5.3M7.5 2.8v4.4h4.4"/>',
     talk: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5ZM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/>',
@@ -1218,6 +1266,12 @@ nav button:not([aria-current]):hover{color:var(--ink);background:var(--bg)}
     clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>', days: '<path d="M4 6h16v14H4zM4 10.5h16M8.5 3.5V7M15.5 3.5V7M9 15.5l2.2 2L15.5 13"/>' };
   const ic = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
   const TABS = [['learn', 'Уроки'], ['tuner', 'Тюнер'], ['chords', 'Акорди'], ['songs', 'Пісні'], ['settings', 'Опції']];
+  const UKE = '<g transform="rotate(24 35 40)"><path d="M31 6h8v32h-8z" fill="#5a2d16"/><rect x="29" y="-3" width="12" height="13" rx="4" fill="#8f4a20"/><g fill="#d9c4a8"><circle cx="27" cy="0" r="2.3"/><circle cx="27" cy="6" r="2.3"/><circle cx="43" cy="0" r="2.3"/><circle cx="43" cy="6" r="2.3"/></g><path d="M35 30c10 0 13 6 11.5 12-1 4 6 7 6 16 0 10-8 16-17.5 16s-17.5-6-17.5-16c0-9 7-12 6-16C22 36 25 30 35 30Z" fill="#c8702c" stroke="#7a3b17" stroke-width="2"/><circle cx="35" cy="50" r="6" fill="#3a1b0c"/><path d="M28 63h14v3.5H28z" fill="#5a2d16"/><path d="M33.5 6v58M36.5 6v58" stroke="#ffe9cf" stroke-width=".9"/></g>';
+  const logo = w => `<div class="logo"><svg width="${w}" height="${Math.round(w * 1.14)}" viewBox="0 0 70 80" aria-hidden="true">${UKE}</svg><span>Ukulele<br>Lessons</span></div>`;
+  const MOTTO = '<div class="motto" aria-hidden="true"><svg viewBox="0 0 232 250" preserveAspectRatio="none"><path d="M0 26C60-14 120 52 232 30V250H0Z" fill="var(--wave)"/><path d="M0 176C70 150 110 220 170 206C205 200 222 226 232 236V250H0Z" fill="var(--wave2)"/></svg><p>Грай.<br>Розвивайся.<br>Отримуй<br>задоволення!</p><svg width="110" height="40" viewBox="0 0 120 44" fill="none" stroke="#ff9a2c" stroke-width="3.5" stroke-linecap="round"><path d="M4 32C30 26 56 24 78 24M94 38C82 28 78 20 83 13C88 7 94 12 95 17C97 11 104 8 108 14C112 22 104 31 94 38Z"/></svg></div>';
+  // нотки на полях ноутбука: [ліворуч %, згори %, розмір, нахил]
+  const notes = list => `<div class="notes" aria-hidden="true">${list.map(([x, y, s, r]) => `<svg style="left:${x}%;top:${y}%;transform:rotate(${r}deg)" width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor"><path d="M9 3.5v11.3a4 3.3 0 1 0 2 2.9V8.5c3 .4 5 1.7 5.6 4.7C18.8 8 15 5.8 11 3.5Z"/></svg>`).join('')}</div>`;
+  const EDGES = notes([[3, 20, 46, 8], [5, 64, 50, -6], [94, 26, 46, 8], [92, 70, 42, 6]]);
   let cleanup = null, back = null, tab = 'learn', session = 0;
   let started = 0;
   let steer = null, again = null, dir = '';   // стрілки екрана; як відновити його після паузи; звідки в'їжджає новий
@@ -1235,7 +1289,7 @@ nav button:not([aria-current]):hover{color:var(--ink);background:var(--bg)}
     view.innerHTML = html; view.scrollTop = 0; view.onclick = view.onchange = null;
     if (held && arrows) $(`.ar[data-a=${held}]`, view)?.focus({ preventScroll: true });
     stayAwake();
-    if (bar) nav.innerHTML = TABS.map(([k, t]) => `<button data-t="${k}" ${k === tab ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>${t}</button>`).join('');
+    if (bar) nav.innerHTML = logo(54) + TABS.map(([k, t]) => `<button data-t="${k}" ${k === tab ? 'aria-current="page"' : ''}><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>${t}</button>`).join('') + MOTTO;
     return session;
   }
   const go = t => { tab = t; ({ learn: home, tuner, chords: chordList, songs: songList, settings })[t](); };
@@ -1274,22 +1328,22 @@ nav button:not([aria-current]):hover{color:var(--ink);background:var(--bg)}
   // вправу зіграно: «Ще раз» стає поруч зі стрілкою «Далі»
   const won = on => { $('.lesson', view).classList.toggle('won', on); $('.redo', view).hidden = !on; $('.pos', view).hidden = on; if (on) light(); };
   const EAR = `<span class="ear" id="ear" data-e="wait"><span class="earic"><i id="lev"></i>${ic('mic')}</span><span id="eart">зачекай</span></span>`;
-  const topBar = (title, right = '<span class="ear"></span>') => `<header class="top"><button data-a="exit">${ic('close')}<span>Закрити</span></button><h1>${title}</h1>${right}</header>`;
+  const topBar = (title, right = '<span class="ear"></span>') => `<header class="top"><button class="round" data-a="exit" aria-label="Закрити" title="Закрити">${ic('close')}</button><h1>${title}</h1>${right}</header>`;
   const tool = (a, icon, t) => `<button data-a="${a}">${ic(icon)}<span>${t}</span></button>`;
   const sayBox = t => `<div class="say" id="say" role="status">${ic('talk')}${ic('ok')}${ic('idea')}<span class="say-t">${t}</span></div>`;
 
   /* ---------- малюнки ---------- */
   const col = s => `var(--s${s})`, NAMES = Engine.STRINGS;
-  const CREAM = '#f3ead9', DOT = '#ffd9a8', DOT_INK = '#4a1d05';
+  const CREAM = 'var(--nut)', DOT = '#fff1da', DOT_INK = '#21110a', MARK = 'var(--mark)', ON = '#1b0f06', WOOD = 'url(#wood)';
   const spark = (x, y) => `<g transform="translate(${x} ${y})">${[0, 1, 2, 3, 4, 5, 6, 7].map(k => `<g class="bit" style="--a:${k * 45 + 12}deg"><path d="M-4 0C-4 -4 4 -4 5 0C4 4 -4 4 -4 0Z" fill="${col(k % 4)}"/></g>`).join('')}<g class="pop"><circle r="15" fill="var(--good)"/><path d="M-7 0L-2 6L8 -6" fill="none" stroke="var(--bg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g>`;
 
   /* Схема акорду: дерев'яний гриф згори, струни в кольорах тюнера */
   const chordX = s => 30 + (S.settings.left ? 3 - s : s) * 30;
   function chordSvg(c, { mini = false, focus = -1 } = {}) {
     const x = chordX;
-    let h = `<svg viewBox="0 0 150 ${mini ? 164 : 188}" role="img" aria-label="${c.id}, ${c.say}"><rect x="17" y="22" width="116" height="136" rx="5" fill="var(--neck2)"/><rect x="15" y="20" width="120" height="7" rx="2" fill="${CREAM}"/>`;
+    let h = `<svg viewBox="0 0 150 ${mini ? 164 : 188}" role="img" aria-label="${c.id}, ${c.say}"><rect x="17" y="22" width="116" height="136" rx="7" fill="${WOOD}"/><rect x="15" y="20" width="120" height="7" rx="2" fill="${CREAM}"/>`;
     for (let f = 1; f <= 4; f++) h += `<path d="M17 ${26 + f * 32}H133" stroke="var(--fret)" stroke-width="2.5"/>`;
-    if (focus >= 0) h += `<rect class="look" x="${x(focus) - 14}" y="2" width="28" height="162" rx="14" fill="none" stroke="var(--bad)" stroke-width="3" stroke-dasharray="6 5"/>`;
+    if (focus >= 0) h += `<rect class="look" x="${x(focus) - 14}" y="2" width="28" height="162" rx="14" fill="none" stroke="#ffd9a8" stroke-width="3" stroke-dasharray="6 5"/>`;
     for (let s = 0; s < 4; s++) h += `<path d="M${x(s)} 24V158" stroke="${col(s)}" stroke-width="3"/>`;
     c.frets.forEach((f, s) => { h += f ? `<circle cx="${x(s)}" cy="${10 + f * 32}" r="13" fill="${DOT}" stroke="#2c170e" stroke-width="2"/><text x="${x(s)}" y="${16 + f * 32}" text-anchor="middle" font-size="17" font-weight="800" fill="${DOT_INK}">${c.fingers[s]}</text>` : `<circle cx="${x(s)}" cy="11" r="5" fill="none" stroke="var(--soft)" stroke-width="2"/>`; });
     if (!mini) h += [0, 1, 2, 3].map(s => `<text x="${x(s)}" y="177" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">${NAMES[s]}</text>`).join('');
@@ -1303,12 +1357,12 @@ nav button:not([aria-current]):hover{color:var(--ink);background:var(--bg)}
   const neckX = v => S.settings.left ? 356 - v : v, neckY = s => 10 + neckGap() * (3.5 - s), neckDot = f => neckX(f ? 52 + f * 50 : 77);
   function neckSvg(it) {
     const L = S.settings.left, X = neckX, y = neckY, w = 50, cur = it.string, B = 14 + neckGap() * 4;   // B: нижній край грифа
-    let h = `<svg viewBox="0 0 356 ${B + 28}" role="img" aria-label="Струна ${NAMES[cur]}, лад ${it.fret}"><rect x="${L ? 6 : 74}" y="6" width="276" height="${B - 6}" rx="5" fill="var(--neck2)"/>`;
-    for (let f = 1; f <= 5; f++) h += `<path d="M${X(77 + f * w)} 6V${B}" stroke="var(--fret)" stroke-width="3"/><text x="${X(52 + f * w)}" y="${B + 21}" text-anchor="middle" font-size="16" font-weight="${f === it.fret ? 800 : 600}" fill="${f === it.fret ? DOT : 'var(--soft)'}">${f}</text>`;
+    let h = `<svg viewBox="0 0 356 ${B + 28}" role="img" aria-label="Струна ${NAMES[cur]}, лад ${it.fret}"><rect x="${L ? 6 : 74}" y="6" width="276" height="${B - 6}" rx="7" fill="${WOOD}"/>`;
+    for (let f = 1; f <= 5; f++) h += `<path d="M${X(77 + f * w)} 6V${B}" stroke="var(--fret)" stroke-width="3"/><text x="${X(52 + f * w)}" y="${B + 21}" text-anchor="middle" font-size="16" font-weight="${f === it.fret ? 800 : 600}" fill="${f === it.fret ? MARK : 'var(--soft)'}">${f}</text>`;
     h += `<circle cx="${X(202)}" cy="${B / 2 + 3}" r="5" fill="${CREAM}" opacity=".45"/><rect x="${X(77) - 4}" y="6" width="8" height="${B - 6}" rx="2" fill="${CREAM}"/>`;
     for (let s = 0; s < 4; s++) {
       const on = s === cur;
-      h += `<path d="M${X(74)} ${y(s)}H${X(350)}" stroke="${col(s)}" stroke-width="${on ? 5 : 2.5}" ${on ? '' : 'opacity=".5"'}/><g>${on ? `<rect x="${X(28) - 26}" y="${y(s) - 15}" width="52" height="30" rx="15" fill="${col(s)}"/>` : ''}<text x="${X(28)}" y="${y(s) + 5.5}" text-anchor="middle" font-size="16" font-weight="${on ? 800 : 600}" fill="${on ? 'var(--bg)' : 'var(--soft)'}">${NAMES[s]}</text></g>`;
+      h += `<path d="M${X(74)} ${y(s)}H${X(350)}" stroke="${col(s)}" stroke-width="${on ? 5 : 2.5}" ${on ? '' : 'opacity=".5"'}/><g>${on ? `<rect x="${X(28) - 26}" y="${y(s) - 15}" width="52" height="30" rx="15" fill="${col(s)}"/>` : ''}<text x="${X(28)}" y="${y(s) + 5.5}" text-anchor="middle" font-size="16" font-weight="${on ? 800 : 600}" fill="${on ? ON : 'var(--soft)'}">${NAMES[s]}</text></g>`;
     }
     const cx = neckDot(it.fret), cy = y(cur);
     return h + `<circle class="halo" cx="${cx}" cy="${cy}" r="17" fill="${DOT}" style="transform-origin:${cx}px ${cy}px"/>` + (it.fret ? `<circle cx="${cx}" cy="${cy}" r="17" fill="${DOT}" stroke="#2c170e" stroke-width="2"/><text x="${cx}" y="${cy + 7}" text-anchor="middle" font-size="20" font-weight="800" fill="${DOT_INK}">${it.fret}</text>` : `<circle cx="${cx}" cy="${cy}" r="15" fill="#2c170e" stroke="${DOT}" stroke-width="4"/><text x="${cx}" y="${cy + 6}" text-anchor="middle" font-size="17" font-weight="800" fill="${DOT}">0</text>`) + '</svg>';
@@ -1319,11 +1373,11 @@ nav button:not([aria-current]):hover{color:var(--ink);background:var(--bg)}
   function tabSvg(items, cur, k = 1) {
     const W = items.length * TW + 12, y = s => 14 + (3 - s) * 20;
     let h = `<svg viewBox="0 0 ${W} 94" width="${W * k}" height="${94 * k}" aria-hidden="true">`;
-    if (cur < items.length) h += `<rect x="${cur * TW + 7}" y="0" width="${TW - 2}" height="88" rx="10" fill="${DOT}"/>`;
-    for (let s = 0; s < 4; s++) h += `<path d="M0 ${y(s)}H${W}" stroke="${col(s)}" stroke-width="1.5" opacity=".6"/>`;
+    if (cur < items.length) h += `<rect x="${cur * TW + 7}" y="0" width="${TW - 2}" height="88" rx="10" fill="#ffc873"/>`;
+    for (let s = 0; s < 4; s++) h += `<path d="M0 ${y(s)}H${W}" stroke="var(--t${s})" stroke-width="2" opacity=".75"/>`;
     items.forEach((it, i) => {
       const x = i * TW + 26, now = i === cur, color = i < cur ? 'var(--good)' : now ? DOT_INK : 'var(--ink)';
-      const n = (s, f) => `<rect x="${x - 8}" y="${y(s) - 9}" width="16" height="18" rx="4" fill="${now ? DOT : 'var(--bg)'}"/><text x="${x}" y="${y(s) + 6.5}" text-anchor="middle" font-size="18" font-weight="800" fill="${color}">${f}</text>`;
+      const n = (s, f) => `<rect x="${x - 8}" y="${y(s) - 9}" width="16" height="18" rx="4" fill="${now ? '#ffc873' : 'var(--bg)'}"/><text x="${x}" y="${y(s) + 6.5}" text-anchor="middle" font-size="18" font-weight="800" fill="${color}">${f}</text>`;
       h += it.chord ? chords[it.chord].frets.map((f, s) => n(s, f)).join('') : n(it.string, it.fret);
       if (i < cur) h += `<path d="M${x - 5} 87l3.5 4L${x + 6} 83" fill="none" stroke="var(--good)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
     });
@@ -1343,17 +1397,17 @@ nav button:not([aria-current]):hover{color:var(--ink);background:var(--bg)}
   const ball = (x, y, c, t) => `<circle cx="${x}" cy="${y}" r="21" fill="${c}"/>${t}`;
   const tickAt = (x, y) => `<path d="M${x - 10} ${y}l7 8 13-15" fill="none" stroke="var(--bg)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`;
   const ART = {
-    hold: () => pic(180, 'Укулеле: гриф в одній руці, корпус під іншою', uke() + `<path d="M${LX(132)} 100V136M${LX(262)} 124V142" stroke="${DOT}" stroke-width="3" stroke-linecap="round"/><circle cx="${LX(132)}" cy="100" r="5" fill="${DOT}"/><circle cx="${LX(262)}" cy="122" r="5" fill="${DOT}"/>` + T(LX(126), 156, `${S.settings.left ? 'права' : 'ліва'} рука`) + T(LX(256), 162, `${S.settings.left ? 'ліва' : 'права'} рука`)),
-    strings: () => pic(196, 'Згори вниз: Соль, До, Мі, Ля', T(188, 16, 'ближче до обличчя', SOFT) + '<rect x="76" y="28" width="240" height="140" rx="6" fill="var(--neck2)"/><path d="M136 28v140M196 28v140M256 28v140" stroke="var(--fret)" stroke-width="2.5"/>' + [0, 1, 2, 3].map(s => `<path d="M66 ${46 + s * 35}H316" stroke="${col(s)}" stroke-width="${[3.5, 5.5, 4.5, 3][s]}"/><rect x="2" y="${31 + s * 35}" width="64" height="30" rx="15" fill="${col(s)}"/><text x="34" y="${52 + s * 35}" text-anchor="middle" font-size="17" font-weight="800" fill="var(--bg)">${NAMES[s]}</text>`).join('') + T(188, 189, 'ближче до підлоги', SOFT)),
+    hold: () => pic(180, 'Укулеле: гриф в одній руці, корпус під іншою', uke() + `<path d="M${LX(132)} 100V136M${LX(262)} 124V142" stroke="${MARK}" stroke-width="3" stroke-linecap="round"/><circle cx="${LX(132)}" cy="100" r="5" fill="${MARK}"/><circle cx="${LX(262)}" cy="122" r="5" fill="${MARK}"/>` + T(LX(126), 156, `${S.settings.left ? 'права' : 'ліва'} рука`) + T(LX(256), 162, `${S.settings.left ? 'ліва' : 'права'} рука`)),
+    strings: () => pic(196, 'Згори вниз: Соль, До, Мі, Ля', T(188, 16, 'ближче до обличчя', SOFT) + '<rect x="76" y="28" width="240" height="140" rx="8" fill="url(#wood)"/><path d="M136 28v140M196 28v140M256 28v140" stroke="var(--fret)" stroke-width="2.5"/>' + [0, 1, 2, 3].map(s => `<path d="M66 ${46 + s * 35}H316" stroke="${col(s)}" stroke-width="${[3.5, 5.5, 4.5, 3][s]}"/><rect x="2" y="${31 + s * 35}" width="64" height="30" rx="15" fill="${col(s)}"/><text x="34" y="${52 + s * 35}" text-anchor="middle" font-size="17" font-weight="800" fill="${ON}">${NAMES[s]}</text>`).join('') + T(188, 189, 'ближче до підлоги', SOFT)),
     drift: () => pic(176, 'Учора нота була точною, сьогодні вона трохи занизька', '<rect x="150" y="6" width="20" height="150" rx="4" fill="var(--good)" opacity=".18"/><path d="M160 6V156" stroke="var(--soft)" stroke-width="2"/><path d="M160 128C160 98 108 104 92 60" fill="none" stroke="var(--bad)" stroke-width="4" stroke-linecap="round"/>' + ball(160, 126, 'var(--good)', tickAt(160, 126)) + ball(92, 54, 'var(--bad)', '<path d="M84 54h16" stroke="var(--bg)" stroke-width="4.5" stroke-linecap="round"/>') + T(222, 132, 'учора') + T(92, 22, 'сьогодні')),
     pegs: () => pic(146, 'Занизько: підтягни. Точно. Зависоко: ослаб.', '<rect x="150" y="34" width="20" height="78" rx="4" fill="var(--good)" opacity=".18"/><path d="M52 73H268" stroke="var(--line)" stroke-width="4"/>' + T(52, 24, 'занизько') + T(160, 24, 'точно') + T(268, 24, 'зависоко') + ball(52, 73, 'var(--bad)', arrow(52, 83, 63, 'var(--bg)', 4)) + ball(160, 73, 'var(--good)', tickAt(160, 73)) + ball(268, 73, 'var(--bad)', arrow(268, 63, 83, 'var(--bg)', 4)) + T(52, 134, 'підтягни', 'fill:var(--bad)') + T(160, 134, 'грай', 'fill:var(--good)') + T(268, 134, 'ослаб', 'fill:var(--bad)')),
-    where: () => pic(170, 'Місце, де гриф зʼєднується з корпусом', uke() + `<circle class="halo" cx="${LX(192)}" cy="84" r="24" fill="${DOT}" style="transform-origin:${LX(192)}px 84px"/><circle cx="${LX(192)}" cy="84" r="24" fill="none" stroke="${DOT}" stroke-width="5"/><path d="M${LX(192)} 112V138" stroke="${DOT}" stroke-width="3" stroke-linecap="round"/>` + T(LX(192), 158, 'грай отут', `fill:${DOT}`)),
-    strum: () => pic(176, 'Один рух униз через усі струни', uke() + arrow(LX(214), 30, 140, DOT, 9) + T(LX(140), 146, 'один рух униз')),
+    where: () => pic(170, 'Місце, де гриф зʼєднується з корпусом', uke() + `<circle class="halo" cx="${LX(192)}" cy="84" r="24" fill="${DOT}" style="transform-origin:${LX(192)}px 84px"/><circle cx="${LX(192)}" cy="84" r="24" fill="none" stroke="${MARK}" stroke-width="5"/><path d="M${LX(192)} 112V138" stroke="${MARK}" stroke-width="3" stroke-linecap="round"/>` + T(LX(192), 158, 'грай отут', `fill:${MARK}`)),
+    strum: () => pic(176, 'Один рух униз через усі струни', uke() + arrow(LX(214), 30, 140, MARK, 9) + T(LX(140), 146, 'один рух униз')),
     press: () => pic(168, 'Палець одразу за поріжком, ближче до корпусу', flip('<rect x="6" y="92" width="308" height="40" rx="5" fill="var(--neck2)"/><path d="M86 82V96M232 82V96" stroke="var(--fret)" stroke-width="9" stroke-linecap="round"/><path d="M6 74L86 77L208 88L232 77H314" stroke="var(--s2)" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M186 22a20 20 0 0 1 40 0V66a20 20 0 0 1-40 0Z" fill="#e9b48c"/><path d="M193 74q13 8 26 0" stroke="#c98a5e" stroke-width="2.5" fill="none" stroke-linecap="round"/>') + `<path d="M${LX(152)} 44H${LX(174)}" stroke="var(--good)" stroke-width="4" stroke-linecap="round"/>` + T(LX(122), 50, 'отут', 'fill:var(--good)') + T(LX(38), 155, 'головка', SOFT) + T(LX(286), 155, 'корпус', SOFT) + T(LX(210), 155, 'поріжок', SOFT)),
     chord: () => { const f = [[1, 196, 44], [2, 224, 30], [3, 252, 40], [4, 280, 62]], hx = v => S.settings.left ? 462 - v : v; return pic(200, 'Схема акорду й номери пальців', `<g transform="translate(0 4)">${chordSvg(chords.C).replace('<svg ', '<svg width="150" height="188" ')}</g><g fill="#e9b48c"><rect x="${hx(238) - 54}" y="104" width="108" height="78" rx="26"/>${f.map(([, x, y]) => `<rect x="${hx(x) - 12}" y="${y}" width="24" height="${140 - y}" rx="12"/>`).join('')}<rect x="${hx(182) - 12}" y="92" width="24" height="76" rx="12" transform="rotate(${S.settings.left ? 20 : -20} ${hx(182)} 160)"/></g>${f.map(([n, x, y]) => `<circle cx="${hx(x)}" cy="${y + 14}" r="11" fill="${DOT}" stroke="#4a1d05" stroke-width="1.5"/><text x="${hx(x)}" y="${y + 20}" text-anchor="middle" font-size="16" font-weight="800" fill="${DOT_INK}">${n}</text>`).join('')}`); },
-    swing: () => pic(170, 'Униз на рахунок, угору між рахунками', [0, 1, 2, 3].map(k => arrow(36 + k * 71, 24, 100, DOT, 8) + arrow(71 + k * 71, 100, 24, 'var(--soft)', 4) + T(36 + k * 71, 134, k + 1, 'font-size:22px') + T(71 + k * 71, 132, 'і', 'fill:var(--soft)')).join('') + T(160, 162, 'рука рухається без зупинки', SOFT)),
+    swing: () => pic(170, 'Униз на рахунок, угору між рахунками', [0, 1, 2, 3].map(k => arrow(36 + k * 71, 24, 100, MARK, 8) + arrow(71 + k * 71, 100, 24, 'var(--soft)', 4) + T(36 + k * 71, 134, k + 1, 'font-size:22px') + T(71 + k * 71, 132, 'і', 'fill:var(--soft)')).join('') + T(160, 162, 'рука рухається без зупинки', SOFT)),
     party: () => pic(168, 'Укулеле', uke() + [[24, 30, 0], [120, 34, 1], [146, 130, 2], [92, 140, 3], [22, 138, 1], [190, 20, 3], [300, 146, 0], [236, 150, 2]].map(([x, y, s]) => `<path d="M${x} ${y}c-7-12 14-17 19-9c4 7-6 17-10 18c-3 0-6-4-9-9Z" fill="${col(s)}"/>`).join('')),
-    tab: () => { const L = [{ string: 1, fret: 0 }, { string: 1, fret: 2 }, { string: 2, fret: 0 }, { string: 2, fret: 1 }, { string: 2, fret: 3 }, { string: 3, fret: 0 }]; return pic(138, 'Табулатура: чотири лінії це струни, цифри це лади', `<g transform="translate(58 6)">${tabSvg(L, 0)}</g>${[0, 1, 2, 3].map(s => `<text x="50" y="${26 + (3 - s) * 20}" text-anchor="end" font-size="16" font-weight="700" fill="${col(s)}">${NAMES[s]}</text>`).join('')}` + T(190, 128, 'читай зліва направо', SOFT)); }
+    tab: () => { const L = [{ string: 1, fret: 0 }, { string: 1, fret: 2 }, { string: 2, fret: 0 }, { string: 2, fret: 1 }, { string: 2, fret: 3 }, { string: 3, fret: 0 }]; return pic(138, 'Табулатура: чотири лінії це струни, цифри це лади', `<g transform="translate(58 6)">${tabSvg(L, 0)}</g>${[0, 1, 2, 3].map(s => `<text x="50" y="${26 + (3 - s) * 20}" text-anchor="end" font-size="16" font-weight="700" fill="var(--t${s})">${NAMES[s]}</text>`).join('')}` + T(190, 128, 'читай зліва направо', SOFT)); }
   };
 
   /* ---------- уроки ---------- */
@@ -1386,14 +1440,14 @@ nav button:not([aria-current]):hover{color:var(--ink);background:var(--bg)}
     const next = lessons.find(l => !LS(l.id).done), w = weak(), min = Math.round((S.days[day()] || 0) / 60), st = streak();
     const td = toDrill(next), bal = l => LS(l.id).drill ? `, ${scoreText(l)} балів` : '';
     const begun = Object.values(S.lessons).some(l => l.done || l.step);
-    screen(`<section class="hero dark"><div class="hero-art">${headArt()}</div>
-      <h1>${next ? (begun ? 'Продовжуймо' : 'Вчимося грати') : 'Усі уроки пройдено'}</h1>
+    screen(`${notes([[1.5, 9, 44, 8], [1, 32, 50, 6], [1.5, 68, 44, 10], [95, 40, 46, 8], [94, 74, 40, -8]])}<header class="hometop">${logo(38)}<button class="round" data-theme-btn aria-label="Світлі або темні кольори">${ic(isDark() ? 'moon' : 'sun')}</button></header><section class="hero dark"><div class="hero-art">${headArt()}</div>
+      <h1>${next ? (begun ? 'Граймо далі' : 'Вчимося грати на\u00a0укулеле') : 'Усі уроки пройдено'}</h1>
       <div class="today"><span>${ic('clock')}Сьогодні ${min} хв</span>${st ? `<span>${ic('days')}${plural(st, 'день', 'дні', 'днів')} поспіль</span>` : ''}</div>
       ${next ? `<button class="main" data-l="${next.id}"><span><small>${LS(next.id).step ? `Крок ${LS(next.id).step + 1} з ${next.steps.length}${bal(next)}` : `Урок ${lessons.indexOf(next) + 1}`}</small>${next.title}</span>${ic('next')}</button>` : `<button class="main" data-songs><span><small>Далі</small>Пісні та програші</span>${ic('next')}</button>`}
       ${td ? `<button class="ghost" data-drill="${td.id}"><span><b>Відпрацюй: ${td.title}</b><small>${points(td) ? `Уже ${scoreText(td)}` : 'Збери десять балів'}</small></span>${ic('again')}</button>` : ''}
       ${w ? `<button class="ghost" data-weak="${w[0]}"><span><b>Повтори акорд ${w[0]}</b><small>Минулого разу він давався важко</small></span>${ic('again')}</button>` : ''}</section>
-      <div class="neck">${lessons.map((l, i) => { const p = LS(l.id), now = l === next; return `<button class="fret ${p.done ? 'done' : now ? 'next' : ''}" data-l="${l.id}"><span class="lane"><span class="dot" style="--n:${[0, 1, 2, 3, 2, 1][i % 6]}">${p.done ? ic('ok') : i + 1}</span></span><span class="txt"><b>${l.title}</b><small>${l.sub}</small>${p.done ? `<em>Пройдено${bal(l)}</em>` : p.step ? `<em>Крок ${p.step + 1} з ${l.steps.length}${bal(l)}</em>` : now ? '<em>Починай звідси</em>' : ''}</span></button>`; }).join('')}</div>`);
-    view.onclick = e => { const b = e.target.closest('button'); if (!b) return; unlockAudio(); if (b.dataset.l) openLesson(b.dataset.l); else if (b.dataset.drill) { const l = lessons.find(v => v.id === b.dataset.drill); lessonStep(l, l.steps.length - 1); } else if (b.dataset.weak) chordPage(b.dataset.weak); else if ('songs' in b.dataset) go('songs'); };
+      <div class="neck">${lessons.map((l, i) => { const p = LS(l.id), now = l === next; return `<button class="fret ${p.done ? 'done' : now ? 'next' : ''}" data-l="${l.id}"><span class="lane"><span class="dot" style="--n:${[0, 1, 2, 3, 2, 1][i % 6]}">${p.done ? ic('ok') : i + 1}</span></span><span class="lc"><span class="txt"><b>${l.title}</b>${p.done || p.step ? '' : `<small>${l.sub}</small>`}${p.done ? `<em>Пройдено${bal(l)}</em>` : p.step ? `<em>Крок ${p.step + 1} з ${l.steps.length}${bal(l)}</em>` : ''}</span><span class="gox">${ic('more')}</span></span></button>`; }).join('')}</div>`);
+    view.onclick = e => { const b = e.target.closest('button'); if (!b || 'themeBtn' in b.dataset) return; unlockAudio(); if (b.dataset.l) openLesson(b.dataset.l); else if (b.dataset.drill) { const l = lessons.find(v => v.id === b.dataset.drill); lessonStep(l, l.steps.length - 1); } else if (b.dataset.weak) chordPage(b.dataset.weak); else if ('songs' in b.dataset) go('songs'); };
   }
   function openLesson(id) { const p = LS(id); lessonStep(lessons.find(l => l.id === id), p.done ? 0 : p.step); }
   function lessonStep(l, i) {
@@ -1423,7 +1477,7 @@ nav button:not([aria-current]):hover{color:var(--ink);background:var(--bg)}
   const explain = (step, o) => { if (o.drill ? !o.returning && first(o.key) : first(o.key)) Voice.say(`${step.title}. ${step.text}`); };
   function infoStep(raw, o) {
     const step = { ...raw, text: hand(raw.text) };
-    screen(`<section class="lesson info">${topBar(step.title)}<div class="body"><div class="scene"><div class="pic"><div id="art">${ART[step.art]()}</div></div></div><div class="side"><p class="lead">${step.text}</p><div class="tools">${tool('say', 'talk', 'Прочитати вголос')}</div></div></div>${arrowBar(o.pos, true)}</section>`, { bar: false, onBack: o.exit, full: true, arrows: o });
+    screen(`<section class="lesson info">${topBar(step.title)}<div class="body"><div class="scene"><div class="stage"><div class="pic"><div id="art">${ART[step.art]()}</div></div></div></div><div class="side"><p class="lead">${step.text}</p><div class="tools">${tool('say', 'talk', 'Прочитати вголос')}</div></div></div>${EDGES}${arrowBar(o.pos, true)}</section>`, { bar: false, onBack: o.exit, full: true, arrows: o });
     view.onclick = e => { const a = e.target.closest('button')?.dataset.a; if (a === 'say') Voice.say(step.text); else if (a === 'exit') o.exit(); };
     explain(step, o);
   }
@@ -1449,8 +1503,8 @@ nav button:not([aria-current]):hover{color:var(--ink);background:var(--bg)}
 
   function player(step, o) {
     const items = step.items, onlyChords = items.every(it => it.chord);
-    const my = screen(`<section class="lesson">${topBar(step.title, EAR)}<div class="body"><div class="scene">${o.drill ? scoreBar(o.drill.score) : ''}<p id="what"></p><div class="pic"><div id="art"></div><div id="fx"></div></div>${items.length > 1 ? '<div class="tabwrap" id="tab"></div>' : ''}</div>
-      <div class="side">${sayBox(openText(step, o))}<div class="tools">${tool('demo', 'play', 'Приклад')}${tool('text', 'talk', 'Пояснення')}${tool('redo', 'again', 'Спочатку')}</div></div></div>${arrowBar(o.pos, o.drill?.score >= 10)}</section>`, { bar: false, onBack: o.exit, full: true, arrows: o });
+    const my = screen(`<section class="lesson">${topBar(step.title, EAR)}<div class="body"><div class="scene">${o.drill ? scoreBar(o.drill.score) : ''}<div class="stage"><p id="what"></p><div class="pic"><div id="art"></div><div id="fx"></div></div></div>${items.length > 1 ? '<div class="tabwrap" id="tab"></div>' : ''}</div>
+      <div class="side">${sayBox(openText(step, o))}<div class="tools">${tool('demo', 'play', 'Приклад')}${tool('text', 'talk', 'Пояснення')}${tool('redo', 'again', 'Спочатку')}</div></div></div>${EDGES}${arrowBar(o.pos, o.drill?.score >= 10)}</section>`, { bar: false, onBack: o.exit, full: true, arrows: o });
     again = () => player(step, o.drill ? { ...o, returning: true } : o);
     started = Date.now();
     let ex = new Engine.Exercise(items, chords, open()), demo = 0, lastHint = '', lastAt = 0, finished = false, micOk = null;
@@ -1550,9 +1604,9 @@ nav button:not([aria-current]):hover{color:var(--ink);background:var(--bg)}
     const pat = [...step.pattern], beat = 60000 / step.bpm, half = beat / 2;
     const stroke = p => p === 'D' ? '<svg viewBox="0 0 24 34" aria-hidden="true"><path d="M12 4V29M4 20l8 9 8-9"/></svg>' : p === 'U' ? '<svg viewBox="0 0 24 34" aria-hidden="true"><path d="M12 30V5M4 14l8-9 8 9"/></svg>' : '';
     const D = o.drill, title = step.chord ? describe({ chord: step.chord }) : 'Струни відкриті';
-    const my = screen(`<section class="lesson">${topBar(step.title, EAR)}<div class="body"><div class="scene">${D ? scoreBar(D.score) : ''}<p id="what">${title}</p><div class="pic"><div id="art">${step.chord ? chordSvg(chords[step.chord]) : ART.strum()}</div><div id="fx"></div></div>
+    const my = screen(`<section class="lesson">${topBar(step.title, EAR)}<div class="body"><div class="scene">${D ? scoreBar(D.score) : ''}<div class="stage"><p id="what">${title}</p><div class="pic"><div id="art">${step.chord ? chordSvg(chords[step.chord]) : ART.strum()}</div><div id="fx"></div></div></div>
       <div class="beats" role="img" aria-label="Схема бою: ${pat.map(p => p === 'D' ? 'униз' : p === 'U' ? 'угору' : 'пауза').join(', ')}">${pat.map((p, i) => `<span class="${p === '.' ? 'rest' : p === 'U' ? 'up' : ''}"><b>${stroke(p)}</b><small>${i % 2 ? 'і' : i / 2 + 1}</small></span>`).join('')}</div></div>
-      <div class="side">${sayBox(openText(step, o))}<div class="tools">${tool('redo', 'play', 'Почати')}${tool('text', 'talk', 'Пояснення')}</div></div></div>${arrowBar(o.pos, D?.score >= 10)}</section>`, { bar: false, onBack: o.exit, full: true, arrows: o });
+      <div class="side">${sayBox(openText(step, o))}<div class="tools">${tool('redo', 'play', 'Почати')}${tool('text', 'talk', 'Пояснення')}</div></div></div>${EDGES}${arrowBar(o.pos, D?.score >= 10)}</section>`, { bar: false, onBack: o.exit, full: true, arrows: o });
     started = Date.now();
     const startButton = $('.tools [data-a=redo]'); startButton.classList.add('go');
     let busy = false, onsets = [], rec = false, mic = null, turnId = 0, silent = 0;
@@ -1620,21 +1674,22 @@ nav button:not([aria-current]):hover{color:var(--ink);background:var(--bg)}
   /* ---------- тюнер ---------- */
   const LETTER = ['G', 'C', 'E', 'A'];
   // кілки, якщо дивитися спереду: зліва До й Соль, справа Мі й Ля
-  const PEG = [{ x: 140, y: 126, nut: 149 }, { x: 140, y: 66, nut: 163 }, { x: 200, y: 66, nut: 177 }, { x: 200, y: 126, nut: 191 }];
+  const PEG = [{ x: 118, y: 124, nut: 150 }, { x: 118, y: 64, nut: 163 }, { x: 222, y: 64, nut: 177 }, { x: 222, y: 124, nut: 190 }];
   const mir = x => S.settings.left ? 340 - x : x;
-  const stringPath = (s, bend) => { const p = PEG[s], x = mir(p.x), n = mir(p.nut); return `M${x} ${p.y}Q${(x + n) / 2 + bend} ${(p.y + 188) / 2} ${n} 188Q${n - bend * 0.8} 212 ${n} 236`; };
+  const stringPath = (s, bend) => { const p = PEG[s], x = mir(p.x), n = mir(p.nut); return `M${x} ${p.y}Q${(x + n) / 2 + bend} ${(p.y + 194) / 2} ${n} 194Q${n - bend * 0.8} 223 ${n} 252`; };
+  const HEAD = 'M140 196C139 172 117 172 114 150L104 46C102 22 122 14 142 18C155 21 160 30 170 30S185 21 198 18C218 14 238 22 236 46L226 150C223 172 201 172 200 196';
   function headArt(all) {   // all: усі кілки з галочками
-    let h = '<svg viewBox="0 0 340 230" aria-hidden="true">';
-    PEG.forEach((p, s) => { const d = p.x < 170 ? -1 : 1, k = mir(170 + d * 86), e = mir(170 + d * 40); h += `<path d="M${e} ${p.y}H${k}" stroke="#b9c4c0" stroke-width="5"/><rect class="knob" data-k="${s}" x="${k - 12}" y="${p.y - 17}" width="24" height="34" rx="10"/>`; });
-    h += '<path d="M140 184H200V236H140Z" fill="var(--neck)"/><path d="M140 218H200" stroke="var(--fret)" stroke-width="3"/>' +
-      '<path d="M140 188C139 172 119 170 117 150L111 46C110 26 126 15 144 20C155 23 161 32 170 32C179 32 185 23 196 20C214 15 230 26 229 46L223 150C221 170 201 172 200 188Z" fill="var(--neck2)" stroke="#8a5a40" stroke-width="2"/>' +
-      '<path d="M126 46C126 34 135 30 145 34C155 38 161 46 170 46C179 46 185 38 195 34C205 30 214 34 214 46" fill="none" stroke="#8a5a40" stroke-width="2" stroke-linecap="round"/>' +
-      '<rect x="137" y="184" width="66" height="8" rx="2" fill="#f3ead9"/>';
-    PEG.forEach((p, s) => { h += `<path class="str" data-w="${s}" d="${stringPath(s, 0)}"/><circle cx="${mir(p.x)}" cy="${p.y}" r="7.5" fill="#dfe6e3" stroke="#6d7a76" stroke-width="2"/>`; });
+    let h = '<svg viewBox="0 0 340 252" aria-hidden="true">';
+    PEG.forEach(p => { const d = p.x < 170 ? -1 : 1, k = p.x + d * 68; h += `<rect x="${Math.min(p.x, k)}" y="${p.y - 4}" width="68" height="8" rx="3" fill="#aeb6b8"/><rect x="${k - 17}" y="${p.y - 19}" width="34" height="38" rx="14" fill="url(#knob)"/>`; });
+    h += '<path d="M140 190H200V252H140Z" fill="#53290f"/><path d="M140 234H200" stroke="var(--fret)" stroke-width="4"/>' +
+      `<path d="${HEAD}Z" fill="url(#body)"/><path d="${HEAD}" fill="none" stroke="#e08c4c" stroke-width="3"/>` +
+      '<g fill="none" stroke="#6d3110" stroke-opacity=".28" stroke-width="1.3"><path d="M118 32C124 80 116 120 124 158"/><path d="M131 26C126 80 136 130 131 164"/><path d="M146 28C152 80 141 130 148 176"/><path d="M160 34C156 90 165 140 159 190"/><path d="M174 36C180 90 170 140 176 190"/><path d="M188 30C183 80 194 130 188 180"/><path d="M203 26C208 80 199 130 206 166"/><path d="M219 32C214 80 222 120 214 160"/></g>' +
+      '<rect x="134" y="192" width="72" height="10" rx="3" fill="#fbf3e4"/>';
+    PEG.forEach((p, s) => { h += `<path class="str" data-w="${s}" d="${stringPath(s, 0)}"/><circle cx="${mir(p.x)}" cy="${p.y}" r="12" fill="url(#metal)" stroke="#5d6466"/><circle cx="${mir(p.x)}" cy="${p.y}" r="5" fill="#7d8587"/>`; });
     PEG.forEach((p, s) => { const x = mir(170 + (p.x < 170 ? -86 : 86)); h += `<g transform="translate(${x} ${p.y})"><g class="mark${all ? ' ok' : ''}" data-m="${s}"><circle r="16"/><path class="up" d="M0 9V-8M-7 -1L0 -8L7 -1"/><path class="down" d="M0 -9V8M-7 1L0 8L7 1"/><path class="tick" d="M-7 0L-2 6L8 -6"/></g></g>`; });
     return h + '</svg>';
   }
-  const headSvg = () => headArt() + PEG.map((p, s) => `<button class="sb" data-s="${s}" style="left:${mir(p.x < 170 ? 33 : 307) / 3.4}%;top:${(p.y < 100 ? 50 : 142) / 2.3}%;--c:${col(s)}"><b>${Engine.STRINGS[s]}</b><small>${LETTER[s]}</small></button>`).join('');
+  const headSvg = () => headArt() + PEG.map((p, s) => `<button class="sb" data-s="${s}" style="left:${mir(p.x < 170 ? 33 : 307) / 3.4}%;top:${(p.y < 100 ? 54 : 134) / 2.52}%;--c:${col(s)}"><b>${Engine.STRINGS[s]}</b><small>${LETTER[s]}</small></button>`).join('');
   const VOICE_ICON = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/>${on ? '<path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/>' : '<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>Голос`;
 
   /* Полотно тюнера: кулька показує висоту, під нею слід останніх секунд */
@@ -1696,7 +1751,7 @@ nav button:not([aria-current]):hover{color:var(--ink);background:var(--bg)}
         if (ring > 0.5) { g.globalAlpha = 0.28; g.fillStyle = v.shown ? color : C.soft; g.beginPath(); g.arc(bx, Y, R + ring, 0, 7); g.fill(); g.globalAlpha = 1; }
         g.beginPath(); g.arc(bx, Y, R, 0, 7); g.fillStyle = v.shown && v.live ? color : C.card; g.fill();
         g.lineWidth = 3; g.strokeStyle = v.shown ? color : C.soft; g.setLineDash(v.shown ? [] : [5, 7]); g.stroke(); g.setLineDash([]);
-        g.fillStyle = v.shown && v.live ? C.bg : C.ink; g.textAlign = 'center';
+        g.fillStyle = v.shown && v.live ? '#0e2b22' : C.ink; g.textAlign = 'center';
         const face = 'system-ui,Roboto,sans-serif';
         if (!v.shown) { g.font = '700 26px ' + face; g.fillText('♪', bx, Y + 9); return; }
         g.font = '800 19px ' + face; g.fillText(v.name, bx, Y + 1);
@@ -1711,10 +1766,11 @@ nav button:not([aria-current]):hover{color:var(--ink);background:var(--bg)}
     let level = 0, plucks = 0, heard = 0, advise = false, ready = -1, demo = -1, demoTill = 0, failed = false, small = false, raf = 0, text = '', dom = '', bent = -1, said = '', saidAt = -1e9;
     const voiceBtn = `<button class="tn-voice" data-a="voice" aria-pressed="${S.settings.voice}" aria-label="Голосові підказки">${VOICE_ICON(S.settings.voice)}</button>`;
     const my = screen(`<section class="tn">${L ? topBar(o.step.title, voiceBtn) : `<div class="tn-top"><h1>Тюнер</h1>${voiceBtn}</div>`}
-      <div class="say" id="say" role="status">${L ? o.step.text : 'Зіграй одну струну'}</div>
+      <div class="panel dark"><div class="tnote" id="tnote" aria-hidden="true"><b>♪</b>&nbsp;</div>
       <div class="tn-axis" aria-hidden="true"><span>♭ низько</span><span>точно</span><span>високо ♯</span></div>
       <div class="tn-scope"><canvas aria-hidden="true"></canvas></div>
-      <div class="tn-head" role="group" aria-label="Струни: натисни, щоб почути зразок">${headSvg()}</div>
+      <div class="say" id="say" role="status">${L ? o.step.text : 'Зіграй одну струну'}</div>
+      <div class="tn-head" role="group" aria-label="Струни: натисни, щоб почути зразок">${headSvg()}</div></div>
       ${L ? arrowBar(o.pos) : ''}</section>`, { bar: !L, onBack: L ? o.exit : null, full: true, arrows: L ? o : null });
     const sc = scope($('canvas', view)), calm = matchMedia('(prefers-reduced-motion:reduce)');
     const all = q => [...view.querySelectorAll(q)].sort((a, b) => Object.values(a.dataset)[0] - Object.values(b.dataset)[0]);
@@ -1753,6 +1809,7 @@ nav button:not([aria-current]):hover{color:var(--ink);background:var(--bg)}
       const key = [on, dir, sound, T.ok].join();
       if (key !== dom) {
         dom = key;
+        $('#tnote').innerHTML = on < 0 ? '<b>♪</b>&nbsp;' : `<b>${LETTER[on]}${on || !S.settings.lowG ? 4 : 3}</b>Струна ${names[on]}`;
         for (let i = 0; i < 4; i++) {
           const kind = i === on && dir ? dir : T.ok[i] ? 'ok' : '', cls = (i === on ? ' on' : '') + (kind ? ' ' + kind : '');
           btns[i].className = 'sb' + cls; marks[i].setAttribute('class', 'mark' + cls);
@@ -1830,7 +1887,7 @@ nav button:not([aria-current]):hover{color:var(--ink);background:var(--bg)}
       <p id="vs" role="status">${voiceText()}</p>
       <div class="row"><button class="btn" data-a="test">Перевірити голос</button>${PHONE ? '<button class="btn" data-a="inst">Встановити голос</button>' : ''}</div><p id="vt" role="status"></p>
       ${PHONE ? '' : '<p class="soft">В Edge український голос працює через інтернет: текст підказок надсилається до Microsoft. Звук із мікрофона не надсилається нікуди.</p>'}</section>
-      <section class="group"><h2>Гра</h2><div class="set"><label for="left">Я шульга<small>Схеми віддзеркалюються</small></label>${chk('left')}</div>
+      <section class="group"><h2>Гра</h2><div class="set"><label for="theme">Кольори</label>${sel('theme', [['auto', 'Як у системі'], ['light', 'Світлі'], ['dark', 'Темні']])}</div><div class="set"><label for="left">Я шульга<small>Схеми віддзеркалюються</small></label>${chk('left')}</div>
       <div class="set"><label for="sens">Чутливість мікрофона<small>Менша, якщо довкола шумно</small></label>${sel('sens', [['low', 'Менша'], ['mid', 'Звичайна'], ['high', 'Більша']])}</div>
       <div class="set"><label for="lowG">Низька струна Соль<small>Вмикай, лише якщо в тебе набір Low G</small></label>${chk('lowG')}</div>
       <div class="set"><label for="a4">Стрій</label>${sel('a4', [[432, '432 Гц'], [440, '440 Гц'], [442, '442 Гц']])}</div></section>
@@ -1838,7 +1895,7 @@ nav button:not([aria-current]):hover{color:var(--ink);background:var(--bg)}
     // список голосів приходить із запізненням, а в Edge залежить ще й від інтернету
     const poll = setInterval(() => { const t = voiceText(), b = $('#vs'); if (b && b.textContent !== t) b.textContent = t; }, 700);
     cleanup = () => clearInterval(poll);
-    view.onchange = e => { const t = e.target; if (!(t.id in v) || tab !== 'settings') return; v[t.id] = t.type === 'checkbox' ? t.checked : t.id === 'sens' ? t.value : +t.value; applySettings(); save(); };
+    view.onchange = e => { const t = e.target; if (!(t.id in v) || tab !== 'settings') return; v[t.id] = t.type === 'checkbox' ? t.checked : t.id === 'sens' || t.id === 'theme' ? t.value : +t.value; applySettings(); save(); };
     let sure = false;
     view.onclick = e => {
       const b = e.target.closest('button'), a = b && b.dataset.a;
