@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdJIFZe57Z2lGNo0akzfUVwtjvWVC+PrA1vt2V7Y59I=' 'sha256-t/6WOFr4qlR/Lpn903uo2ryd79susqMXrctDhziZEUA=' 'sha256-qKlxe0w8NPsR/vRKC5Gnjg/JjpvPcSpz8eOnjlHUQtk=' 'sha256-pgsu/Ga17dEr2F2Cw7+P6EtP7bLJNq9bPmN7B5EgWJo=' 'sha256-3I6TsAVDh2WuN532fI9o/5sn9onLD+16+Ro+vRZOJq4='; style-src-elem 'sha256-jzv8caHwDDcbJ7t4ZoE8/YFa4drbrQd1Ju2D6S0aanM=' 'sha256-wyGmjok3WeFg4QdH1lRUBDKKvdL1JLw4XXjZXaSG/lY='; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdJIFZe57Z2lGNo0akzfUVwtjvWVC+PrA1vt2V7Y59I=' 'sha256-yselsdkXV8oDPvgVb+9aBgfpNji3IVsgiT9CvT4c3co=' 'sha256-qKlxe0w8NPsR/vRKC5Gnjg/JjpvPcSpz8eOnjlHUQtk=' 'sha256-pgsu/Ga17dEr2F2Cw7+P6EtP7bLJNq9bPmN7B5EgWJo=' 'sha256-3I6TsAVDh2WuN532fI9o/5sn9onLD+16+Ro+vRZOJq4='; style-src-elem 'sha256-jzv8caHwDDcbJ7t4ZoE8/YFa4drbrQd1Ju2D6S0aanM=' 'sha256-wyGmjok3WeFg4QdH1lRUBDKKvdL1JLw4XXjZXaSG/lY='; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Укулеле: вчуся грати</title>
 <meta name="description" content="Уроки гри на укулеле, які слухають і підказують. Є тюнер, акорди й пісні.">
 <meta name="theme-color" content="#fdf1e3">
@@ -624,6 +624,25 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     reset() {
       this.buf.fill(0); this.env = []; this.count = 0; this.lastOnset = this.heard = -1e9; this.strumAt = this.next = this.first = 0; this.soft = false; this.level = 0; this.id = this.id || 0;
     }
+    /* Що сталося з нотою f від останнього удару. post: найбільша її сила, rise: у скільки разів вона підскочила за 30 мс. turn: наскільки коливання струни
+       за 30 мс розійшлося з тим, яким було б без щипка: щипок починає його заново, а стук і биття струн майже не міняють */
+    jump(f) {
+      const W = Math.round(this.sr * 0.021), hop = W >> 1, H = [1, 2, 3], from = this.N - (this.count - this.lastOnset) - Math.round(this.sr * 0.06);
+      const seen = [];
+      for (let at = Math.max(0, from); at + W <= this.N; at += hop) seen.push(H.map(h => {
+        const w = 2 * Math.PI * f * h / this.sr; let re = 0, im = 0;
+        for (let i = 0; i < W; i++) { const v = this.buf[at + i] * (0.5 - 0.5 * Math.cos(2 * Math.PI * (i + 0.5) / W)), a = w * (at + i); re += v * Math.cos(a); im -= v * Math.sin(a); }
+        return [re * 4 / W, im * 4 / W];
+      }));
+      const size = v => Math.sqrt(v.reduce((s, [re, im]) => s + re * re + im * im, 0));
+      let rise = 0, post = 0, turn = 0;
+      seen.forEach((v, i) => {
+        post = Math.max(post, size(v)); if (i < 3) return;
+        const was = seen[i - 3]; rise = Math.max(rise, size(v) / (size(was) + 1e-9));
+        turn = Math.max(turn, size(v.map(([re, im], h) => [re - was[h][0], im - was[h][1]])));
+      });
+      return { rise, post, turn };
+    }
     push(block, t = 0) {
       const ev = [], L = block.length, sub = 256, sr = this.sr;
       this.buf.copyWithin(0, L); this.buf.set(block, this.N - L);
@@ -662,7 +681,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
         const need = W + Math.floor(sr / fMin) + 2;
         const p = ready ? detectPitch(this.buf.subarray(this.N - need), sr, W, fMin) : null;
         if (p && p.clarity > 0.86) this.heard = this.count;
-        if (p) ev.push({ type: 'pitch', midi: toMidi(p.freq, this.a4), freq: p.freq, clarity: p.clarity });
+        if (p) ev.push({ type: 'pitch', midi: toMidi(p.freq, this.a4), freq: p.freq, clarity: p.clarity, t, jump: () => this.jump(p.freq) });
       }
       if (this.strumAt && this.count >= this.strumAt) {
         this.strumAt = this.next; this.next = 0; this.first = this.count;
@@ -730,18 +749,26 @@ nav button:not([aria-current]):hover{background:var(--chip)}
   class Exercise {
     constructor(items, chords, open) {
       this.items = items; this.chords = chords; this.open = open;
-      this.i = 0; this.mistakes = 0; this.fails = 0; this.last = null; this.quiet();
+      this.i = 0; this.mistakes = 0; this.fails = 0; this.last = null; this.peak = 0; this.at = -1e9; this.quiet();
       this.fresh = true;
     }
     get item() { return this.items[this.i]; }
     get done() { return this.i >= this.items.length; }
-    quiet() { this.run = 0; this.cur = null; this.reported = false; }
+    quiet() { this.run = 0; this.cur = null; this.reported = this.sure = false; }
     /* Те саме спочатку, без паузи: памʼять про щойно зігране лишається, бо струна ще дзвенить */
     restart() { this.i = 0; this.mistakes = 0; this.fails = 0; }
+    /* Та сама нота знову: чи це новий щипок? Биття струн, стук і палець, що торкнувся ладу, теж схожі на удар,
+       але струна від них не звучить наново. */
+    replucked(ev) {
+      if (!ev.jump) return true;
+      const { rise, post, turn } = ev.jump(), gap = this.onsetAt - this.at;
+      if (gap < 600 && post > this.peak * 3) { this.peak = post; this.run = 5; return false; }   // спершу палець став на лад, а щипок аж тепер
+      return gap > 220 && (turn > this.peak * (gap < 300 ? 0.8 : 0.5) || rise > 4.5);
+    }
     feed(ev) {
       if (this.done) return null;
       const it = this.item;
-      if (ev.type === 'onset') { this.fresh = true; this.onset = ev.id; this.quiet(); return null; }
+      if (ev.type === 'onset') { this.fresh = true; this.onset = ev.id; this.onsetAt = ev.t; this.quiet(); return null; }
       if (it.chord) {
         if (ev.type !== 'strum' || (ev.id === this.used && !ev.soft)) return null;   // удар попередньої ноти не рахуємо
         const c = this.chords[it.chord], r = judgeChord(ev, c, this.chords, this.open, this.fails);
@@ -765,8 +792,11 @@ nav button:not([aria-current]):hover{background:var(--chip)}
       const want = this.open[it.string] + it.fret;
       const ringing = m === this.last && !this.fresh;       // ще дзвенить попередня нота
       if (ringing) return null;
+      if (m === this.last && this.run >= 3 && !this.sure) {
+        if (this.replucked(ev)) this.sure = true; else { if (this.run >= 5) this.fresh = false; return null; }
+      }
       if (m === want && Math.abs(ev.midi - want) < 0.4 && this.run >= 3) {
-        this.i++; this.used = this.onset; this.last = m; this.fresh = false; this.quiet();
+        this.i++; this.used = this.onset; this.last = m; this.fresh = false; this.at = ev.t - this.onsetAt < 400 ? this.onsetAt : ev.t - 60; this.peak = ev.jump ? ev.jump().post : 0; this.quiet();
         return { good: true, item: it };
       }
       if (this.run >= 11 && !this.reported) {
