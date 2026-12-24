@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdJIFZe57Z2lGNo0akzfUVwtjvWVC+PrA1vt2V7Y59I=' 'sha256-n2c4xD1SPpwoABzVXbaMpIQzAsRdX5hD+BaVKejTBws=' 'sha256-B22yR2cz1tG6tn9gEDCgczxMQSlFXkmNFPRyBirfCos=' 'sha256-b3RXP02XBDcKxwS7idoTJk7nJ9MkOtTeTf2XYBbwOpI=' 'sha256-aJ803qpNJbapxGaOl13z8eIVuHYj62xG0XPWQd2rmto='; style-src-elem 'sha256-jFgML82eBSTCAgccfWKANF07BG9xxBFJBDqgZv9zBfA=' 'sha256-HsBaQxudIhzkIGquLzQ7sdVjqZMRuIKvgQ4CBgQoU2I='; style-src-attr 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdJIFZe57Z2lGNo0akzfUVwtjvWVC+PrA1vt2V7Y59I=' 'sha256-n2c4xD1SPpwoABzVXbaMpIQzAsRdX5hD+BaVKejTBws=' 'sha256-qKlxe0w8NPsR/vRKC5Gnjg/JjpvPcSpz8eOnjlHUQtk=' 'sha256-b3RXP02XBDcKxwS7idoTJk7nJ9MkOtTeTf2XYBbwOpI=' 'sha256-mZXjpNoJWMIHtg51U1VQffYoysDENx7/z0iUA1HcgQI='; style-src-elem 'sha256-jFgML82eBSTCAgccfWKANF07BG9xxBFJBDqgZv9zBfA=' 'sha256-HsBaQxudIhzkIGquLzQ7sdVjqZMRuIKvgQ4CBgQoU2I='; style-src-attr 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Укулеле: вчуся грати</title>
 <meta name="description" content="Уроки гри на укулеле, які слухають і підказують. Є тюнер, акорди й пісні.">
 <meta name="theme-color" content="#fdf1e3">
@@ -945,7 +945,8 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     D: { say: 'Ре мажор', frets: [2, 2, 2, 0], fingers: [1, 2, 3, 0], how: 'Три пальці поруч на другому ладу: струни Соль, До і Мі.' },
     Em: { say: 'Мі мінор', frets: [0, 4, 3, 2], fingers: [0, 3, 2, 1], how: 'Сходинками: вказівний на струну Ля, другий лад, середній на Мі, третій лад, підмізинний на До, четвертий лад.' },
     E7: { say: 'Мі септакорд', frets: [1, 2, 0, 2], fingers: [1, 2, 0, 3], how: 'Вказівний на струну Соль, перший лад. Середній на До, другий лад. Підмізинний на Ля, другий лад.' },
-    Gm: { say: 'Соль мінор', frets: [0, 2, 3, 1], fingers: [0, 2, 3, 1], how: 'Вказівний на струну Ля, перший лад. Середній на До, другий лад. Підмізинний на Мі, третій лад.' }
+    Gm: { say: 'Соль мінор', frets: [0, 2, 3, 1], fingers: [0, 2, 3, 1], how: 'Вказівний на струну Ля, перший лад. Середній на До, другий лад. Підмізинний на Мі, третій лад.' },
+    B7: { say: 'Сі септакорд', frets: [4, 3, 2, 0], fingers: [3, 2, 1, 0], how: 'Сходинками: вказівний на струну Мі, другий лад, середній на До, третій лад, підмізинний на Соль, четвертий лад.' }
   };
   Object.keys(chords).forEach(k => { chords[k].id = k; });
 
@@ -973,7 +974,10 @@ nav button:not([aria-current]):hover{background:var(--chip)}
       items: mel('c.75 c.25 d1 c1 f1 e2 c.75 c.25 d1 c1 g1 f2 c.75 c.25 C1 a1 f1 e1 d1 q.75 q.25 a1 f1 g1 f2') },
     { id: 'four', title: 'Програш «Чотири акорди»', level: 2, bpm: 80, note: 'До, Ля мінор, Фа, Соль септакорд. На них тримаються сотні пісень.', items: chs('C C Am Am F F G7 G7 C C Am Am F F G7 G7 C') },
     { id: 'campfire', title: 'Програш біля вогнища', level: 2, bpm: 80, note: 'Мінорний настрій: Ля мінор, Фа, До, Соль.', items: chs('Am Am F F C C G G Am Am F F C C G G Am') },
-    { id: 'blues', title: 'Маленький блюз', level: 3, bpm: 85, note: "П'ять акордів, один палець часто лишається на місці.", items: chs('C7 C7 C7 C7 F F C7 C7 G7 F C7 C7') }
+    { id: 'blues', title: 'Маленький блюз', level: 3, bpm: 85, note: "П'ять акордів, один палець часто лишається на місці.", items: chs('C7 C7 C7 C7 F F C7 C7 G7 F C7 C7') },
+    // лише послідовність акордів: мелодія, вступ і слова захищені авторським правом
+    { id: 'nothing', title: 'Nothing Else Matters: супровід', level: 3, bpm: 140, note: 'Metallica. Акорди куплета, щоб грати разом із записом. Спершу вивчи Em, D і B7 у розділі «Акорди».',
+      items: chs('Em Em D C Em Em D C Em Em D C G B7 Em Em', 3) }
   ];
 
   const info = (title, text, art) => ({ type: 'info', title, text, art });
@@ -1863,7 +1867,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
   // обрис мелодії: висота ноти і колір струни
   function contour(items) {
     const o = Engine.openMidi(false);
-    return `<svg viewBox="0 0 104 64" aria-hidden="true"><path d="M0 12H104M0 25H104M0 38H104M0 51H104" stroke="${CREAM}" stroke-width="1" opacity=".28"/>${items.slice(0, 13).map((it, i) => { const x = 7 + i * 7.5; return it.chord ? `<rect x="${x - 2.4}" y="${14 + 'CAFG'.indexOf(it.chord[0]) * 5}" width="4.8" height="22" rx="2.4" fill="${DOT}"/>` : `<circle cx="${x}" cy="${53 - (o[it.string] + it.fret - 60) * 3}" r="3.8" fill="${col(it.string)}"/>`; }).join('')}</svg>`;
+    return `<svg viewBox="0 0 104 64" aria-hidden="true"><path d="M0 12H104M0 25H104M0 38H104M0 51H104" stroke="${CREAM}" stroke-width="1" opacity=".28"/>${items.slice(0, 13).map((it, i) => { const x = 7 + i * 7.5; return it.chord ? `<rect x="${x - 2.4}" y="${14 + 'CAFGDEB'.indexOf(it.chord[0]) * 4}" width="4.8" height="22" rx="2.4" fill="${DOT}"/>` : `<circle cx="${x}" cy="${53 - (o[it.string] + it.fret - 60) * 3}" r="3.8" fill="${col(it.string)}"/>`; }).join('')}</svg>`;
   }
   function songPage(s) {
     player({ title: s.title, text: s.note, items: s.items, bpm: s.bpm }, { ...pager(songs, songs.indexOf(s), songPage, songList), result: m => { const p = S.songs[s.id]; S.songs[s.id] = { best: p ? Math.min(p.best, m) : m, plays: (p ? p.plays : 0) + 1 }; save(); } });
