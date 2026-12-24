@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdJIFZe57Z2lGNo0akzfUVwtjvWVC+PrA1vt2V7Y59I=' 'sha256-t/6WOFr4qlR/Lpn903uo2ryd79susqMXrctDhziZEUA=' 'sha256-qKlxe0w8NPsR/vRKC5Gnjg/JjpvPcSpz8eOnjlHUQtk=' 'sha256-pgsu/Ga17dEr2F2Cw7+P6EtP7bLJNq9bPmN7B5EgWJo=' 'sha256-TTeMQdGlbB2ixtVxzAwhwbsol6o1wzOaujDaa49S7yk='; style-src-elem 'sha256-jzv8caHwDDcbJ7t4ZoE8/YFa4drbrQd1Ju2D6S0aanM=' 'sha256-wyGmjok3WeFg4QdH1lRUBDKKvdL1JLw4XXjZXaSG/lY='; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdJIFZe57Z2lGNo0akzfUVwtjvWVC+PrA1vt2V7Y59I=' 'sha256-t/6WOFr4qlR/Lpn903uo2ryd79susqMXrctDhziZEUA=' 'sha256-qKlxe0w8NPsR/vRKC5Gnjg/JjpvPcSpz8eOnjlHUQtk=' 'sha256-pgsu/Ga17dEr2F2Cw7+P6EtP7bLJNq9bPmN7B5EgWJo=' 'sha256-Zh8zXdQ1T2V4lKwpdxMyAIPwKggLm15mk62GCxbMKBU='; style-src-elem 'sha256-jzv8caHwDDcbJ7t4ZoE8/YFa4drbrQd1Ju2D6S0aanM=' 'sha256-wyGmjok3WeFg4QdH1lRUBDKKvdL1JLw4XXjZXaSG/lY='; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Укулеле: вчуся грати</title>
 <meta name="description" content="Уроки гри на укулеле, які слухають і підказують. Є тюнер, акорди й пісні.">
 <meta name="theme-color" content="#fdf1e3">
@@ -1524,12 +1524,14 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     view.onclick = e => { const b = e.target.closest('button'); if (!b || 'themeBtn' in b.dataset) return; unlockAudio(); if (b.dataset.l) openLesson(b.dataset.l); else if (b.dataset.drill) { const l = lessons.find(v => v.id === b.dataset.drill); lessonStep(l, l.steps.length - 1); } else if (b.dataset.weak) chordPage(b.dataset.weak); else if ('songs' in b.dataset) go('songs'); };
   }
   function openLesson(id) { const p = LS(id); lessonStep(lessons.find(l => l.id === id), p.done ? 0 : p.step); }
+  // з першого кроку назад: у пройдений урок на його кінець, у непройдений туди, де зупинились, щоб не перескочити кроки
+  function lessonBack(l) { const b = lessons[lessons.indexOf(l) - 1]; if (!b) return home(); const p = LS(b.id); lessonStep(b, p.done ? b.steps.length - 1 : p.step); }
   function lessonStep(l, i) {
     const p = LS(l.id);
     if (i >= l.steps.length) { p.done = true; p.step = 0; save(); return lessonDone(l); }
     if (!p.done) { p.step = i; save(); }
     const step = l.steps[i];
-    const opts = { key: step, pos: { i, n: l.steps.length }, next: () => lessonStep(l, i + 1), exit: home, prev: i ? () => lessonStep(l, i - 1) : home };
+    const opts = { key: step, pos: { i, n: l.steps.length }, next: () => lessonStep(l, i + 1), exit: home, prev: i ? () => lessonStep(l, i - 1) : () => lessonBack(l) };
     if (step.drill) {
       opts.lesson = l; opts.drill = drillOf(l); opts.returning = !!p.drill;
       p.drill = { score: 0, ...p.drill, at: Date.now() }; save();
