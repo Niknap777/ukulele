@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdJIFZe57Z2lGNo0akzfUVwtjvWVC+PrA1vt2V7Y59I=' 'sha256-yselsdkXV8oDPvgVb+9aBgfpNji3IVsgiT9CvT4c3co=' 'sha256-qKlxe0w8NPsR/vRKC5Gnjg/JjpvPcSpz8eOnjlHUQtk=' 'sha256-pgsu/Ga17dEr2F2Cw7+P6EtP7bLJNq9bPmN7B5EgWJo=' 'sha256-3I6TsAVDh2WuN532fI9o/5sn9onLD+16+Ro+vRZOJq4='; style-src-elem 'sha256-jzv8caHwDDcbJ7t4ZoE8/YFa4drbrQd1Ju2D6S0aanM=' 'sha256-wyGmjok3WeFg4QdH1lRUBDKKvdL1JLw4XXjZXaSG/lY='; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdJIFZe57Z2lGNo0akzfUVwtjvWVC+PrA1vt2V7Y59I=' 'sha256-7nvE23G9X+x/hJGHKOdhVksYjQXER/SnYk5TOVX0S24=' 'sha256-qKlxe0w8NPsR/vRKC5Gnjg/JjpvPcSpz8eOnjlHUQtk=' 'sha256-pgsu/Ga17dEr2F2Cw7+P6EtP7bLJNq9bPmN7B5EgWJo=' 'sha256-3I6TsAVDh2WuN532fI9o/5sn9onLD+16+Ro+vRZOJq4='; style-src-elem 'sha256-jzv8caHwDDcbJ7t4ZoE8/YFa4drbrQd1Ju2D6S0aanM=' 'sha256-wyGmjok3WeFg4QdH1lRUBDKKvdL1JLw4XXjZXaSG/lY='; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Укулеле: вчуся грати</title>
 <meta name="description" content="Уроки гри на укулеле, які слухають і підказують. Є тюнер, акорди й пісні.">
 <meta name="theme-color" content="#fdf1e3">
@@ -643,6 +643,23 @@ nav button:not([aria-current]):hover{background:var(--chip)}
       });
       return { rise, post, turn };
     }
+    /* Дві струни разом (До й Соль) повторюються зі спільним періодом, і визначник чує низьку ноту, якої ніхто не грав: її основного тону
+       в звуці майже немає. Повертає справжні ноти, гучніша перша, або null, якщо нота одна */
+    voices(f) {
+      const m = toMidi(f, this.a4);
+      if (m > 59.5) return null;   // спільний період майже завжди нижчий за найнижчу струну
+      const W = 2048, o = this.N - W, K = [1, 2, 3, 4, 5, 6], h = K.map(k => {
+        const w = 2 * Math.PI * f * k / this.sr; let re = 0, im = 0;
+        for (let i = 0; i < W; i++) { const v = this.buf[o + i] * hann(i, W); re += v * Math.cos(w * i); im += v * Math.sin(w * i); }
+        return Math.hypot(re, im);
+      });
+      const top = Math.max(...h);
+      // нижче за низьку Соль нот не буває. Трохи вище бувають, тож там не має бути ні основного тону, ні пʼятої гармоніки (квінта: 2 і 3)
+      if (h[0] > top * (m < 53.5 ? 0.3 : 0.05) || (m >= 53.5 && h[4] > top * 0.05)) return null;
+      const strong = K.filter(k => k > 1 && h[k - 1] > top * 0.2);
+      return strong.filter(k => !strong.some(q => q < k && k % q === 0)).sort((a, b) => h[b - 1] - h[a - 1])
+        .map(k => ({ midi: toMidi(f * k, this.a4), freq: f * k, jump: () => this.jump(f * k) }));
+    }
     push(block, t = 0) {
       const ev = [], L = block.length, sub = 256, sr = this.sr;
       this.buf.copyWithin(0, L); this.buf.set(block, this.N - L);
@@ -681,7 +698,11 @@ nav button:not([aria-current]):hover{background:var(--chip)}
         const need = W + Math.floor(sr / fMin) + 2;
         const p = ready ? detectPitch(this.buf.subarray(this.N - need), sr, W, fMin) : null;
         if (p && p.clarity > 0.86) this.heard = this.count;
-        if (p) ev.push({ type: 'pitch', midi: toMidi(p.freq, this.a4), freq: p.freq, clarity: p.clarity, t, jump: () => this.jump(p.freq) });
+        if (p) {
+          const e = { type: 'pitch', midi: toMidi(p.freq, this.a4), freq: p.freq, clarity: p.clarity, t, jump: () => this.jump(p.freq) };
+          const voices = this.tuner || p.clarity < 0.87 ? null : this.voices(p.freq);
+          ev.push(voices ? Object.assign(e, voices[0], { voices }) : e);
+        }
       }
       if (this.strumAt && this.count >= this.strumAt) {
         this.strumAt = this.next; this.next = 0; this.first = this.count;
@@ -750,11 +771,11 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     constructor(items, chords, open) {
       this.items = items; this.chords = chords; this.open = open;
       this.i = 0; this.mistakes = 0; this.fails = 0; this.last = null; this.peak = 0; this.at = -1e9; this.quiet();
-      this.fresh = true;
+      this.fresh = true; this.heardAt = this.onsetAt = -1e9; this.rang = [];   // rang: останні зіграні ноти, їхні струни ще можуть дзвеніти
     }
     get item() { return this.items[this.i]; }
     get done() { return this.i >= this.items.length; }
-    quiet() { this.run = 0; this.cur = null; this.reported = this.sure = false; }
+    quiet() { this.run = 0; this.cur = null; this.reported = this.sure = this.struck = false; }
     /* Те саме спочатку, без паузи: памʼять про щойно зігране лишається, бо струна ще дзвенить */
     restart() { this.i = 0; this.mistakes = 0; this.fails = 0; }
     /* Та сама нота знову: чи це новий щипок? Биття струн, стук і палець, що торкнувся ладу, теж схожі на удар,
@@ -763,7 +784,15 @@ nav button:not([aria-current]):hover{background:var(--chip)}
       if (!ev.jump) return true;
       const { rise, post, turn } = ev.jump(), gap = this.onsetAt - this.at;
       if (gap < 600 && post > this.peak * 3) { this.peak = post; this.run = 5; return false; }   // спершу палець став на лад, а щипок аж тепер
-      return gap > 220 && (turn > this.peak * (gap < 300 ? 0.8 : 0.5) || rise > 4.5);
+      // палець, що сів на лад, теж трохи озвучує струну, але слабко: тихій ноті потрібен різкіший стрибок
+      return gap > 220 && ((!ev.voices && turn > this.peak * (gap < 300 ? 0.8 : 0.5)) || rise > (post > this.peak * 0.4 ? 4.5 : 9));
+    }
+    /* Чи нота справді зазвучала щойно, а не тягнеться з минулого */
+    plucked(ev) {
+      if (!ev.jump) return true;
+      const { rise, post, turn } = ev.jump();
+      // щипок сусідньої струни домішується до turn, тож коли дзвенять дві, віримо лише стрибку: стара струна дає до 2, дотик до 4, щипок від 8
+      return ev.voices ? rise > 4.5 : rise > 2.5 || turn > post * 0.6;
     }
     feed(ev) {
       if (this.done) return null;
@@ -786,17 +815,30 @@ nav button:not([aria-current]):hover{background:var(--chip)}
         return { good: false, item: it, hint: r.hint, res: r };
       }
       if (ev.type !== 'pitch' || ev.clarity < 0.87) return null;
-      const m = Math.round(ev.midi);
-      if (m !== this.cur) { this.cur = m; this.run = 0; this.reported = false; }
-      this.run++;
+      // струна вже стихла й зазвучала знов: це щипок, навіть якщо затихий для події onset
+      if (ev.t - this.heardAt > 250) { this.fresh = true; this.onsetAt = ev.t; this.quiet(); }
+      this.heardAt = ev.t;
       const want = this.open[it.string] + it.fret;
+      if (ev.voices) {
+        // звучать дві струни: слухаємо потрібну, далі ту, за якою вже стежимо, далі нову, і лише тоді ті, що дзвенять із минулих нот
+        const V = ev.voices, is = n => V.find(v => Math.round(v.midi) === n);
+        ev = { ...ev, ...(is(want) || (this.struck && is(this.cur)) || V.find(v => !this.rang.includes(Math.round(v.midi))) || is(this.last)) };
+      }
+      const m = Math.round(ev.midi);
+      if (m !== this.cur) { this.cur = m; this.run = 0; this.reported = this.struck = false; }
+      this.run++;
       const ringing = m === this.last && !this.fresh;       // ще дзвенить попередня нота
       if (ringing) return null;
       if (m === this.last && this.run >= 3 && !this.sure) {
         if (this.replucked(ev)) this.sure = true; else { if (this.run >= 5) this.fresh = false; return null; }
       }
+      // інша струна, що лишилася дзвеніти з минулих нот: ні помилка, ні влучання, доки її не щипнули
+      if (m !== this.last && !this.struck && this.run >= 3) {
+        if (this.run < 6 || this.run % 6 === 0) this.struck = this.plucked(ev);
+        if (!this.struck) return null;
+      }
       if (m === want && Math.abs(ev.midi - want) < 0.4 && this.run >= 3) {
-        this.i++; this.used = this.onset; this.last = m; this.fresh = false; this.at = ev.t - this.onsetAt < 400 ? this.onsetAt : ev.t - 60; this.peak = ev.jump ? ev.jump().post : 0; this.quiet();
+        this.i++; this.used = this.onset; this.last = m; this.rang = [m, ...this.rang.filter(v => v !== m)].slice(0, 3); this.fresh = false; this.at = ev.t - this.onsetAt < 400 ? this.onsetAt : ev.t - 60; this.peak = ev.jump ? ev.jump().post : 0; this.quiet();
         return { good: true, item: it };
       }
       if (this.run >= 11 && !this.reported) {
