@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdJIFZe57Z2lGNo0akzfUVwtjvWVC+PrA1vt2V7Y59I=' 'sha256-n2c4xD1SPpwoABzVXbaMpIQzAsRdX5hD+BaVKejTBws=' 'sha256-qKlxe0w8NPsR/vRKC5Gnjg/JjpvPcSpz8eOnjlHUQtk=' 'sha256-b3RXP02XBDcKxwS7idoTJk7nJ9MkOtTeTf2XYBbwOpI=' 'sha256-7UaEDXVmtvfvsv0n8I7Ou6StI64c3DWWxTjs7kVw5Tc='; style-src-elem 'sha256-jzv8caHwDDcbJ7t4ZoE8/YFa4drbrQd1Ju2D6S0aanM=' 'sha256-wyGmjok3WeFg4QdH1lRUBDKKvdL1JLw4XXjZXaSG/lY='; style-src-attr 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdJIFZe57Z2lGNo0akzfUVwtjvWVC+PrA1vt2V7Y59I=' 'sha256-t/6WOFr4qlR/Lpn903uo2ryd79susqMXrctDhziZEUA=' 'sha256-qKlxe0w8NPsR/vRKC5Gnjg/JjpvPcSpz8eOnjlHUQtk=' 'sha256-pgsu/Ga17dEr2F2Cw7+P6EtP7bLJNq9bPmN7B5EgWJo=' 'sha256-TTeMQdGlbB2ixtVxzAwhwbsol6o1wzOaujDaa49S7yk='; style-src-elem 'sha256-jzv8caHwDDcbJ7t4ZoE8/YFa4drbrQd1Ju2D6S0aanM=' 'sha256-wyGmjok3WeFg4QdH1lRUBDKKvdL1JLw4XXjZXaSG/lY='; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Укулеле: вчуся грати</title>
 <meta name="description" content="Уроки гри на укулеле, які слухають і підказують. Є тюнер, акорди й пісні.">
 <meta name="theme-color" content="#fdf1e3">
+<meta name="voice" content="voice/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -883,7 +884,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
       const lead = better ? `Вже краще: ${slips(n)} замість ${INSTEAD[p.mistakes] || p.mistakes}.` : p && n === p.mistakes ? `Знову ${slips(n)}.` : p && p.mistakes ? `Цього разу ${slips(n)}. Спробуй повільніше.` : `${n === 1 ? 'Лише одна помилка' : cap(slips(n))}.`;
       const where = !top ? '' : n === 1 ? ` Збивається ${top.name}.` : clear ? ` Найчастіше збивається ${top.name}.` : list.length === 2 ? ` Збиваються ${list[0].name} і ${list[1].name}.` : ' Помилки в різних місцях.';
       const say = better && clear ? `Вже краще, але ще збивається ${top.say}.` : better ? 'Вже краще, але ще є помилки, грай повільніше.'
-        : clear ? `${n === 1 ? 'Збивається' : 'Найчастіше збивається'} ${top.say}.` : `${cap(slips(n))} в різних місцях, грай повільніше.`;
+        : clear ? `${n === 1 ? 'Збивається' : 'Найчастіше збивається'} ${top.say}.` : `${n > 10 ? 'Багато помилок' : cap(slips(n))} в різних місцях, грай повільніше.`;
       return { text: lead + where, say };
     }
     rhythm(r, points) {
@@ -897,6 +898,19 @@ nav button:not([aria-current]):hover{background:var(--chip)}
         say: why ? why[0] : !points ? `Є ${r.missed ? 'удари повз вогник' : 'зайві удари'}, рахуй уголос.` : few === 1 ? `Майже рівно, лише один удар ${r.missed ? 'повз вогник' : 'зайвий'}.` : `Майже рівно, але є ${r.missed ? 'удари повз вогник' : 'зайві удари'}.`
       };
     }
+  }
+
+  /* Складає фразу з уже озвучених шматків, якнайменшою їх кількістю. known: чи є такий шматок */
+  function compose(text, known) {
+    const w = text.trim().split(/\s+/), best = [[]];
+    for (let j = 1; j <= w.length; j++) {
+      best[j] = null;
+      for (let i = 0; i < j; i++) {
+        if (!best[i] || (best[j] && best[j].length <= best[i].length + 1)) continue;
+        const s = w.slice(i, j).join(' '); if (known(s)) best[j] = best[i].concat(s);
+      }
+    }
+    return best[w.length];
   }
 
   /* Синтез щипка струни (Карплус — Стронг): для прикладів і для тестів */
@@ -921,7 +935,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     return out;
   }
 
-  return { STRINGS, ORD, openMidi, toFreq, toMidi, noteName, rms, detectPitch, findPeaks, findParts, analyseChord, judgeChord, chordTip, chordHint, noteHint, Listener, Tuner, Exercise, analyseRhythm, drillProblem, drillPoints, Drill, pluck };
+  return { STRINGS, ORD, NOM, RHYTHM, openMidi, toFreq, toMidi, noteName, rms, detectPitch, findPeaks, findParts, analyseChord, judgeChord, chordTip, chordHint, noteHint, Listener, Tuner, Exercise, analyseRhythm, drillProblem, drillPoints, Drill, pluck, compose };
 });
 
 </script>
@@ -1089,10 +1103,61 @@ nav button:not([aria-current]):hover{background:var(--chip)}
   }
   if (synth) synth.getVoices();   // просимо браузер почати завантаження списку
 
+  /* Вшитий голос сайту: готові записи фраз. Є лише там, де сторінка про нього каже (meta name=voice) */
+  const base = !window.AndroidVoice && document.querySelector('meta[name=voice]')?.content;
+  const Bank = {
+    state: base ? 'wait' : 'none', clips: new Map(), packs: {}, urls: new Map(), audio: null,
+    async load() {
+      try {
+        const { packs } = await (await fetch(base + 'index.json')).json();
+        for (const p in packs) for (const [text, at, len, dur] of packs[p].clips) this.clips.set(text, { file: packs[p].file, at, len, dur });
+        this.hints = packs.hint.file; this.state = 'ok';
+      } catch (e) { this.state = 'none'; }
+    },
+    parts(text) { return this.state === 'ok' ? Engine.compose(text, s => this.clips.has(s)) : null; },
+    pack(file) {
+      if (!this.packs[file]) {
+        this.packs[file] = fetch(base + file).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); });
+        this.packs[file].catch(() => { delete this.packs[file]; });
+      }
+      return this.packs[file];
+    },
+    async url(text) {
+      if (!this.urls.has(text)) { const c = this.clips.get(text), b = await this.pack(c.file); this.urls.set(text, URL.createObjectURL(new Blob([new Uint8Array(b, c.at, c.len)], { type: 'audio/mpeg' }))); }
+      return this.urls.get(text);
+    }
+  };
+  if (base) Bank.load();
+
   const Voice = {
+    get bank() { return Bank.state === 'ok'; },
+    // підказки під час гри мають звучати одразу, тому завантажуємо їх заздалегідь
+    warm() { if (Bank.state === 'ok' && this.enabled) Bank.pack(Bank.hints).catch(() => {}); },
+    async play(p, parts) {
+      const live = () => this.pending === p, total = parts.reduce((s, t) => s + Bank.clips.get(t).dur + 0.3, 0);
+      clearTimeout(p.timer); p.timer = setTimeout(() => this.finish(p.id), 12000);   // повільний інтернет
+      let urls;
+      try { urls = await Promise.all(parts.map(t => Bank.url(t))); } catch (e) { if (live()) this.finish(p.id); return; }
+      if (!live()) return;
+      clearTimeout(p.timer); p.timer = setTimeout(() => this.finish(p.id), 3000 + total * 1000 / this.rate);
+      const a = Bank.audio = Bank.audio || new Audio();
+      for (let i = 0; i < urls.length; i++) {
+        const ok = await new Promise(done => {
+          p.halt = () => { a.onended = a.onerror = null; a.pause(); done(false); };
+          a.onended = () => done(true); a.onerror = () => done(false);
+          a.src = urls[i]; a.playbackRate = this.rate; a.play().catch(() => done(false));
+        });
+        if (!live()) return;
+        if (!ok) break;
+        if (i < urls.length - 1) await new Promise(r => setTimeout(r, (/[.!?]$/.test(parts[i]) ? 260 : /[,:]$/.test(parts[i]) ? 90 : 0) / this.rate));
+        if (!live()) return;
+      }
+      this.finish(p.id);
+    },
     enabled: true, rate: 1, pending: null, seq: 0,
     status() {
       if (window.AndroidVoice) return AndroidVoice.status();
+      if (Bank.state !== 'none') return Bank.state;
       return ukVoice() ? 'ok' : synth && now() - born < VOICE_WAIT ? 'wait' : 'missing';
     },
     finish(id) {
@@ -1111,8 +1176,11 @@ nav button:not([aria-current]):hover{background:var(--chip)}
         if (window.AndroidVoice) { if (!AndroidVoice.speak(text, this.rate, id)) this.finish(id); return; }
         const speak = () => {
           if (this.pending !== p) return;
+          if (Bank.state === 'wait') { setTimeout(speak, 60); return; }
+          const parts = Bank.parts(text);
+          if (parts) { this.play(p, parts); return; }
           const voice = ukVoice();
-          if (!voice) { if (this.status() === 'wait') setTimeout(speak, 100); else this.finish(id); return; }
+          if (!voice) { if (synth && now() - born < VOICE_WAIT) setTimeout(speak, 100); else this.finish(id); return; }
           const u = p.utterance = new SpeechSynthesisUtterance(text);   // посилання тримаємо, інакше onend може не прийти
           u.voice = voice; u.lang = voice.lang; u.rate = this.rate; u.onend = u.onerror = () => this.finish(id);
           // онлайн-голос починає із затримкою: відлік ведемо від справжнього початку
@@ -1124,7 +1192,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     },
     stop() {
       if (!this.pending) return;
-      if (window.AndroidVoice) AndroidVoice.stop(); else if (synth) synth.cancel();
+      if (window.AndroidVoice) AndroidVoice.stop(); else { if (this.pending.halt) this.pending.halt(); if (synth) synth.cancel(); }
       this.finish();
     }
   };
@@ -1514,7 +1582,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     const my = screen(`<section class="lesson">${topBar(step.title, EAR)}<div class="body"><div class="scene">${o.drill ? scoreBar(o.drill.score) : ''}<div class="stage"><p id="what"></p><div class="pic"><div id="art"></div><div id="fx"></div></div></div>${items.length > 1 ? '<div class="tabwrap" id="tab"></div>' : ''}</div>
       <div class="side">${sayBox(openText(step, o))}<div class="tools">${tool('demo', 'play', 'Приклад')}${tool('text', 'talk', 'Пояснення')}${tool('redo', 'again', 'Спочатку')}</div></div></div>${EDGES}${arrowBar(o.pos, o.drill?.score >= 10)}</section>`, { bar: false, onBack: o.exit, full: true, arrows: o });
     again = () => player(step, o.drill ? { ...o, returning: true } : o);
-    started = Date.now();
+    started = Date.now(); Voice.warm();
     let ex = new Engine.Exercise(items, chords, open()), demo = 0, lastHint = '', lastAt = 0, finished = false, micOk = null;
     let problems = [], calm = 0;                 // відпрацювання: що не вийшло в цьому колі; доки не чіпати коментар
     const spoken = new Set();
@@ -1894,7 +1962,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
       <div class="set"><label for="rate">Швидкість голосу</label>${sel('rate', [[0.8, 'Повільно'], [1, 'Звичайно'], [1.25, 'Швидко']])}</div>
       <p id="vs" role="status">${voiceText()}</p>
       <div class="row"><button class="btn" data-a="test">Перевірити голос</button>${PHONE ? '<button class="btn" data-a="inst">Встановити голос</button>' : ''}</div><p id="vt" role="status"></p>
-      ${PHONE ? '' : '<p class="soft">В Edge український голос працює через інтернет: текст підказок надсилається до Microsoft. Звук із мікрофона не надсилається нікуди.</p>'}</section>
+      ${PHONE || document.querySelector('meta[name=voice]') ? '' : '<p class="soft">В Edge український голос працює через інтернет: текст підказок надсилається до Microsoft. Звук із мікрофона не надсилається нікуди.</p>'}</section>
       <section class="group"><h2>Гра</h2><div class="set"><label for="theme">Кольори</label>${sel('theme', [['auto', 'Як у системі'], ['light', 'Світлі'], ['dark', 'Темні']])}</div><div class="set"><label for="left">Я шульга<small>Схеми віддзеркалюються</small></label>${chk('left')}</div>
       <div class="set"><label for="sens">Чутливість мікрофона<small>Менша, якщо довкола шумно</small></label>${sel('sens', [['low', 'Менша'], ['mid', 'Звичайна'], ['high', 'Більша']])}</div>
       <div class="set"><label for="lowG">Низька струна Соль<small>Вмикай, лише якщо в тебе набір Low G</small></label>${chk('lowG')}</div>
