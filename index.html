@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdJIFZe57Z2lGNo0akzfUVwtjvWVC+PrA1vt2V7Y59I=' 'sha256-t/6WOFr4qlR/Lpn903uo2ryd79susqMXrctDhziZEUA=' 'sha256-qKlxe0w8NPsR/vRKC5Gnjg/JjpvPcSpz8eOnjlHUQtk=' 'sha256-pgsu/Ga17dEr2F2Cw7+P6EtP7bLJNq9bPmN7B5EgWJo=' 'sha256-Zh8zXdQ1T2V4lKwpdxMyAIPwKggLm15mk62GCxbMKBU='; style-src-elem 'sha256-jzv8caHwDDcbJ7t4ZoE8/YFa4drbrQd1Ju2D6S0aanM=' 'sha256-wyGmjok3WeFg4QdH1lRUBDKKvdL1JLw4XXjZXaSG/lY='; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdJIFZe57Z2lGNo0akzfUVwtjvWVC+PrA1vt2V7Y59I=' 'sha256-t/6WOFr4qlR/Lpn903uo2ryd79susqMXrctDhziZEUA=' 'sha256-qKlxe0w8NPsR/vRKC5Gnjg/JjpvPcSpz8eOnjlHUQtk=' 'sha256-pgsu/Ga17dEr2F2Cw7+P6EtP7bLJNq9bPmN7B5EgWJo=' 'sha256-3I6TsAVDh2WuN532fI9o/5sn9onLD+16+Ro+vRZOJq4='; style-src-elem 'sha256-jzv8caHwDDcbJ7t4ZoE8/YFa4drbrQd1Ju2D6S0aanM=' 'sha256-wyGmjok3WeFg4QdH1lRUBDKKvdL1JLw4XXjZXaSG/lY='; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Укулеле: вчуся грати</title>
 <meta name="description" content="Уроки гри на укулеле, які слухають і підказують. Є тюнер, акорди й пісні.">
 <meta name="theme-color" content="#fdf1e3">
@@ -1692,7 +1692,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     // відпрацювання триває саме, тож його можна зупинити
     const halt = () => {
       turnId++; busy = rec = false; silent = 0; Voice.stop(); Sound.stop(); logTime();
-      view.querySelectorAll('.beats .now').forEach(c => c.classList.remove('now')); $('#what').textContent = title; face('play', 'Продовжити');
+      view.querySelectorAll('.beats .now').forEach(c => c.classList.remove('now')); $('#what').textContent = title; startButton.disabled = false; face('play', D ? 'Продовжити' : 'Почати');
     };
     const listen = () => { mic = Mic.start((evs, level, muted) => { meter(level, muted); if (rec) evs.forEach(e => e.type === 'onset' && onsets.push(e.t)); }, micOpts()).then(() => true, e => { mic = null; if (my === session) micError(e); return false; }); };
     listen();
@@ -1743,9 +1743,9 @@ nav button:not([aria-current]):hover{background:var(--chip)}
       setSay(`Влучних ударів: ${r.hits} з ${expected.length}. ${hint}`, r.ok ? 'good' : 'bad');
       startButton.disabled = false; face('again', 'Ще раз'); logTime();
       if (r.ok) { won(true); spark1(); }
-      if (!r.ok || first('praise ' + step.title)) Voice.say(hint);
+      if (r.why || !r.ok || first('praise ' + step.title)) Voice.say(hint);   // підказку кажемо щоразу, похвалу один раз
     };
-    view.onclick = e => { const a = e.target.closest('button')?.dataset.a; if (!a) return; if (a === 'redo') { if (D && busy) halt(); else run(); } else if (a === 'text') { if (D && busy) halt(); if (!busy) { setSay(step.text); Voice.say(step.text); } } else if (a === 'exit') o.exit(); };
+    view.onclick = e => { const a = e.target.closest('button')?.dataset.a; if (!a) return; if (a === 'redo') { if (D && busy) halt(); else run(); } else if (a === 'text') { if (busy) halt(); setSay(step.text); Voice.say(step.text); } else if (a === 'exit') o.exit(); };
     explain(step, o);
   }
 
