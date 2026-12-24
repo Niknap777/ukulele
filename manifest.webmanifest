@@ -1,0 +1,17 @@
+{
+  "name": "Укулеле: вчуся грати",
+  "short_name": "Укулеле",
+  "lang": "uk",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#12302f",
+  "theme_color": "#12302f",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
