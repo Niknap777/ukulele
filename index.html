@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdJIFZe57Z2lGNo0akzfUVwtjvWVC+PrA1vt2V7Y59I=' 'sha256-ke2S8DUW5KE029zPtvyCySt2uPpEQmfYCgfGCN88fjM=' 'sha256-qKlxe0w8NPsR/vRKC5Gnjg/JjpvPcSpz8eOnjlHUQtk=' 'sha256-pgsu/Ga17dEr2F2Cw7+P6EtP7bLJNq9bPmN7B5EgWJo=' 'sha256-3I6TsAVDh2WuN532fI9o/5sn9onLD+16+Ro+vRZOJq4='; style-src-elem 'sha256-jzv8caHwDDcbJ7t4ZoE8/YFa4drbrQd1Ju2D6S0aanM=' 'sha256-wyGmjok3WeFg4QdH1lRUBDKKvdL1JLw4XXjZXaSG/lY='; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdJIFZe57Z2lGNo0akzfUVwtjvWVC+PrA1vt2V7Y59I=' 'sha256-ke2S8DUW5KE029zPtvyCySt2uPpEQmfYCgfGCN88fjM=' 'sha256-qKlxe0w8NPsR/vRKC5Gnjg/JjpvPcSpz8eOnjlHUQtk=' 'sha256-4Zkj7zeHvHU1TvZLpTCYKk0rt44dxBeqLGCmqjBLTjU=' 'sha256-Odk+pWnSgzz5ilmzx0EK8onqeGUw9LJECbLpCOCQ5zc='; style-src-elem 'sha256-xasdTynqKShG1fwXlzR8YKupHKeYJmaFvF1kqfmudbg=' 'sha256-61r7MNyRbMlC8LxTkhtYKPYgUl8oUyl1EXNk/8FoHII='; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Укулеле: вчуся грати</title>
 <meta name="description" content="Уроки гри на укулеле, які слухають і підказують. Є тюнер, акорди й пісні.">
 <meta name="theme-color" content="#fdf1e3">
@@ -236,6 +236,10 @@ select{font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--
 @media (max-height:700px){.info .body{gap:12px}.say{min-height:94px;font-size:16px;padding:8px 12px}.top{min-height:62px;padding-top:6px}.tnote{padding-top:8px}.tnote b{font-size:34px}.ribbon span{height:46px}.tools button{min-height:50px}.arrows{height:calc(78px + env(safe-area-inset-bottom))}.ar{width:60px;height:60px}.lead{font-size:18px}.body{gap:8px;padding-bottom:10px}.rail{height:28px}.beats b{height:52px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}.mark,.halo,.look,.ar.lit .ic,.ar.lit::before,.fret.next .dot::after,.body,.wave,.bit,.done-page .mark *,.rail .new::before{animation:none!important}.picks{display:none}.pop{animation:show 1s linear}
 @keyframes show{0%,70%{opacity:1}100%{opacity:0}}}
+/* кнопка голосу на уроці: як позначка мікрофона поруч */
+.lesson .tn-voice{flex-direction:column;justify-content:center;gap:2px;width:54px;padding:0;font-size:12.5px;line-height:1.15;color:var(--soft);border-radius:16px}
+.lesson .tn-voice svg{box-sizing:border-box;width:38px;height:38px;padding:8px;border-radius:50%;background:var(--card);box-shadow:var(--sh)}
+.lesson .tn-voice[aria-pressed=false]{color:var(--bad)}
 
 </style>
 <style>
@@ -301,6 +305,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
 @media (min-width:900px) and (max-height:700px){.say{min-height:110px;font-size:19px;padding:14px 20px}.arrows{height:86px}.ar{width:62px;height:62px}.body{row-gap:14px}.stage{padding:16px 20px}.tools button{min-height:62px}.hero h1{font-size:30px}.motto{display:none}}
 /* великий екран: усе трохи більше, бо читають з відстані */
 @media (min-width:1600px) and (min-height:850px){main,nav{zoom:1.15}#view:has(>.neck){--w:calc(100vw/1.15)}.hero{min-height:min(690px,calc(87vh - 88px))}}
+.lesson .tn-voice{width:70px;font-size:14px}.lesson .tn-voice svg{width:44px;height:44px;padding:10px}
 
 </style>
 </head>
@@ -1268,9 +1273,10 @@ nav button:not([aria-current]):hover{background:var(--chip)}
       if (!this.pending || (id && this.pending.id !== id)) return;
       const p = this.pending; this.pending = null; speaking = 0; clearTimeout(p.timer); mute(120); p.resolve();
     },
-    say(text) {
+    // asked: людина сама натиснула «прочитати», тож читаємо й тоді, коли підказки вимкнено
+    say(text, asked) {
       this.stop();
-      if (!this.enabled || !text || (!window.AndroidVoice && this.status() === 'missing')) return Promise.resolve();
+      if ((!this.enabled && !asked) || !text || (!window.AndroidVoice && this.status() === 'missing')) return Promise.resolve();
       return new Promise(resolve => {
         const id = 'v' + (++this.seq);
         speaking = 1;
@@ -1506,7 +1512,15 @@ nav button:not([aria-current]):hover{background:var(--chip)}
   // вправу зіграно: «Ще раз» стає поруч зі стрілкою «Далі»
   const won = on => { $('.lesson', view).classList.toggle('won', on); $('.redo', view).hidden = !on; $('.pos', view).hidden = on; if (on) light(); };
   const EAR = `<span class="ear" id="ear" data-e="wait"><span class="earic"><i id="lev"></i>${ic('mic')}</span><span id="eart">зачекай</span></span>`;
-  const topBar = (title, right = '<span class="ear"></span>') => `<header class="top"><button class="round" data-a="exit" aria-label="Закрити" title="Закрити">${ic('close')}</button><h1>${title}</h1>${right}</header>`;
+  // голосові підказки вмикаються й вимикаються просто на уроці
+  const voiceBtn = () => `<button class="tn-voice" data-a="voice" aria-pressed="${S.settings.voice}" aria-label="Голосові підказки" title="${S.settings.voice ? 'Вимкнути' : 'Увімкнути'} голосові підказки">${VOICE_ICON(S.settings.voice)}</button>`;
+  function switchVoice(b) {
+    const v = S.settings.voice = !S.settings.voice;
+    save(); applySettings(); if (v) Voice.warm(); else Voice.stop();
+    b.outerHTML = voiceBtn(); $('.tn-voice', view)?.focus({ preventScroll: true });
+  }
+  view.addEventListener('click', e => { const b = e.target.closest('.lesson [data-a=voice]'); if (b) switchVoice(b); });
+  const topBar = (title, right = '') => `<header class="top"><button class="round" data-a="exit" aria-label="Закрити" title="Закрити">${ic('close')}</button><h1>${title}</h1>${right.includes('data-a="voice"') ? '' : voiceBtn()}${right}</header>`;
   const tool = (a, icon, t) => `<button data-a="${a}">${ic(icon)}<span>${t}</span></button>`;
   const sayBox = t => `<div class="say" id="say" role="status">${ic('talk')}${ic('ok')}${ic('idea')}<span class="say-t">${t}</span></div>`;
 
@@ -1655,12 +1669,12 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     if (first('done ' + l.id)) Voice.say(n ? `Молодець! Урок пройдено. Далі: ${n.title}.` : 'Молодець! Усі уроки пройдено, далі на тебе чекають пісні.');
   }
   // кнопка голосу не має мовчати без пояснення
-  const whyMute = () => !S.settings.voice ? 'Голосові підказки вимкнено. Увімкни їх в «Опціях».' : Voice.status() === 'missing' ? voiceText() : '';
+  const whyMute = () => Voice.status() === 'missing' ? voiceText() : '';
   const explain = (step, o) => { if (o.drill ? !o.returning && first(o.key) : first(o.key)) Voice.say(`${step.title}. ${step.text}`); };
   function infoStep(raw, o) {
     const step = { ...raw, text: hand(raw.text) };
     screen(`<section class="lesson info">${topBar(step.title)}<div class="body"><div class="scene"><div class="stage"><div class="pic"><div id="art">${ART[step.art]()}</div></div></div></div><div class="side"><p class="lead">${step.text}</p><div class="tools">${tool('say', 'talk', 'Прочитати вголос')}</div><p class="novoice" id="nv" role="status"></p></div></div>${EDGES}${arrowBar(o.pos, true)}</section>`, { bar: false, onBack: o.exit, full: true, arrows: o });
-    view.onclick = e => { const a = e.target.closest('button')?.dataset.a; if (a === 'say') { $('#nv').textContent = whyMute(); Voice.say(step.text); } else if (a === 'exit') o.exit(); };
+    view.onclick = e => { const a = e.target.closest('button')?.dataset.a; if (a === 'say') { $('#nv').textContent = whyMute(); Voice.say(step.text, true); } else if (a === 'exit') o.exit(); };
     explain(step, o);
   }
 
@@ -1773,7 +1787,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     view.onclick = e => {
       const a = e.target.closest('button')?.dataset.a; if (!a) return;
       if (a === 'demo') playDemo();
-      else if (a === 'text') { if (demo) playDemo(); if (!finished) setSay(step.text); Voice.say(step.text); }
+      else if (a === 'text') { if (demo) playDemo(); if (!finished) setSay(step.text); Voice.say(step.text, true); }
       else if (a === 'redo') redo();
       else if (a === 'exit') o.exit();
     };
@@ -1840,7 +1854,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
         silent = v.silent ? silent + 1 : 0;
         if (silent > 1) { halt(); Voice.say(v.say); return; }   // ніхто не грає: чекаємо на кнопку
         busy = true;
-        if (v.say) await Voice.say(v.say); else await sleep(900);
+        if (v.say && Voice.enabled) await Voice.say(v.say); else await sleep(v.say ? 1800 : 900);   // без голосу лишаємо час прочитати
         if (gone()) return;
         busy = false; return run(2);
       }
@@ -1849,7 +1863,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
       if (r.ok) { won(true); spark1(); }
       if (r.why || !r.ok || first('praise ' + step.title)) Voice.say(hint);   // підказку кажемо щоразу, похвалу один раз
     };
-    view.onclick = e => { const a = e.target.closest('button')?.dataset.a; if (!a) return; if (a === 'redo') { if (D && busy) halt(); else run(); } else if (a === 'text') { if (busy) halt(); setSay(step.text); Voice.say(step.text); } else if (a === 'exit') o.exit(); };
+    view.onclick = e => { const a = e.target.closest('button')?.dataset.a; if (!a) return; if (a === 'redo') { if (D && busy) halt(); else run(); } else if (a === 'text') { if (busy) halt(); setSay(step.text); Voice.say(step.text, true); } else if (a === 'exit') o.exit(); };
     explain(step, o);
   }
 
@@ -1946,8 +1960,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
   function tuner(o) {
     const L = !!(o && o.step), T = new Engine.Tuner(open()), names = Engine.STRINGS;
     let level = 0, plucks = 0, heard = 0, advise = false, ready = -1, demo = -1, demoTill = 0, failed = false, small = false, raf = 0, text = '', dom = '', bent = -1, said = '', saidAt = -1e9;
-    const voiceBtn = `<button class="tn-voice" data-a="voice" aria-pressed="${S.settings.voice}" aria-label="Голосові підказки">${VOICE_ICON(S.settings.voice)}</button>`;
-    const my = screen(`<section class="tn">${L ? topBar(o.step.title, voiceBtn) : `<div class="tn-top"><h1>Тюнер</h1>${voiceBtn}</div>`}
+    const my = screen(`<section class="tn">${L ? topBar(o.step.title, voiceBtn()) : `<div class="tn-top"><h1>Тюнер</h1>${voiceBtn()}</div>`}
       <div class="panel dark"><div class="tnote" id="tnote" aria-hidden="true"><b>♪</b>&nbsp;</div>
       <div class="tn-axis" aria-hidden="true"><span>♭ низько</span><span>точно</span><span>високо ♯</span></div>
       <div class="tn-scope"><canvas aria-hidden="true"></canvas></div>
