@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdJIFZe57Z2lGNo0akzfUVwtjvWVC+PrA1vt2V7Y59I=' 'sha256-7nvE23G9X+x/hJGHKOdhVksYjQXER/SnYk5TOVX0S24=' 'sha256-qKlxe0w8NPsR/vRKC5Gnjg/JjpvPcSpz8eOnjlHUQtk=' 'sha256-pgsu/Ga17dEr2F2Cw7+P6EtP7bLJNq9bPmN7B5EgWJo=' 'sha256-3I6TsAVDh2WuN532fI9o/5sn9onLD+16+Ro+vRZOJq4='; style-src-elem 'sha256-jzv8caHwDDcbJ7t4ZoE8/YFa4drbrQd1Ju2D6S0aanM=' 'sha256-wyGmjok3WeFg4QdH1lRUBDKKvdL1JLw4XXjZXaSG/lY='; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdJIFZe57Z2lGNo0akzfUVwtjvWVC+PrA1vt2V7Y59I=' 'sha256-ke2S8DUW5KE029zPtvyCySt2uPpEQmfYCgfGCN88fjM=' 'sha256-qKlxe0w8NPsR/vRKC5Gnjg/JjpvPcSpz8eOnjlHUQtk=' 'sha256-pgsu/Ga17dEr2F2Cw7+P6EtP7bLJNq9bPmN7B5EgWJo=' 'sha256-3I6TsAVDh2WuN532fI9o/5sn9onLD+16+Ro+vRZOJq4='; style-src-elem 'sha256-jzv8caHwDDcbJ7t4ZoE8/YFa4drbrQd1Ju2D6S0aanM=' 'sha256-wyGmjok3WeFg4QdH1lRUBDKKvdL1JLw4XXjZXaSG/lY='; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Укулеле: вчуся грати</title>
 <meta name="description" content="Уроки гри на укулеле, які слухають і підказують. Є тюнер, акорди й пісні.">
 <meta name="theme-color" content="#fdf1e3">
@@ -449,6 +449,29 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     ];
   }
 
+  /* Наскільки звук схожий на струни, 0–1. Струна тримає висоту, тож ті самі чіткі піки є і на початку, і в кінці вікна.
+     Голос весь час пливе: піки розмиті й не збігаються */
+  function likeStrings(peaks, parts) {
+    if (!parts || parts.length < 2) return 1;
+    const top = l => l.reduce((m, p) => Math.max(m, p.amp), 1e-9);
+    let all = 0, held = 0;
+    [[parts[0], parts[1]], [parts[1], parts[0]]].forEach(([a, b]) => {
+      const ta = top(a), tb = top(b);
+      a.forEach(p => { if (p.amp < 0.2 * ta || p.midi > 84) return; all += p.amp / ta; if (b.some(v => Math.abs(v.midi - p.midi) < 0.12 && v.amp > 0.03 * tb)) held += p.amp / ta; });
+    });
+    const e = peaks.map(p => p.amp * p.amp).sort((a, b) => b - a), sum = v => v.reduce((a, b) => a + b, 1e-12);
+    return (all ? held / all : 0) * sum(e.slice(0, 5)) / sum(e);
+  }
+
+  /* Чи звучить досі попередній акорд, а не потрібний. Порівнюємо лише ноти, якими вони різняться */
+  function stillPrevious(ev, prev, chord, open) {
+    const notes = c => [...new Set(c.frets.map((f, s) => open[s] + f))], a = notes(chord), b = notes(prev), wins = [ev.peaks, ...(ev.parts || [])];
+    const loud = m => Math.max(...wins.map(l => { let top = 1e-9, v = 0; for (const p of l) { top = Math.max(top, p.amp); if (p.midi - m > -0.5 && p.midi - m < 0.6) v = Math.max(v, p.amp); } return v / top; }));
+    const most = (x, y) => Math.max(0, ...x.filter(m => !y.includes(m)).map(loud));
+    const own = most(a, b), old = most(b, a);
+    return own < 0.06 && old > 0.06 && old > own * 1.5;
+  }
+
   const HARM = [12, 19, 24, 28, 31];
 
   const CLEAR = 0.05;   // −26 дБ від найгучнішого піка: струну добре чути
@@ -707,7 +730,10 @@ nav button:not([aria-current]):hover{background:var(--chip)}
       if (this.strumAt && this.count >= this.strumAt) {
         this.strumAt = this.next; this.next = 0; this.first = this.count;
         const peaks = this.tuner ? [] : findPeaks(this.buf, sr, this.a4);
-        if (!isNoise(peaks)) ev.push({ type: 'strum', id: this.id, peaks, parts: findParts(this.buf, sr, this.a4), soft: !!this.soft });
+        if (!isNoise(peaks)) {
+          const parts = findParts(this.buf, sr, this.a4);
+          ev.push({ type: 'strum', id: this.id, t: t - (this.N + sr * 0.06) / sr * 1000, peaks, parts, like: likeStrings(peaks, parts), soft: !!this.soft });
+        }
       }
       return ev;
     }
@@ -800,17 +826,21 @@ nav button:not([aria-current]):hover{background:var(--chip)}
       if (ev.type === 'onset') { this.fresh = true; this.onset = ev.id; this.onsetAt = ev.t; this.quiet(); return null; }
       if (it.chord) {
         if (ev.type !== 'strum' || (ev.id === this.used && !ev.soft)) return null;   // удар попередньої ноти не рахуємо
-        const c = this.chords[it.chord], r = judgeChord(ev, c, this.chords, this.open, this.fails);
+        const c = this.chords[it.chord], b = this.before, t = ev.t ?? 1e9, since = b ? t - this.beforeAt : 1e9;
+        if (ev.like < 0.4 || since < 300) return null;   // розмова або відгомін щойно зарахованого удару
+        const r = judgeChord(ev, c, this.chords, this.open, this.fails), old = b && b !== c;
+        if (r.pass && old && stillPrevious(ev, b, c, this.open)) { r.pass = false; r.hint = `Схоже, це ${b.say}, а потрібен ${c.say}. Звір пальці зі схемою.`; }
         if (r.pass) {
-          this.i++; this.last = null; this.fails = 0; this.before = c;
+          this.i++; this.last = null; this.fails = 0; this.before = c; this.beforeAt = t; this.echo = false;
           const good = { good: true, item: it }, tip = chordTip(r, c);
           if (tip) good.tip = tip;
           return good;
         }
+        if (ev.like < 0.6) return null;
         if (ev.soft && (r.missing.length > 1 || ev.peaks.every(p => p.amp < 0.001))) return null;   // тихий шурхіт або одна струна: це ще не спроба
-        // щойно зарахований акорд ще дзвенить і може здатися новим ударом: один раз не рахуємо це помилкою
-        const b = this.before; this.before = null;
-        if (b && b !== c && judgeChord(ev, b, this.chords, this.open).pass) return null;
+        // поки пальці переставляють, попередній акорд дзвенить, а струни від дотику озиваються: це не помилка
+        if (since < 1200 && r.missing.length > 1) return null;
+        if (old && (since < 1200 || !this.echo) && judgeChord(ev, b, this.chords, this.open).pass) { this.echo = true; return null; }
         this.mistakes++; this.fails++;
         return { good: false, item: it, hint: r.hint, res: r };
       }
@@ -827,6 +857,8 @@ nav button:not([aria-current]):hover{background:var(--chip)}
       const m = Math.round(ev.midi);
       if (m !== this.cur) { this.cur = m; this.run = 0; this.reported = this.struck = false; }
       this.run++;
+      this.path = this.run === 1 ? [ev.midi] : [...this.path.slice(-2), ev.midi];
+      const even = Math.max(...this.path) - Math.min(...this.path) < 0.25;   // струна тримає висоту, голос пливе
       const ringing = m === this.last && !this.fresh;       // ще дзвенить попередня нота
       if (ringing) return null;
       if (m === this.last && this.run >= 3 && !this.sure) {
@@ -837,7 +869,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
         if (this.run < 6 || this.run % 6 === 0) this.struck = this.plucked(ev);
         if (!this.struck) return null;
       }
-      if (m === want && Math.abs(ev.midi - want) < 0.4 && this.run >= 3) {
+      if (m === want && even && Math.abs(ev.midi - want) < 0.4 && this.run >= 3) {
         this.i++; this.used = this.onset; this.last = m; this.rang = [m, ...this.rang.filter(v => v !== m)].slice(0, 3); this.fresh = false; this.at = ev.t - this.onsetAt < 400 ? this.onsetAt : ev.t - 60; this.peak = ev.jump ? ev.jump().post : 0; this.quiet();
         return { good: true, item: it };
       }
