@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdJIFZe57Z2lGNo0akzfUVwtjvWVC+PrA1vt2V7Y59I=' 'sha256-ke2S8DUW5KE029zPtvyCySt2uPpEQmfYCgfGCN88fjM=' 'sha256-qKlxe0w8NPsR/vRKC5Gnjg/JjpvPcSpz8eOnjlHUQtk=' 'sha256-4Zkj7zeHvHU1TvZLpTCYKk0rt44dxBeqLGCmqjBLTjU=' 'sha256-Odk+pWnSgzz5ilmzx0EK8onqeGUw9LJECbLpCOCQ5zc='; style-src-elem 'sha256-xasdTynqKShG1fwXlzR8YKupHKeYJmaFvF1kqfmudbg=' 'sha256-61r7MNyRbMlC8LxTkhtYKPYgUl8oUyl1EXNk/8FoHII='; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdJIFZe57Z2lGNo0akzfUVwtjvWVC+PrA1vt2V7Y59I=' 'sha256-hnpC7/6tBaVh3eHfOOZOtiGGvDRdM1LMBQVhdxHeRTo=' 'sha256-r0KLSm4l9owcpIBhVB+FmzvN0Ci0MuC7fQSrIMvX2uM=' 'sha256-4Zkj7zeHvHU1TvZLpTCYKk0rt44dxBeqLGCmqjBLTjU=' 'sha256-DAuheur4abv5aiGXV+4PJ6o8iyk2jiVbwJmO7XBw4HA='; style-src-elem 'sha256-ipG90opaDq4uxhlboeTTM0q7/2gNmRTI3Txl5JsWdvc=' 'sha256-61r7MNyRbMlC8LxTkhtYKPYgUl8oUyl1EXNk/8FoHII='; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Укулеле: вчуся грати</title>
 <meta name="description" content="Уроки гри на укулеле, які слухають і підказують. Є тюнер, акорди й пісні.">
 <meta name="theme-color" content="#fdf1e3">
@@ -74,7 +74,7 @@ main.full{display:flex;flex-direction:column;padding:0;overflow:hidden}
 /* 23, 41, 59, 77 відсотків: центри струн; background-position рахує від вільного місця, тож зсув до 2px непомітний */
 .dot{position:absolute;left:calc(23% + var(--n)*18%);top:50%;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:800;background:#21110a;border:3px solid #ffe2b8;color:#fff6e9;box-shadow:0 3px 6px rgba(0,0,0,.4)}
 .dot .ic{width:21px;height:21px;stroke-width:3.4}
-.fret.done .dot{background:#1c7a55;border-color:#c9f0dc;color:#fff}.fret.next .dot{background:#fff1da;border-color:#fff;color:#21110a}
+.fret.done .dot{background:#1f6fd6;border-color:#cfe4ff;color:#fff}.fret.miss .dot{background:#c8372d;border-color:#ffd6cf;color:#fff}.fret.done em{color:var(--blue)}.fret.miss em{color:var(--bad)}.fret.next .dot{background:#fff1da;border-color:#fff;color:#21110a}
 .fret.next .dot::after,.ar.lit::before{content:"";position:absolute;inset:-3px;border-radius:50%;border:4px solid #ffc873;animation:halo 1.8s ease-out infinite}
 .lc{margin:0 0 9px 9px;border-radius:18px;padding:8px 10px 8px 15px;background:var(--card);box-shadow:var(--sh);display:flex;align-items:center;gap:10px}
 .txt{flex:1;min-width:0}
@@ -240,6 +240,23 @@ select{font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--
 .lesson .tn-voice{flex-direction:column;justify-content:center;gap:2px;width:54px;padding:0;font-size:12.5px;line-height:1.15;color:var(--soft);border-radius:16px}
 .lesson .tn-voice svg{box-sizing:border-box;width:38px;height:38px;padding:8px;border-radius:50%;background:var(--card);box-shadow:var(--sh)}
 .lesson .tn-voice[aria-pressed=false]{color:var(--bad)}
+/* план дня */
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin:auto 0 12px}.plan:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}.plan+.main{margin-top:0}
+.plan button{min-height:62px;padding:6px 4px;border-radius:16px;background:#2a5a50;color:#fff;font-size:14px;font-weight:650;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.plan i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.5);font-style:normal;font-size:14px;font-weight:800}.plan .now{background:#5d6a49}.plan .now i{background:#ffc873;border-color:#ffc873;color:#2b1604}
+.plan .ok i{background:#2f86f0;border-color:#cfe4ff;color:#fff}.plan .ok i .ic{width:16px;height:16px;stroke-width:4}
+/* тижні */
+.week{display:flex;align-items:center;gap:14px;width:100%;min-height:70px;margin-bottom:10px;padding:8px 16px;border-radius:20px;background:var(--card);box-shadow:var(--sh);text-align:left}.week .txt{flex:1;min-width:0}.week b{display:block;font-size:18px;line-height:1.2}.week small{color:var(--soft);font-size:14.5px}
+.week>.ic{width:22px;height:22px;stroke-width:3;transition:transform .15s}.week[aria-expanded=true]>.ic{transform:rotate(90deg)}.wn{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--chip);font-weight:800;font-size:18px}.week.full .wn{background:#1f6fd6;color:#fff}.wn .ic{width:22px;height:22px;stroke-width:3.4}
+.frets{margin-bottom:14px}.wk:last-child .frets{margin-bottom:0}
+/* вправи на памʼять, на слух і на час */
+#art:has(>.guess){display:grid;place-items:center}.guess{display:grid;place-items:center;height:min(92%,220px);aspect-ratio:1;border-radius:36px;background:rgba(255,255,255,.1);border:3px dashed rgba(255,216,150,.7);color:#ffdca6;font-size:72px;font-weight:800;line-height:1}.guess .ic{width:55%;height:55%;stroke-width:1.6}
+.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:10px;margin:0 0 10px}.answers button{min-height:64px;border-radius:20px;background:var(--cta);color:var(--on-cta);font-size:22px;font-weight:800;padding:0 8px;box-shadow:var(--sh)}.answers button:active{transform:scale(.96)}.won .answers{display:none}
+.race{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}.race span{padding:8px 4px;border-radius:18px;background:var(--card);box-shadow:var(--sh)}.race b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}.race small{color:var(--soft);font-size:14px}
+.tally{flex-wrap:wrap;justify-content:center}
+.inlays i.hit{background:#1f6fd6;border-color:#1f6fd6}.inlays i.miss{background:#c8372d;border-color:#c8372d}.tally .miss{background:#c8372d;border-color:#c8372d}.tally .on{background:#4a9bff;border-color:#4a9bff}
+:root{--blue:#1d5fb8}:root[data-theme=dark]{--blue:#9cc8ff}
+.done-page .main{width:auto;min-width:240px;justify-content:center;min-height:58px;padding:8px 24px;margin-top:14px}
 
 </style>
 <style>
@@ -468,6 +485,17 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     return (all ? held / all : 0) * sum(e.slice(0, 5)) / sum(e);
   }
 
+  /* Чи є в ранній відповіді сумнів: на якійсь струні чути відкриту ноту чи сусідній лад. Тоді чекаємо повного вікна */
+  function doubtful(ev, r, chord, open) {
+    const need = chord.frets.map((f, s) => open[s] + f), wins = [ev.peaks, ...ev.parts];
+    const loud = m => Math.max(...wins.map(l => { let top = 1e-9, v = 0; for (const p of l) { top = Math.max(top, p.amp); if (Math.abs(p.midi - m) < 0.45) v = Math.max(v, p.amp); } return v / top; }));
+    if (r.missing.length > 1) return true;
+    return chord.frets.some((f, s) => {
+      const lost = r.missing.includes(s) || r.quiet.includes(s), near = lost ? [0, f - 2, f - 1, f + 1, f + 2] : f ? [0] : [];
+      return near.some(v => v >= 0 && !need.includes(open[s] + v) && loud(open[s] + v) > (lost ? 0.03 : 0.08));
+    });
+  }
+
   /* Чи звучить досі попередній акорд, а не потрібний. Порівнюємо лише ноти, якими вони різняться */
   function stillPrevious(ev, prev, chord, open) {
     const notes = c => [...new Set(c.frets.map((f, s) => open[s] + f))], a = notes(chord), b = notes(prev), wins = [ev.peaks, ...(ev.parts || [])];
@@ -638,7 +666,81 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     return `Чую ноту ${noteName(m)}, а потрібна ${noteName(want)}. Перевір струну ${n}.`;
   }
 
-  /* Потік звуку блоками → події: onset, pitch, strum */
+  /* Швидке вухо: шукає щипок не за рівною висотою, а за тим, що нового додалося в спектрі за останні 60 мс.
+     Старі струни можуть дзвеніти далі, вони нічого не додають. Відповідь є за 50–70 мс, тож можна грати швидко */
+  const LOW = 55, NOTES = 30;
+  class Ear {
+    constructor(sr, a4, lowG) {
+      this.sr = sr; this.n = 4096; this.W = Math.round(sr * 0.05); this.from = lowG ? 0 : 5;
+      this.lo = Math.floor(190 * this.n / sr); this.hi = Math.floor(3200 * this.n / sr);
+      this.win = Float64Array.from({ length: this.W }, (_, i) => hann(i, this.W) * 4 / this.W);
+      this.f0 = Array.from({ length: NOTES }, (_, k) => toFreq(LOW + k, a4));
+      this.reset();
+    }
+    reset() { this.past = []; this.top = 1e-4; this.cand = null; this.said = new Float64Array(NOTES).fill(-1e9); }
+    spectrum(buf) {
+      const { n, W, win, lo, hi } = this, re = new Float64Array(n), im = new Float64Array(n), m = new Float64Array(hi + 4), o = buf.length - W;
+      for (let i = 0; i < W; i++) re[i] = buf[o + i] * win[i];
+      fft(re, im);
+      for (let i = lo - 3; i < hi + 4; i++) m[i] = Math.hypot(re[i], im[i]);
+      return m;
+    }
+    /* Для кожної ноти: скільки її звуку нового (fresh) і скільки всього (all) */
+    score(now, was) {
+      const { lo, hi, n, sr, f0 } = this, H = 7, a = new Float64Array(NOTES * H), b = new Float64Array(NOTES * H);
+      for (let i = lo; i < hi; i++) {
+        if (!(now[i] > now[i - 1] && now[i] >= now[i + 1] && now[i] > 1e-5)) continue;
+        const x = Math.log(now[i - 1] + 1e-9), y = Math.log(now[i] + 1e-9), z = Math.log(now[i + 1] + 1e-9);
+        const f = (i + 0.5 * (x - z) / (x - 2 * y + z || 1)) * sr / n, add = Math.max(0, now[i] - 0.9 * Math.max(was[i - 1], was[i], was[i + 1]));
+        for (let k = this.from; k < NOTES; k++) {
+          const h = Math.round(f / f0[k]); if (h < 1 || h > 6) continue;
+          const c = 1200 * Math.log2(f / (h * f0[k])); if (Math.abs(c) > 75) continue;
+          const g = Math.exp(-(((c + 5) / 40) ** 2)), j = k * H + h;
+          a[j] = Math.max(a[j], add * g); b[j] = Math.max(b[j], now[i] * g);
+        }
+      }
+      const fresh = new Float64Array(NOTES), all = new Float64Array(NOTES);
+      for (let k = this.from; k < NOTES; k++) {
+        for (let h = 1, w = 1; h < H; h++, w *= 0.8) { fresh[k] += a[k * H + h] * w; all[k] += b[k * H + h] * w; }
+        if (b[k * H + 1] < 0.12 * all[k]) { fresh[k] *= 0.5; all[k] *= 0.5; }   // немає основного тону: мабуть, це інша нота
+      }
+      return { fresh, all };
+    }
+    /* part: яка частка нового звуку належить ноті k. cents: наскільки її найгучніша гармоніка відхилилася */
+    clean(now, was, k) {
+      let own = 0, sum = 1e-12, best = 0, cents = 0; const f0 = this.f0[k];
+      for (let i = this.lo; i < this.hi; i++) {
+        if (!(now[i] > now[i - 1] && now[i] >= now[i + 1])) continue;
+        const add = now[i] - 0.9 * Math.max(was[i - 1], was[i], was[i + 1]); if (add <= 0) continue;
+        const x = Math.log(now[i - 1] + 1e-9), y = Math.log(now[i] + 1e-9), z = Math.log(now[i + 1] + 1e-9), f = (i + 0.5 * (x - z) / (x - 2 * y + z || 1)) * this.sr / this.n;
+        const h = Math.max(1, Math.round(f / f0)), c = 1200 * Math.log2(f / (h * f0)), e = add * add; sum += e;
+        if (Math.abs(c) < 60) { own += e; if (e > best) { best = e; cents = c; } }
+      }
+      return { part: own / sum, cents };
+    }
+    /* Повертає { midi, share, level, t } або null */
+    push(buf, t) {
+      const now = this.spectrum(buf), was = this.past[this.past.length - 3];
+      this.past.push(now); if (this.past.length > 4) this.past.shift();
+      if (!was) return null;
+      const { fresh, all } = this.score(now, was);
+      let k = this.from; for (let i = k; i < NOTES; i++) if (fresh[i] > fresh[k]) k = i;
+      const clean = this.clean(now, was, k);
+      this.top = Math.max(this.top * 0.985, all[k]);
+      const share = fresh[k] / (all[k] + 1e-9), c = this.cand, out = c => { this.said[c.k] = t; return { midi: LOW + c.k, bend: Math.max(...c.path) - Math.min(...c.path), clean: c.clean, share: c.share, level: c.s, t: c.t - 25 }; };
+      const open = { k, s: fresh[k], share, t, age: 0, same: 1, clean: clean.part, path: [clean.cents] };
+      if (!c) { if (all[k] > 0.12 * this.top && all[k] > 0.002 && share > 0.35 && t - this.said[k] > 110) this.cand = open; return null; }
+      c.age++;
+      if (k === c.k) { c.same++; c.path.push(clean.cents); if (fresh[k] > c.s) { c.s = fresh[k]; c.share = share; c.t = t; c.clean = clean.part; } }
+      else if (fresh[k] > c.s * 1.15) { this.cand = open; open.age = c.age; if (c.same >= 2) { open.age = 0; return out(c); } }
+      const d = this.cand;
+      if (d.age < 2) return null;
+      this.cand = null;
+      return d.same >= 2 && t - this.said[d.k] > 110 ? out(d) : null;
+    }
+  }
+
+  /* Потік звуку блоками → події: onset, pitch, pluck, strum */
   class Listener {
     constructor(sr, opts = {}) {
       this.sr = sr;
@@ -646,11 +748,12 @@ nav button:not([aria-current]):hover{background:var(--chip)}
       this.threshold = opts.threshold || 0.008;
       this.tuner = !!opts.tuner;   // тюнеру потрібна лише висота, зате якнайшвидше
       this.N = 16384;
+      this.ear = this.tuner ? null : new Ear(sr, this.a4, opts.lowG);
       this.buf = new Float32Array(this.N);
       this.reset();
     }
     reset() {
-      this.buf.fill(0); this.env = []; this.count = 0; this.lastOnset = this.heard = -1e9; this.strumAt = this.next = this.first = 0; this.soft = false; this.level = 0; this.id = this.id || 0;
+      this.ear?.reset(); this.buf.fill(0); this.env = []; this.count = 0; this.lastOnset = this.heard = -1e9; this.strumAt = this.next = this.first = 0; this.soft = false; this.strikes = []; this.level = 0; this.id = this.id || 0;
     }
     /* Що сталося з нотою f від останнього удару. post: найбільша її сила, rise: у скільки разів вона підскочила за 30 мс. turn: наскільки коливання струни
        за 30 мс розійшлося з тим, яким було б без щипка: щипок починає його заново, а стук і биття струн майже не міняють */
@@ -688,9 +791,25 @@ nav button:not([aria-current]):hover{background:var(--chip)}
       return strong.filter(k => !strong.some(q => q < k && k % q === 0)).sort((a, b) => h[b - 1] - h[a - 1])
         .map(k => ({ midi: toMidi(f * k, this.a4), freq: f * k, jump: () => this.jump(f * k) }));
     }
+    /* Рання відповідь про акорд, за 0,2 с після удару: лише «так», якщо він чистий. Сумніви й помилки розбирає повне вікно.
+       Новий удар не чекає: попередній розбираємо з того, що встигло прозвучати */
+    strike(pos, t, ev) {
+      if (this.tuner) return;
+      const last = this.strikes[this.strikes.length - 1];
+      if (last && pos - last.pos < this.sr * 0.12) return;   // та сама рука ще йде по струнах
+      if (last) this.early(pos, ev, true);
+      this.strikes = [{ pos, t, id: this.id }];
+    }
+    early(end, ev, cut = false) {
+      const k = this.strikes[0], from = k.pos + Math.round(this.sr * 0.03), n = end - from >= 8192 ? 8192 : end - from >= 5800 ? 4096 : 0;
+      k.done = true; if (!n) return;
+      const at = this.N - (this.total - end) - n; if (at < 0) return;
+      const x = this.buf.slice(at, at + n), peaks = findPeaks(x, this.sr, this.a4);
+      if (!isNoise(peaks)) { const parts = findParts(x, this.sr, this.a4); ev.push({ type: 'strum', early: true, cut, id: k.id, t: k.t, peaks, parts, like: likeStrings(peaks, parts), soft: false }); }
+    }
     push(block, t = 0) {
       const ev = [], L = block.length, sub = 256, sr = this.sr;
-      this.buf.copyWithin(0, L); this.buf.set(block, this.N - L);
+      this.buf.copyWithin(0, L); this.buf.set(block, this.N - L); this.total = this.count + L;
       for (let i = 0; i + sub <= L; i += sub) {
         const e = rms(block, i, i + sub), h = this.env;
         const pos = this.count + i;
@@ -704,6 +823,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
           if (pos - this.first < sr * 0.3) this.strumAt = at; else this.next = at;   // пізніший удар розберемо окремо
           this.soft = false;
           this.id++;
+          this.strike(pos, t - (L - i) / sr * 1000, ev);
           ev.push({ type: 'onset', id: this.id, t: t - (L - i) / sr * 1000, level: e });
         }
         else if (!this.tuner && !this.strumAt && e > this.threshold * 0.75 && e > base * 1.45 && pos - this.lastOnset > sr * 0.4) {
@@ -732,6 +852,9 @@ nav button:not([aria-current]):hover{background:var(--chip)}
           ev.push(voices ? Object.assign(e, voices[0], { voices }) : e);
         }
       }
+      const hit = this.ear && this.ear.push(this.buf, t);
+      if (hit && this.level > this.threshold * 0.5) ev.push({ type: 'pluck', ...hit, struck: this.count - this.lastOnset < sr * 0.11, jump: () => this.jump(toFreq(hit.midi, this.a4)) });
+      if (this.strikes.length && !this.strikes[0].done && this.count >= this.strikes[0].pos + Math.round(sr * 0.03) + 8192) this.early(this.count, ev);
       if (this.strumAt && this.count >= this.strumAt) {
         this.strumAt = this.next; this.next = 0; this.first = this.count;
         const peaks = this.tuner ? [] : findPeaks(this.buf, sr, this.a4);
@@ -801,7 +924,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
   class Exercise {
     constructor(items, chords, open) {
       this.items = items; this.chords = chords; this.open = open;
-      this.i = 0; this.mistakes = 0; this.fails = 0; this.last = null; this.peak = 0; this.at = -1e9; this.quiet();
+      this.i = 0; this.mistakes = 0; this.fails = 0; this.last = null; this.peak = 0; this.at = this.hint = -1e9; this.beat = 0; this.off = false; this.quiet();
       this.fresh = true; this.heardAt = this.onsetAt = -1e9; this.rang = [];   // rang: останні зіграні ноти, їхні струни ще можуть дзвеніти
     }
     get item() { return this.items[this.i]; }
@@ -811,12 +934,13 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     restart() { this.i = 0; this.mistakes = 0; this.fails = 0; }
     /* Та сама нота знову: чи це новий щипок? Биття струн, стук і палець, що торкнувся ладу, теж схожі на удар,
        але струна від них не звучить наново. */
-    replucked(ev) {
+    replucked(ev, rest = 220, sharp = 0.8) {
       if (!ev.jump) return true;
+      if (this.denied === this.onset) return false;
       const { rise, post, turn } = ev.jump(), gap = this.onsetAt - this.at;
-      if (gap < 600 && post > this.peak * 3) { this.peak = post; this.run = 5; return false; }   // спершу палець став на лад, а щипок аж тепер
+      if (gap < 600 && post > this.peak * 3) { this.peak = post; this.run = 5; this.denied = this.onset; return false; }   // спершу палець став на лад, а щипок аж тепер
       // палець, що сів на лад, теж трохи озвучує струну, але слабко: тихій ноті потрібен різкіший стрибок
-      return gap > 220 && ((!ev.voices && turn > this.peak * (gap < 300 ? 0.8 : 0.5)) || rise > (post > this.peak * 0.4 ? 4.5 : 9));
+      return gap > rest && ((!ev.voices && turn > this.peak * (gap < 300 ? sharp : 0.5)) || rise > (post > this.peak * 0.4 ? 4.5 : 9));
     }
     /* Чи нота справді зазвучала щойно, а не тягнеться з минулого */
     plucked(ev) {
@@ -825,30 +949,65 @@ nav button:not([aria-current]):hover{background:var(--chip)}
       // щипок сусідньої струни домішується до turn, тож коли дзвенять дві, віримо лише стрибку: стара струна дає до 2, дотик до 4, щипок від 8
       return ev.voices ? rise > 4.5 : rise > 2.5 || turn > post * 0.6;
     }
+    /* Щипок, який упізнало швидке вухо. Лише зараховує: помилки розбираємо повільніше й надійніше */
+    quick(ev, it) {
+      const want = this.open[it.string] + it.fret, gap = ev.t - this.at, m = ev.midi;
+      if (ev.clean < 0.65 || ev.bend > 64) return null;   // голос пливе, і його обертони не лягають на одну ноту
+      if (m === want) {
+        if (want === this.last ? ev.share > 0.4 && ev.struck && this.replucked(ev, 120, 0.55) : gap > 50 && !this.gliding(ev)) return this.credit(want, ev, ev.t);
+        if (gap > 100) this.hint = ev.t;
+        return null;
+      }
+      if (ev.share < 0.6 || ev.clean < 0.85 || !ev.struck || gap < 100) return null;
+      // Чую вже наступну ноту. Якщо й поточну було чути, хай нечітко, гра триває: слухач-людина теж не зупинив би.
+      const n = this.items[this.i + 1], next = n && !n.chord && this.open[n.string] + n.fret;
+      const heard = this.hint > this.at + 100 && ev.t - this.hint > 70, onBeat = want === this.last && this.beat && gap > this.beat * 1.6 && gap < this.beat * 2.6;
+      if (next === m && next !== want && next !== this.last && !this.off && (heard || onBeat) && !this.gliding(ev)) { this.i++; return { ...this.credit(m, ev, ev.t), caught: true }; }
+      if (m !== this.last) this.off = true;   // зіграли щось інше: далі лише чекаємо на потрібну
+      return null;
+    }
+    tempo(gap) { if (gap < 1500) this.beat = this.beat ? this.beat * 0.6 + gap * 0.4 : gap; }
+    gliding(ev) { if (!ev.jump) return false; const { post, turn } = ev.jump(); return turn > post * 1.25; }
+    credit(m, ev, at) {
+      const it = this.item;
+      this.i++; this.used = this.onset; this.last = m; this.rang = [m, ...this.rang.filter(v => v !== m)].slice(0, 3); this.fresh = false; this.tempo(at - this.at); this.off = false; this.hint = -1e9; this.at = at; this.peak = ev.jump ? ev.jump().post : 0; this.quiet();
+      return { good: true, item: it };
+    }
     feed(ev) {
       if (this.done) return null;
       const it = this.item;
-      if (ev.type === 'onset') { this.fresh = true; this.onset = ev.id; this.onsetAt = ev.t; this.quiet(); return null; }
+      if (ev.type === 'onset') { this.fresh = true; this.onset = ev.id; this.onsetAt = ev.t; if (ev.t - this.at > 100) this.hint = Math.max(this.hint, ev.t); this.quiet(); return null; }
       if (it.chord) {
         if (ev.type !== 'strum' || (ev.id === this.used && !ev.soft)) return null;   // удар попередньої ноти не рахуємо
         const c = this.chords[it.chord], b = this.before, t = ev.t ?? 1e9, since = b ? t - this.beforeAt : 1e9;
-        if (ev.like < 0.4 || since < 300) return null;   // розмова або відгомін щойно зарахованого удару
+        if (ev.like < (ev.early ? 0.7 : 0.4) || since < (c === b ? 260 : 230)) return null;   // розмова або відгомін щойно зарахованого удару
         const r = judgeChord(ev, c, this.chords, this.open, this.fails), old = b && b !== c;
         if (r.pass && old && stillPrevious(ev, b, c, this.open)) { r.pass = false; r.hint = `Схоже, це ${b.say}, а потрібен ${c.say}. Звір пальці зі схемою.`; }
+        if (ev.early && doubtful(ev, r, c, this.open)) return null;
         if (r.pass) {
-          this.i++; this.last = null; this.fails = 0; this.before = c; this.beforeAt = t; this.echo = false;
+          this.i++; this.last = null; this.fails = 0; this.tempo(since); this.off = false; this.before = c; this.beforeAt = t; this.echo = false;
           const good = { good: true, item: it }, tip = chordTip(r, c);
           if (tip) good.tip = tip;
           return good;
         }
-        if (ev.like < 0.6) return null;
+        // Один удар прослухали, а грають уже наступний акорд, рівно на своєму місці: гра триває
+        const n = this.items[this.i + 1], nc = n && n.chord && this.chords[n.chord];
+        if (nc && nc !== c && nc !== b && !this.off && this.beat && since > this.beat * 1.6 && since < this.beat * 2.6 && ev.like > 0.7) {
+          const q = judgeChord(ev, nc, this.chords, this.open);
+          if (q.pass && !stillPrevious(ev, b, nc, this.open) && !stillPrevious(ev, c, nc, this.open) && !(ev.early && doubtful(ev, q, nc, this.open))) {
+            this.i += 2; this.last = null; this.fails = 0; this.tempo(since / 2); this.before = nc; this.beforeAt = t; this.echo = false;
+            return { good: true, item: n, caught: true };
+          }
+        }
+        if (ev.like < 0.6 || ev.early) return null;
         if (ev.soft && (r.missing.length > 1 || ev.peaks.every(p => p.amp < 0.001))) return null;   // тихий шурхіт або одна струна: це ще не спроба
         // поки пальці переставляють, попередній акорд дзвенить, а струни від дотику озиваються: це не помилка
         if (since < 1200 && r.missing.length > 1) return null;
         if (old && (since < 1200 || !this.echo) && judgeChord(ev, b, this.chords, this.open).pass) { this.echo = true; return null; }
-        this.mistakes++; this.fails++;
+        this.mistakes++; this.fails++; this.off = true;
         return { good: false, item: it, hint: r.hint, res: r };
       }
+      if (ev.type === 'pluck') return this.quick(ev, it);
       if (ev.type !== 'pitch' || ev.clarity < 0.87) return null;
       // струна вже стихла й зазвучала знов: це щипок, навіть якщо затихий для події onset
       if (ev.t - this.heardAt > 250) { this.fresh = true; this.onsetAt = ev.t; this.quiet(); }
@@ -875,8 +1034,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
         if (!this.struck) return null;
       }
       if (m === want && even && Math.abs(ev.midi - want) < 0.4 && this.run >= 3) {
-        this.i++; this.used = this.onset; this.last = m; this.rang = [m, ...this.rang.filter(v => v !== m)].slice(0, 3); this.fresh = false; this.at = ev.t - this.onsetAt < 400 ? this.onsetAt : ev.t - 60; this.peak = ev.jump ? ev.jump().post : 0; this.quiet();
-        return { good: true, item: it };
+        return this.credit(m, ev, ev.t - this.onsetAt < 400 ? this.onsetAt : ev.t - 60);
       }
       if (this.run >= 11 && !this.reported) {
         this.reported = true; this.mistakes++;
@@ -1091,6 +1249,16 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     { id: 'jingle', title: 'Дзвіночки (Jingle Bells)', level: 1, bpm: 120, note: 'Приспів. Перші сім нот усі однакові.',
       items: mel('e1 e1 e2 e1 e1 e2 e1 g1 c1.5 d.5 e4 f1 f1 f1.5 f.5 f1 e1 e1 e1 e1 d1 d1 e1 d2 g2 e1 e1 e2 e1 e1 e2 e1 g1 c1.5 d.5 e4 f1 f1 f1.5 f.5 f1 e1 e1 e1 g1 g1 f1 d1 c4') },
     { id: 'twinkle', title: 'Мерехтить, мерехтить зірочка', level: 1, bpm: 95, note: 'Рівний ритм і маленькі кроки пальців.', items: mel([twA, twB, twA].join(' ')) },
+    { id: 'buns', title: 'Гарячі булочки', level: 1, bpm: 95, note: 'Найкоротша пісенька: три ноти.',
+      items: mel('e1 d1 c2 e1 d1 c2 c.5 c.5 c.5 c.5 d.5 d.5 d.5 d.5 e1 d1 c2') },
+    { id: 'london', title: 'Лондонський міст', level: 1, bpm: 100, note: 'Англійська народна. Ноти крокують сходинками.',
+      items: mel('g1.5 a.5 g1 f1 e1 f1 g2 d1 e1 f2 e1 f1 g2 g1.5 a.5 g1 f1 e1 f1 g2 d2 g2 e1 c3') },
+    { id: 'mac', title: 'У старого Макдональда', level: 2, bpm: 110, note: 'Народна. Починається з ноти Фа.',
+      items: mel('f1 f1 f1 c1 d1 d1 c2 a1 a1 g1 g1 f2 c2 f1 f1 f1 c1 d1 d1 c2 a1 a1 g1 g1 f4') },
+    { id: 'saints', title: 'Коли святі марширують', level: 2, bpm: 115, note: 'Народна, з Нового Орлеана. Її люблять усі джазмени.',
+      items: mel('c1 e1 f1 g4 c1 e1 f1 g4 c1 e1 f1 g2 e2 c2 e2 d4 e1 e1 d1 c3 c1 e2 g2 g1 f3 e1 f1 g2 e2 c2 d2 c4') },
+    { id: 'row', title: 'Греби, греби, човен', level: 2, bpm: 120, note: 'Народна. Гойдайся рівно, як на хвилях.',
+      items: mel('c1.5 c1.5 c1 d.5 e1.5 e1 d.5 e1 f.5 g3 C.5 C.5 C.5 g.5 g.5 g.5 e.5 e.5 e.5 c.5 c.5 c.5 g1 f.5 e1 d.5 c3') },
     { id: 'ode', title: 'Ода до радості', level: 2, bpm: 105, note: 'Бетховен. Ноти йдуть поруч, без великих стрибків.',
       items: mel('e1 e1 f1 g1 g1 f1 e1 d1 c1 c1 d1 e1 e1.5 d.5 d2 e1 e1 f1 g1 g1 f1 e1 d1 c1 c1 d1 e1 d1.5 c.5 c2') },
     { id: 'jacques', title: 'Братику Якове', level: 2, bpm: 105, note: "Мізинець тягнеться на п'ятий лад.",
@@ -1167,7 +1335,97 @@ nav button:not([aria-current]):hover{background:var(--chip)}
       play('По два удари на акорд', 'Готуй пальці до наступного акорду, поки звучить другий удар.', songs.find(s => s.id === 'four').items),
       info('Ти граєш на укулеле!', 'Далі вчи мелодії та програші у вкладці «Пісні» і нові акорди у вкладці «Акорди». П’ятнадцять хвилин щодня кращі, ніж дві години раз на тиждень.', 'party') ] }
   ];
-  // Останній крок уроку: те саме по колу, доки не набереться десять балів. У l2 його немає
+  /* ---------- програма на місяць: 30 занять, 4 тижні ----------
+     Нових акордів небагато, зате відомі щоразу йдуть в іншому порядку, щоб рука запамʼятала форму, а не послідовність.
+     blind: схеми не видно, доки не помилишся. echo: послухай і повтори. ear: вгадай на слух. race: скільки змін за хвилину */
+  const blind = (title, text, s) => ({ ...play(title, text, chs(s)), blind: true });
+  const echo = (text, items) => ({ ...play('Луна', text, items), echo: true });
+  const ear = (title, text, from) => ({ type: 'ear', title, text, from });
+  const race = (a, b) => ({ type: 'race', title: 'Хвилинка змін', text: 'Скільки змін устигнеш за хвилину? Час піде з першого акорду.', pair: [a, b] });
+  const swap = (title, text, pattern, bpm, s) => ({ ...rhythm(title, text, pattern, bpm, s.split(' ').length), chords: s.split(' ') });
+  // перебір: акорд тримаємо, струни щипаємо по черзі
+  const pick = (s, order = '1232') => s.split(' ').flatMap(id => [...order].map(n => ({ string: +n, fret: chords[id].frets[+n], beats: 1 })));
+  const ONE = 'По одному удару на кожен акорд. Дивись на наступний заздалегідь.', FOUR = 'По чотири рівні удари. На четвертому вже думай про наступний акорд.', TWO = 'По два удари на акорд. Не поспішай, головне чисто.';
+  const MIXED = 'Порядок щоразу інший. Рука має знати кожен акорд окремо.', RECALL = 'Схеми не видно. Постав акорд з памʼяті. Помилишся, і я покажу.', LISTEN = 'Послухай акорд і вибери його назву. Укулеле поки відклади.';
+  const REPEAT = 'Послухай і повтори. Ноти зʼявляться, якщо помилишся.', FLOW = 'Акорд міняється щотакту. Рука не зупиняється, навіть якщо пальці ще не готові.';
+
+  const more = {
+    l1: [ear('Вище чи нижче', 'Послухай два звуки. Який із них вищий?', 'pitch'), echo(REPEAT, open([A, E, A, E]))],
+    l2: [play('Перевір себе', 'Чотири струни вниз і назад. Тепер вони мають звучати чисто.', open([G, C, E, A, A, E, C, G])), ear('Вище чи нижче', 'Послухай два звуки. Який із них вищий?', 'pitch')],
+    l3: [rhythm('Удар і пауза', 'Удар, удар, пауза, удар. У паузі рука рухається, але струн не торкається.', 'D.D...D.', 65, 2), echo(REPEAT, open([C, E, A, E]))],
+    l4: [play('Сходинки', 'Тепер не підряд, а через одну. Пальці тримай близько до струн.', mel('e g f g e f g e')), echo(REPEAT, mel('e f g e'))],
+    l5: [play('Через одну', 'Та сама гама, але стрибками. Так пальці справді запамʼятовують місця.', mel('c e d f e g f a g b a C')), echo(REPEAT, mel('c d e c'))],
+    l6: [play('Середина пісні', 'Соль, Соль, Фа, Фа, Мі, Мі, Ре. І так двічі.', mel(twB), 90), play('Уся пісня', 'Початок, середина і знову початок.', mel([twA, twB, twA].join(' ')), 90)],
+    l7: [play('Зніми й постав', 'Після кожного удару підніми палець і постав знову. Так рука запамʼятовує акорд.', chs('C C C C C C')), rhythm('Удар і пауза', 'Удар, удар, пауза, удар. У паузі рука рухається, але струн не торкається.', 'D.D...D.', 65, 2, 'C')],
+    l8: [play('По два удари', TWO, chs('C C Am Am C C Am Am')), play('Дзеркало', 'Туди й назад, як у дзеркалі.', chs('C Am Am C C Am Am C')), blind('Згадай акорд', RECALL, 'Am C C Am C Am'), race('C', 'Am')],
+    l9: [play('Зміна C і F', 'Підмізинний прибираємо, вказівний і середній ставимо разом.', chs('C F C F C F')), play('Перший, третій, другий', MIXED, chs('C F Am C F Am C')), blind('Згадай акорд', RECALL, 'F Am C F C Am')],
+    l10: [play('Зміна C і G7', 'Підмізинний лишається на струні Ля, лише пересувається на другий лад.', chs('C G7 C G7 C G7')), play('Перший, третій, другий, четвертий', MIXED, chs('C F Am G7 C F Am G7')), blind('Згадай акорд', RECALL, 'G7 C F G7 Am C')],
+    l11: [swap('Бій зі зміною', FLOW, 'D.DUD.DU', 60, 'C Am C Am')],
+    l12: [swap('Чотири акорди в ритмі', FLOW, 'D.D.D.D.', 65, 'C Am F G7'), race('C', 'G7')]
+  };
+  lessons.forEach(l => { const last = l.steps[l.steps.length - 1]; l.steps.splice(last.art === 'party' ? -1 : l.steps.length, 0, ...more[l.id]); });
+  const tune = id => songs.find(s => s.id === id), DONE = 'Тиждень позаду. Відпочинь і повертайся завтра: руки памʼятають краще, коли грати щодня.';
+  lessons.push(
+    { id: 'w1', title: 'Концерт першого тижня', sub: 'Усе, що вже вмієш', steps: [
+      play('Гарячі булочки', 'Перша маленька пісенька. Лише три ноти: Мі, Ре, До.', tune('buns').items, 90), blind('Згадай акорд', RECALL, 'C Am C C Am Am'), swap('Два акорди в ритмі', FLOW, 'D.D.D.D.', 65, 'C Am C Am'),
+      ear('Який це акорд', LISTEN, ['C', 'Am']), race('C', 'Am'), info('Перший тиждень позаду!', DONE, 'party') ] },
+    { id: 'd9', title: 'Рука запамʼятовує', sub: 'C і Am у різному порядку', steps: [
+      play('По чотири удари', FOUR, chs('C C C C Am Am Am Am')), play('По два удари', TWO, chs('Am Am C C Am Am C C')), play('По одному', ONE, chs('C Am C Am C Am C Am')),
+      play('Несподіваний порядок', MIXED, chs('C Am Am C Am C C Am C')), blind('Згадай акорд', RECALL, 'Am Am C Am C C'), swap('Два акорди в ритмі', FLOW, 'D.D...D.', 65, 'Am C Am C') ] },
+    { id: 'd12', title: 'Три акорди по колу', sub: 'C, Am і F щоразу інакше', steps: [
+      play('Перший, другий, третій', ONE, chs('C Am F C Am F C')), play('Третій, перший, другий', MIXED, chs('F C Am F C Am F')), play('Через один', 'До мажор повертається після кожного акорду.', chs('C Am C F C Am C F C')),
+      blind('Згадай акорд', RECALL, 'F C Am F Am C'), ear('Який це акорд', LISTEN, ['C', 'Am', 'F']), swap('Три акорди в ритмі', FLOW, 'D.D.D.D.', 65, 'C F Am F') ] },
+    { id: 'w2', title: 'Концерт другого тижня', sub: 'Мелодії і три акорди', steps: [
+      play('Лондонський міст', 'Нова мелодія. Грай по табулатурі, я чекаю на кожну ноту.', tune('london').items, 95), play('Мерехтить зірочка', 'Уся пісня. Згадай, як вона починається.', tune('twinkle').items, 95),
+      blind('Згадай акорд', RECALL, 'Am F C Am C F'), swap('Бій зі зміною', FLOW, 'D.DUD.DU', 60, 'C Am F C'), ear('Який це акорд', LISTEN, ['C', 'Am', 'F']), race('C', 'F'), info('Другий тиждень позаду!', DONE, 'party') ] },
+    { id: 'd16', title: 'Чотири акорди, різний порядок', sub: 'Перший, третій, другий, четвертий', steps: [
+      play('Перший, другий, третій, четвертий', ONE, chs('C Am F G7 C Am F G7')), play('Перший, третій, другий, четвертий', MIXED, chs('C F Am G7 C F Am G7')), play('Задом наперед', 'Починаємо з кінця.', chs('G7 F Am C G7 F Am C')),
+      play('По два удари', TWO, chs('F F C C G7 G7 Am Am')), blind('Згадай акорд', RECALL, 'Am G7 C F Am G7 C'), race('F', 'G7') ] },
+    { id: 'd17', title: 'Читаємо табулатуру', sub: '«Коли святі марширують»', steps: [
+      play('Перша фраза', 'До, Мі, Фа, Соль. Зіграй двічі.', mel('c e f g3 c e f g3'), 100), play('Друга фраза', 'Починається так само, а далі спускається до Ре.', mel('c e f g2 e2 c2 e2 d3'), 100), play('Третя фраза', 'Мі, Мі, Ре, До. Потім угору до Соль і Фа.', mel('e e d c2 c e2 g2 g f3'), 100),
+      play('Кінець', 'Мі, Фа, Соль, Мі, До, Ре, До.', mel('e f g2 e2 c2 d2 c4'), 100), play('Уся мелодія', 'Чотири фрази підряд. Спершу послухай приклад.', tune('saints').items, 100), echo(REPEAT, mel('c e f g')) ] },
+    { id: 'd19', title: 'Акорд До септакорд', sub: 'Найлегший: один палець', steps: [
+      play('Акорд C7', chords.C7.how, chs('C7 C7 C7 C7')), play('Зміна C і C7', 'Підмізинний прибери, вказівний постав. Послухай, як змінюється настрій.', chs('C C7 C C7 C C7')), play('C7 веде до F', 'Вказівний переходить зі струни Ля на струну Мі.', chs('C C7 F C C7 F')),
+      play('Пʼять акордів', MIXED, chs('C Am F C7 F G7 C')), blind('Згадай акорд', RECALL, 'C7 F C C7 G7 C'), ear('Який це акорд', LISTEN, ['C', 'C7', 'F']) ] },
+    { id: 'd20', title: 'Перебір', sub: 'Акорд по одній ноті', steps: [
+      play('Перебір на C', 'Постав акорд C і не знімай пальців. Щипай струни До, Мі, Ля, Мі.', pick('C C C')), play('Перебір на Am', 'Те саме з акордом Am.', pick('Am Am Am')), play('Перебір зі зміною', 'Чотири ноти на кожен акорд. Останню дай дослухати, поки переставляєш пальці.', pick('C Am F C')),
+      play('Чотири акорди перебором', 'Повільно й рівно, як крапельки дощу.', pick('C Am F G7')), play('А тепер ударом', ONE, chs('C Am F G7 C')) ] },
+    { id: 'w3', title: 'Концерт третього тижня', sub: 'Чотири акорди й дві мелодії', steps: [
+      play('Коли святі марширують', 'Уся мелодія з початку до кінця.', tune('saints').items, 105), play('У старого Макдональда', 'Нова мелодія. Палець на пʼятому ладу тут не потрібен.', tune('mac').items, 100), blind('Згадай акорд', RECALL, 'G7 C Am F C7 F G7 C'),
+      swap('Чотири акорди в ритмі', FLOW, 'D.DUD.DU', 60, 'C F Am G7'), ear('Який це акорд', LISTEN, ['C', 'Am', 'F', 'G7']), race('G7', 'C'), info('Третій тиждень позаду!', DONE, 'party') ] },
+    { id: 'd22', title: 'Акорд Ре мінор', sub: 'Майже як Фа мажор', steps: [
+      play('Акорд Dm', chords.Dm.how, chs('Dm Dm Dm Dm')), play('Зміна F і Dm', 'Постав F і додай підмізинний на струну До, другий лад. Решту пальців не рухай.', chs('F Dm F Dm F Dm')), play('Зміна Am і Dm', 'Середній палець лишається на місці.', chs('Am Dm Am Dm Am Dm')),
+      play('Несподіваний порядок', MIXED, chs('F Am Dm F Dm Am F')), blind('Згадай акорд', RECALL, 'Dm F Am Dm C Dm'), ear('Який це акорд', LISTEN, ['F', 'Dm', 'C']) ] },
+    { id: 'd23', title: 'Ре мінор по колу', sub: 'Dm, G7, C, Am', steps: [
+      play('Перший, другий, третій, четвертий', ONE, chs('Dm G7 C Am Dm G7 C')), play('Перший, третій, другий, четвертий', MIXED, chs('Dm C G7 Am Dm C G7')), play('Задом наперед', 'Починаємо з кінця.', chs('Am C G7 Dm Am C G7')),
+      swap('Чотири акорди в ритмі', FLOW, 'D.D.D.D.', 70, 'Dm G7 C Am'), play('Перебір зі зміною', 'Чотири ноти на кожен акорд. Останню дай дослухати, поки переставляєш пальці.', pick('Am Dm G7 C')), race('F', 'Dm') ] },
+    { id: 'd24', title: 'Акорд Соль мажор', sub: 'Трикутник догори дриґом', steps: [
+      play('Акорд G', chords.G.how, chs('G G G G')), play('Зніми й постав', 'Після кожного удару підніми пальці й постав знову. Так рука запамʼятовує акорд.', chs('G G G G G G')), play('Зміна C і G', 'Спершу поклади вказівний, він веде решту.', chs('C G C G C G')),
+      play('Зміна G і Am', 'Два різні акорди, один плавний рух.', chs('G Am G Am G Am')), blind('Згадай акорд', RECALL, 'G C Am G F G') ] },
+    { id: 'd25', title: 'Соль мажор у пісні', sub: 'C, G, Am, F', steps: [
+      play('Перший, другий, третій, четвертий', ONE, chs('C G Am F C G Am F')), play('Перший, третій, другий, четвертий', MIXED, chs('C Am G F C Am G F')), play('Третій, перший, четвертий, другий', MIXED, chs('Am C F G Am C F G')),
+      swap('Пісенний бій', FLOW, 'D.DUD.DU', 60, 'C G Am F'), ear('Який це акорд', LISTEN, ['C', 'G', 'Am', 'F']), race('C', 'G') ] },
+    { id: 'd26', title: 'День мелодій', sub: '«Ода до радості» і човен', steps: [
+      play('Ода до радості, початок', 'Ноти йдуть поруч, без великих стрибків.', mel('e e f g g f e d c c d e e1.5 d.5 d2'), 100), play('Ода до радості, уся', 'Друга половина майже така сама, лише кінець інший.', tune('ode').items, 105),
+      play('Греби, греби, човен', 'Гойдайся, як на хвилях. Угорі на тебе чекає високе До.', tune('row').items, 110), echo(REPEAT, mel('e g C g')), play('Гама для пальців', 'Угору і вниз без зупинки.', mel('c d e f g a b C C b a g f e d c'), 100) ] },
+    { id: 'd27', title: 'Акорд Мі мінор', sub: 'Сходинки', steps: [
+      play('Акорд Em', chords.Em.how, chs('Em Em Em Em')), play('Зніми й постав', 'Після кожного удару підніми пальці й постав знову. Так рука запамʼятовує акорд.', chs('Em Em Em Em Em Em')), play('Зміна C і Em', 'Підмізинний далеко йде. Дай йому час.', chs('C Em C Em C Em')),
+      play('Зміна Em і G', 'Обидва акорди схожі на сходинки.', chs('Em G Em G Em G')), blind('Згадай акорд', RECALL, 'Em Am C Em G C') ] },
+    { id: 'd28', title: 'Пʼять акордів в одній пісні', sub: 'C, Em, F, G, Am', steps: [
+      play('По два удари', TWO, chs('C C Em Em F F G G')), play('Довге коло', ONE, chs('C G Am Em F C F G C')), play('Несподіваний порядок', MIXED, chs('Am Em F C G Em C')),
+      swap('Пісенний бій', FLOW, 'D.DUD.DU', 60, 'C Em F G'), race('C', 'Em') ] },
+    { id: 'd29', title: 'Генеральна репетиція', sub: 'Повторюємо все', steps: [
+      blind('Перші чотири', RECALL, 'C F Am G7 F C G7 Am'), blind('Решта чотири', RECALL, 'Dm G Em C7 G Dm C7 Em'), play('Щедрик', 'Швидкі чотири ноти по колу. Почни повільно.', tune('shchedryk').items.filter(i => !i.chord), 130),
+      swap('Пісенний бій', FLOW, 'D.DUD.DU', 65, 'Am F C G'), play('Перебір зі зміною', 'Чотири ноти на кожен акорд. Останню дай дослухати, поки переставляєш пальці.', pick('C G Am F')), ear('Який це акорд', LISTEN, ['C', 'Am', 'F', 'G']) ] },
+    { id: 'w4', title: 'Великий концерт', sub: 'Місяць позаду!', steps: [
+      play('Вихід на сцену', 'Ода до радості. Поклич когось послухати!', tune('ode').items, 110), play('Коли святі марширують', 'Уся мелодія з початку до кінця.', tune('saints').items, 110), swap('Пісня боєм', FLOW, 'D.DUD.DU', 65, 'C G Am F C G F C'),
+      play('Усі вісім акордів', MIXED, chs('C Am F G7 C7 F Dm G Em C')), ear('Який це акорд', LISTEN, ['C', 'Am', 'F', 'G', 'Dm']), race('C', 'G'), info('Вітаю, музиканте!', 'Цілий місяць занять позаду. Тепер ти знаєш вісім акордів і вісім мелодій. Далі грай пісні й повертайся до розминки щодня.', 'party') ] }
+  );
+  const weeks = [['Перші звуки', 'l1 l2 l3 l4 l7 l8 w1'], ['Мелодії та Фа мажор', 'l5 d9 l6 l9 d12 l11 w2'], ['Чотири акорди', 'l10 d16 d17 l12 d19 d20 w3'], ['Справжні пісні', 'd22 d23 d24 d25 d26 d27 d28 d29 w4']]
+    .map(([title, ids], i) => { ids.split(' ').forEach(id => { lessons.find(l => l.id === id).week = i; }); return { title, ids: ids.split(' ') }; });
+  const order = weeks.flatMap(w => w.ids); lessons.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+
+  // Останній крок уроку: те саме по колу, доки не набереться десять балів. У l2 й у концертах його немає
   const DRILL = 'Відпрацювання', AROUND = 'Грай по колу без зупинки. Чисте коло дає бал, збери десять.', EVEN = 'Грай такт за тактом. Рівне коло дає бал, збери десять.';
   const drills = {
     l1: play(DRILL, AROUND, open([G, C, E, A, E, C])),
@@ -1180,10 +1438,24 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     l9: play(DRILL, AROUND, chs('C Am F Am')),
     l10: play(DRILL, AROUND, chs('F G7 C G7')),
     l11: rhythm(DRILL, EVEN, 'D.DUD.DU', 60, 2, 'C'),
-    l12: play(DRILL, AROUND, chs('C Am F G7'))
+    l12: play(DRILL, AROUND, chs('C Am F G7')),
+    d9: play(DRILL, AROUND, chs('C C Am C Am Am')),
+    d12: play(DRILL, AROUND, chs('C F Am F C Am')),
+    d16: play(DRILL, AROUND, chs('C F Am G7 F C Am G7')),
+    d17: play(DRILL, AROUND, mel('c e f g2 e c d2')),
+    d19: play(DRILL, AROUND, chs('C C7 F G7')),
+    d20: play(DRILL, AROUND, pick('C Am')),
+    d22: play(DRILL, AROUND, chs('F Dm Am Dm')),
+    d23: play(DRILL, AROUND, chs('Dm G7 C Am')),
+    d24: play(DRILL, AROUND, chs('C G Am G')),
+    d25: play(DRILL, AROUND, chs('C G Am F')),
+    d26: play(DRILL, AROUND, mel('e f g f e d c2')),
+    d27: play(DRILL, AROUND, chs('Em C G C')),
+    d28: play(DRILL, AROUND, chs('C Em F G')),
+    d29: play(DRILL, AROUND, chs('Am F C G Dm G7 C'))
   };
   lessons.forEach(l => { if (drills[l.id]) l.steps.push({ ...drills[l.id], drill: true }); });
-  return { chords, songs, lessons };
+  return { chords, songs, lessons, weeks };
 });
 
 </script>
@@ -1382,14 +1654,14 @@ nav button:not([aria-current]):hover{background:var(--chip)}
 <script>
 (function () {
   'use strict';
-  const { chords, songs, lessons } = Content;
+  const { chords, songs, lessons, weeks = [] } = Content;
   const $ = (s, r = document) => r.querySelector(s), view = $('#view'), nav = $('#nav');
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const PHONE = !!window.AndroidVoice, wide = matchMedia('(min-width:900px)'), tall = matchMedia('(max-width:899px) and (min-height:741px)');
 
   /* ---------- памʼять ---------- */
   const KEY = 'ukulele.v1';
-  const blank = () => ({ settings: { voice: true, rate: 1, theme: 'auto', lowG: false, left: false, sens: 'mid', a4: 440 }, lessons: {}, songs: {}, chords: {}, days: {} });
+  const blank = () => ({ settings: { voice: true, rate: 1, theme: 'auto', lowG: false, left: false, sens: 'mid', a4: 440 }, lessons: {}, songs: {}, chords: {}, days: {}, race: {}, plan: {} });
   let S = blank();
   try { const d = JSON.parse(localStorage.getItem(KEY)); if (d) S = { ...S, ...d, settings: { ...S.settings, ...d.settings } }; } catch (e) { /* пошкоджений запис: починаємо спочатку */ }
   // Лише доповнює: пройдене тут не зникає, бал береться більший, а помилок у пісні (best) менше
@@ -1400,6 +1672,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     const mix = (a, b, key) => typeof b === 'number' && Number.isFinite(b) ? Math[key === 'best' ? 'min' : 'max'](b, typeof a === 'number' ? a : b) : typeof b === 'boolean' ? !!a || b
       : obj(b) ? Object.entries(b).reduce((o, [k, v]) => { if (k !== '__proto__') { const m = mix(o[k], v, k); if (m !== undefined) o[k] = m; } return o; }, obj(a) ? { ...a } : {}) : a;
     for (const k of ['lessons', 'songs', 'chords', 'days']) S[k] = mix(S[k], d[k]);
+    if (obj(d.race)) S.race = mix(S.race, d.race);
     save(); return true;
   }
   const save = () => localStorage.setItem(KEY, JSON.stringify(S));
@@ -1418,7 +1691,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
   window.__onTheme = applyTheme; night.addEventListener('change', applyTheme);
   document.addEventListener('click', e => { if (e.target.closest('[data-theme-btn]')) { S.settings.theme = isDark() ? 'light' : 'dark'; save(); applyTheme(); } });
   const applySettings = () => { Voice.enabled = S.settings.voice; Voice.rate = +S.settings.rate; applyTheme(); };
-  const micOpts = () => ({ a4: S.settings.a4, threshold: { low: 0.018, mid: 0.008, high: 0.0035 }[S.settings.sens] });
+  const micOpts = () => ({ a4: S.settings.a4, lowG: S.settings.lowG, threshold: { low: 0.018, mid: 0.008, high: 0.0035 }[S.settings.sens] });
   const plural = (n, a, b, c) => { const m = n % 100, k = n % 10; return `${n} ${m > 10 && m < 20 ? c : k === 1 ? a : k > 1 && k < 5 ? b : c}`; };
 
   /* ---------- екран не гасне ---------- */
@@ -1447,6 +1720,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     talk: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5ZM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/>',
     mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/><path class="slash" d="M4 4l16 16"/>',
     ok: '<path d="M4 12.5l5.5 5.5L20 6.5"/>', idea: '<path d="M9.5 17.5h5M10.5 21h3M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"/>',
+    ear: '<path d="M7.5 9.5a5 5 0 0 1 10 0c0 3.2-3 4-3.6 6.6-.4 1.9-1.4 3.4-3.2 3.4a3 3 0 0 1-3-2.6M10.2 9.8a2.3 2.3 0 0 1 4.6 0c0 1.5-1.4 1.9-2 2.9"/>',
     clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>', days: '<path d="M4 6h16v14H4zM4 10.5h16M8.5 3.5V7M15.5 3.5V7M9 15.5l2.2 2L15.5 13"/>' };
   const ic = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
   const TABS = [['learn', 'Уроки'], ['tuner', 'Тюнер'], ['chords', 'Акорди'], ['songs', 'Пісні'], ['settings', 'Опції']];
@@ -1504,8 +1778,8 @@ nav button:not([aria-current]):hover{background:var(--chip)}
   }, { passive: true });
 
   // Нижня планка завжди на тому самому місці: назад, поступ, далі
-  function arrowBar({ i, n, label }, lit) {
-    const dots = n <= 8 ? `<span class="inlays">${Array.from({ length: n }, (_, k) => `<i class="${k < i ? 'was' : k === i ? 'cur' : ''}"></i>`).join('')}</span>` : '';
+  function arrowBar({ i, n, label, marks = [] }, lit) {
+    const dots = n <= 12 ? `<span class="inlays">${Array.from({ length: n }, (_, k) => `<i class="${k < i ? 'was' : k === i ? 'cur' : ''} ${marks[k] || ''}"></i>`).join('')}</span>` : '';
     return `<footer class="arrows"><button class="ar" data-a="prev" aria-label="Назад" title="Назад">${ic('prev')}</button><div class="prog">${dots}<span class="pos">${label || `Крок ${i + 1} з ${n}`}</span><button class="redo" data-a="redo" hidden>${ic('again')}Ще раз</button></div><button class="ar next ${lit ? 'lit' : ''}" data-a="next" aria-label="Далі" title="Далі">${ic('next')}</button></footer>`;
   }
   const light = () => $('.ar.next', view)?.classList.add('lit');
@@ -1628,49 +1902,131 @@ nav button:not([aria-current]):hover{background:var(--chip)}
   // що запропонувати відпрацювати: спершу недавно розпочате, потім останній пройдений урок
   const toDrill = next => lessons.filter(l => { const p = LS(l.id); return hasDrill(l) && points(l) < 10 && (p.drill || p.done) && !(l === next && p.step === l.steps.length - 1); })
     .sort((a, b) => (LS(b.id).drill?.at || 0) - (LS(a.id).drill?.at || 0) || lessons.indexOf(b) - lessons.indexOf(a))[0];
-  function home() {
+  /* ---------- план дня: розминка, новий урок, повторення ----------
+     Щодня один новий урок. Далі можна йти й раніше, але руки запамʼятовують краще, коли потроху й щодня */
+  const COURSE = weeks.length > 0;
+  const today = () => { if (S.plan?.day !== day()) S.plan = { day: day() }; return S.plan; };
+  const LEARNT = { l7: 'C', l8: 'Am', l9: 'F', l10: 'G7', d19: 'C7', d22: 'Dm', d24: 'G', d27: 'Em' };
+  const known = () => lessons.filter(l => LEARNT[l.id] && passed(l)).map(l => LEARNT[l.id]);
+  // щодня інший порядок, але протягом дня той самий
+  const dice = salt => { let h = 7; for (const c of day() + salt) h = (h * 31 + c.charCodeAt(0)) >>> 0; return n => { h = (h * 1103515245 + 12345) >>> 0; return Math.floor(h / 4294967296 * n); }; };
+  const ORDERS = { 2: ['ABABABAB', 'AABBAABB', 'ABBABAAB', 'BABAABAB'], 3: ['ABCABCABC', 'ACBACBACB', 'ABACABACA', 'CABCABBAC'], 4: ['ABCDABCD', 'ACBDACBD', 'DCBADCBA', 'ADBCADBC', 'ABDCBADC'] };
+  function warmSteps() {
+    const d = dice('warm'), all = known(), bad = weak()?.[0], step = (title, text, items, x) => ({ type: 'play', title, text, items, bpm: 80, ...x });
+    const note = (string, fret) => ({ string, fret, beats: 1 }), run = t => t.split(' ').map(v => note(+v[0], +v[1]));
+    const fingers = LS('l4').done ? ['20 21 23 21 20 21 23 21', '10 12 20 21 23 21 20 12', '30 32 33 32 30 23 21 20', '20 23 21 23 20 23 21 20'] : ['30 20 10 20 30 20 10 00', '00 10 20 30 20 10 00 10', '30 10 20 00 30 10 20 00'];
+    const steps = [step('Розбуди пальці', 'Повільно й рівно. Кожна нота має прозвучати чисто.', run(fingers[d(fingers.length)]))];
+    if (all.length < 2) return all.length ? steps.concat(step('Згадай акорд', 'Схеми не видно. Постав акорд з памʼяті. Помилишся, і я покажу.', all.concat(all, all, all).map(chord => ({ chord, beats: 2 })), { blind: true })) : steps;
+    // найновіший акорд і той, що дається важко, беремо завжди, решту по черзі
+    const pick = [...new Set([all[all.length - 1], ...(all.includes(bad) ? [bad] : []), ...all.slice(0, -1).map(c => [d(1000), c]).sort((a, b) => a[0] - b[0]).map(v => v[1])])].slice(0, 4);
+    const items = o => [...o].map(c => ({ chord: pick['ABCD'.indexOf(c)], beats: 2 })), list = ORDERS[pick.length], first = d(list.length);
+    return steps.concat(step('Акорди дня', 'Сьогодні вони йдуть у такому порядку. Завтра буде інший.', items(list[first])), step('Згадай акорд', 'Схеми не видно. Постав акорд з памʼяті. Помилишся, і я покажу.', items(list[(first + 1 + d(list.length - 1)) % list.length]), { blind: true }));
+  }
+  const oldest = () => lessons.filter(l => passed(l) && hasDrill(l)).sort((a, b) => (LS(a.id).rep || 0) - (LS(b.id).rep || 0) || points(a) - points(b))[0];
+  function repeatSteps(l) {
+    const { drill, ...s } = l.steps[l.steps.length - 1], all = known(), d = dice('rep');
+    const steps = [{ ...s, title: 'Повторення', text: 'Згадуємо те, що вже вчили. Не поспішай.', ...(s.items ? { items: s.items.concat(s.items) } : {}) }];
+    if (all.length > 1) { const a = d(all.length), b = (a + 1 + d(all.length - 1)) % all.length; steps.push(d(2) ? { type: 'race', title: 'Хвилинка змін', text: 'Скільки змін устигнеш за хвилину? Час піде з першого акорду.', pair: [all[a], all[b]] } : { type: 'ear', title: 'Який це акорд', text: 'Послухай акорд і вибери його назву. Укулеле поки відклади.', from: [...new Set([all[a], all[b], all[all.length - 1]])] }); }
+    return steps;
+  }
+  // кілька вправ підряд поза уроком
+  function series(steps, i, done) {
+    if (i >= steps.length) return done();
+    exercise(steps[i], { key: steps[i], pos: { i, n: steps.length }, next: () => series(steps, i + 1, done), prev: () => i ? series(steps, i - 1, done) : home(), exit: home });
+    again = () => series(steps, i, done);
+  }
+  function taskDone(k) {
+    today()[k] = true; save(); home();
+    if (dayTasks().every(t => t.ok) && first('day ' + day())) Voice.say('На сьогодні все! Повертайся завтра.');
+  }
+  function dayTasks() {
+    const p = today(), n = lessons.find(l => !LS(l.id).done), old = oldest(), any = lessons.some(passed), c = known(), t = [];
+    if (any) t.push({ k: 'warm', name: 'розминка', title: 'Розминка', sub: c.length ? `Акорди: ${c.slice(-4).join(', ')}` : 'Пальці й струни', ok: !!p.warm, go: () => series(warmSteps(), 0, () => taskDone('warm')) });
+    if (n || p.lesson) t.push({ k: 'lesson', name: 'новий урок', title: p.lesson ? 'Новий урок' : n.title, sub: p.lesson ? 'Пройдено' : LS(n.id).step ? `Крок ${LS(n.id).step + 1} з ${n.steps.length}` : `Урок ${lessons.indexOf(n) + 1}`, ok: !!p.lesson, go: () => n && openLesson(n.id) });
+    if (any && old) t.push({ k: 'rep', name: 'повторення', title: 'Повторення', sub: old.title, ok: !!p.rep, go: () => series(repeatSteps(old), 0, () => { LS(old.id).rep = Date.now(); taskDone('rep'); }) });
+    return t;
+  }
+  /* Список довгий: самі підводимо до уроку, на якому зупинились. Якщо людина вже гортає, не заважаємо */
+  function toNext() {
+    const my = session; let moved = false; const stop = () => { moved = true; };
+    for (const t of ['wheel', 'touchstart', 'keydown']) view.addEventListener(t, stop, { once: true, passive: true });
+    setTimeout(() => {
+      const el = $('.fret.next', view); if (my !== session || moved || !el) return;
+      const a = el.getBoundingClientRect(), b = view.getBoundingClientRect();
+      if (a.top < b.top + 8 || a.bottom > b.bottom - 8) el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+    }, 450);
+  }
+  let shownWeek = null;
+  function home(stay) {
+    if (stay !== true) shownWeek = null;
     const next = lessons.find(l => !LS(l.id).done), w = weak(), min = Math.round((S.days[day()] || 0) / 60), st = streak();
     const td = toDrill(next), bal = l => LS(l.id).drill ? `, ${scoreText(l)} балів` : '';
-    const begun = Object.values(S.lessons).some(l => l.done || l.step);
+    const begun = Object.values(S.lessons).some(l => l.done || l.step), tasks = COURSE ? dayTasks() : [], now = tasks.find(t => !t.ok), rest = COURSE && !now;
+    const row = l => { const i = lessons.indexOf(l), p = LS(l.id), cur = l === next, miss = p.done && p.skip, all = l.steps.filter(toPlay).length, part = p.hit && hits(l) < all ? `, зіграно ${hits(l)} з ${all}` : ''; return `<button class="fret ${miss ? 'miss' : p.done ? 'done' : cur ? 'next' : ''}" data-l="${l.id}"><span class="lane"><span class="dot" style="--n:${[0, 1, 2, 3, 2, 1][i % 6]}">${miss ? ic('close') : p.done ? ic('ok') : i + 1}</span></span><span class="lc"><span class="txt"><b>${l.title}</b>${p.done || p.step ? '' : `<small>${l.sub}</small>`}${miss ? '<em>Пропущено. Можна повернутися</em>' : p.done ? `<em>Пройдено${LS(l.id).drill?.score ? bal(l) : part}</em>` : p.step ? `<em>Крок ${p.step + 1} з ${l.steps.length}${bal(l)}</em>` : ''}</span><span class="gox">${ic('more')}</span></span></button>`; };
+    const openW = shownWeek ?? (next ? next.week : weeks.length - 1);
+    const list = COURSE ? weeks.map((k, i) => { const own = lessons.filter(l => l.week === i), n = own.filter(passed).length, lost = own.filter(l => LS(l.id).skip).length, on = i === openW; return `<section class="wk"><button class="week ${n === own.length ? 'full' : ''}" data-w="${i}" aria-expanded="${on}"><span class="wn">${n === own.length ? ic('ok') : i + 1}</span><span class="txt"><b>Тиждень ${i + 1}. ${k.title}</b><small>Пройдено ${n} з ${own.length}${lost ? `, пропущено ${lost}` : ''}</small></span>${ic('more')}</button>${on ? `<div class="frets">${own.map(row).join('')}</div>` : ''}</section>`; }).join('') : lessons.map(row).join('');
+    const main = (attr, small, title) => `<button class="main" ${attr}><span><small>${small}</small>${title}</span>${ic('next')}</button>`;
     screen(`${notes([[1.5, 9, 44, 8], [1, 32, 50, 6], [1.5, 68, 44, 10], [95, 40, 46, 8], [94, 74, 40, -8]])}<header class="hometop">${logo(38)}<button class="round" data-theme-btn aria-label="Світлі або темні кольори">${ic(isDark() ? 'moon' : 'sun')}</button></header><section class="hero dark"><div class="hero-art">${headArt()}</div>
-      <h1>${next ? (begun ? 'Граймо далі' : 'Вчимося грати на\u00a0укулеле') : 'Усі уроки пройдено'}</h1>
+      <h1>${rest && begun ? 'На сьогодні все!' : next ? (begun ? 'Граймо далі' : 'Вчимося грати на\u00a0укулеле') : 'Усі уроки пройдено'}</h1>
       <div class="today"><span>${ic('clock')}Сьогодні ${min} хв</span>${st ? `<span>${ic('days')}${plural(st, 'день', 'дні', 'днів')} поспіль</span>` : ''}</div>
-      ${next ? `<button class="main" data-l="${next.id}"><span><small>${LS(next.id).step ? `Крок ${LS(next.id).step + 1} з ${next.steps.length}${bal(next)}` : `Урок ${lessons.indexOf(next) + 1}`}</small>${next.title}</span>${ic('next')}</button>` : `<button class="main" data-songs><span><small>Далі</small>Пісні та програші</span>${ic('next')}</button>`}
-      ${td ? `<button class="ghost" data-drill="${td.id}"><span><b>Відпрацюй: ${td.title}</b><small>${points(td) ? `Уже ${scoreText(td)}` : 'Збери десять балів'}</small></span>${ic('again')}</button>` : ''}
-      ${w ? `<button class="ghost" data-weak="${w[0]}"><span><b>Повтори акорд ${w[0]}</b><small>Минулого разу він давався важко</small></span>${ic('again')}</button>` : ''}</section>
-      <div class="neck">${lessons.map((l, i) => { const p = LS(l.id), now = l === next; return `<button class="fret ${p.done ? 'done' : now ? 'next' : ''}" data-l="${l.id}"><span class="lane"><span class="dot" style="--n:${[0, 1, 2, 3, 2, 1][i % 6]}">${p.done ? ic('ok') : i + 1}</span></span><span class="lc"><span class="txt"><b>${l.title}</b>${p.done || p.step ? '' : `<small>${l.sub}</small>`}${p.done ? `<em>Пройдено${bal(l)}</em>` : p.step ? `<em>Крок ${p.step + 1} з ${l.steps.length}${bal(l)}</em>` : ''}</span><span class="gox">${ic('more')}</span></span></button>`; }).join('')}</div>`);
-    view.onclick = e => { const b = e.target.closest('button'); if (!b || 'themeBtn' in b.dataset) return; unlockAudio(); if (b.dataset.l) openLesson(b.dataset.l); else if (b.dataset.drill) { const l = lessons.find(v => v.id === b.dataset.drill); lessonStep(l, l.steps.length - 1); } else if (b.dataset.weak) chordPage(b.dataset.weak); else if ('songs' in b.dataset) go('songs'); };
+      ${tasks.length > 1 ? `<div class="plan" role="group" aria-label="План на сьогодні">${tasks.map((t, i) => `<button data-t="${t.k}" class="${t.ok ? 'ok' : t === now ? 'now' : ''}" aria-label="${t.title}${t.ok ? ', зроблено' : ''}"><i>${t.ok ? ic('ok') : i + 1}</i>${{ warm: 'Розминка', lesson: 'Урок', rep: 'Повторення' }[t.k]}</button>`).join('')}</div>` : ''}
+      ${now ? main(`data-t="${now.k}"`, now.sub, now.title) : COURSE || !next ? main('data-songs', 'Далі', 'Пісні та програші') : main(`data-l="${next.id}"`, LS(next.id).step ? `Крок ${LS(next.id).step + 1} з ${next.steps.length}${bal(next)}` : `Урок ${lessons.indexOf(next) + 1}`, next.title)}
+      ${rest && next ? `<button class="ghost" data-l="${next.id}"><span><b>Завтра: ${next.title}</b><small>Можна й сьогодні, якщо є сили</small></span>${ic('next')}</button>` : ''}
+      ${td && (rest || !COURSE) ? `<button class="ghost" data-drill="${td.id}"><span><b>Відпрацюй: ${td.title}</b><small>${points(td) ? `Уже ${scoreText(td)}` : 'Збери десять балів'}</small></span>${ic('again')}</button>` : ''}
+      ${w && (rest || !COURSE) ? `<button class="ghost" data-weak="${w[0]}"><span><b>Повтори акорд ${w[0]}</b><small>Минулого разу він давався важко</small></span>${ic('again')}</button>` : ''}</section>
+      <div class="neck">${list}</div>`);
+    if (stay !== true && begun && next) toNext();
+    view.onclick = e => {
+      const b = e.target.closest('button'); if (!b || 'themeBtn' in b.dataset) return; unlockAudio(); const v = b.dataset;
+      if (v.l) openLesson(v.l); else if (v.t) tasks.find(t => t.k === v.t).go(); else if (v.drill) { const l = lessons.find(x => x.id === v.drill); lessonStep(l, l.steps.length - 1); } else if (v.weak) chordPage(v.weak); else if ('songs' in v) go('songs');
+      else if (v.w) { const y = view.scrollTop; shownWeek = +v.w === openW ? -1 : +v.w; home(true); view.scrollTop = y; $(`[data-w="${v.w}"]`, view)?.focus({ preventScroll: true }); }
+    };
   }
   function openLesson(id) { const p = LS(id); lessonStep(lessons.find(l => l.id === id), p.done ? 0 : p.step); }
   // з першого кроку назад: у пройдений урок на його кінець, у непройдений туди, де зупинились, щоб не перескочити кроки
   function lessonBack(l) { const b = lessons[lessons.indexOf(l) - 1]; if (!b) return home(); const p = LS(b.id); lessonStep(b, p.done ? b.steps.length - 1 : p.step); }
   function lessonStep(l, i) {
     const p = LS(l.id);
-    if (i >= l.steps.length) { p.done = true; p.step = 0; save(); return lessonDone(l); }
-    if (!p.done) { p.step = i; save(); }
+    if (i >= l.steps.length) {
+      // нічого не зіграно: урок пропущено. Пройдене раніше так і лишається пройденим
+      if (!p.done || p.skip) p.skip = !!p.hit && !hits(l);   // без hit урок почато в старій версії, де гру не записували
+      p.done = true; p.step = 0; save(); return lessonDone(l);
+    }
+    if (!p.done) { p.step = i; if (!i && !p.hit) p.hit = {}; save(); }
     const step = l.steps[i];
-    const opts = { key: step, pos: { i, n: l.steps.length }, next: () => lessonStep(l, i + 1), exit: home, prev: i ? () => lessonStep(l, i - 1) : () => lessonBack(l) };
+    const opts = { key: step, mark: () => played(l, i), pos: { i, n: l.steps.length, marks: l.steps.map((s, k) => LS(l.id).hit?.[k] ? 'hit' : k < i && toPlay(s) && LS(l.id).hit && !passed(l) ? 'miss' : '') }, next: () => lessonStep(l, i + 1), exit: home, prev: i ? () => lessonStep(l, i - 1) : () => lessonBack(l) };
     if (step.drill) {
       opts.lesson = l; opts.drill = drillOf(l); opts.returning = !!p.drill;
       p.drill = { score: 0, ...p.drill, at: Date.now() }; save();
     }
-    if (step.type === 'info') infoStep(step, opts); else if (step.type === 'tune') tuner({ ...opts, step }); else if (step.type === 'rhythm') rhythmStep(step, opts); else player(step, opts);
+    if (step.type === 'info') infoStep(step, opts); else if (step.type === 'tune') tuner({ ...opts, step }); else exercise(step, opts);
     again = () => lessonStep(l, i);
   }
+  /* Що в уроці справді зіграно: S.lessons[id].hit = { номер кроку: 1 }. Пояснення без гри не рахуємо */
+  const toPlay = s => s.type !== 'info', hits = l => l.steps.filter((s, k) => toPlay(s) && LS(l.id).hit?.[k]).length;
+  const passed = l => LS(l.id).done && !LS(l.id).skip;
+  function played(l, i) {
+    const p = LS(l.id); if (p.hit?.[i]) return;
+    (p.hit = p.hit || {})[i] = 1; if (p.skip) p.skip = false;
+    save(); $('.inlays .cur', view)?.classList.add('hit');
+  }
+  const exercise = (step, o) => ({ rhythm: rhythmStep, ear: earStep, race: raceStep }[step.type] || player)(step, o);
   function lessonDone(l) {
-    const k = lessons.indexOf(l), n = lessons[k + 1], done = lessons.filter(v => LS(v.id).done).length, last = l.steps.length - 1;
-    screen(`<section class="lesson done-page">${topBar('')}<div class="body">${picks()}<div class="trophy">${headArt(true)}</div>
-      <h2>Урок пройдено!</h2><p>${l.title}. ${hasDrill(l) ? `Відпрацювання: ${scoreText(l)}.` : 'Прогрес збережено.'}</p>
-      <div class="tally" role="img" aria-label="Пройдено уроків: ${done} з ${lessons.length}">${lessons.map(v => `<i class="${LS(v.id).done ? 'on' : ''}"></i>`).join('')}</div><p class="soft">${done} з ${lessons.length} уроків</p>
-      <button class="btn" data-a="exit">До всіх уроків</button></div>
-      ${arrowBar({ i: 0, n: 99, label: n ? `Далі: ${n.title}` : 'Далі: пісні' }, true)}</section>`, { bar: false, onBack: home, full: true, arrows: { prev: () => lessonStep(l, last), next: () => n ? openLesson(n.id) : go('songs') } });
-    view.onclick = e => { if (e.target.closest('[data-a=exit]')) home(); };
+    const skip = LS(l.id).skip;
+    if (COURSE && !skip) { today().lesson = true; save(); }
+    const k = lessons.indexOf(l), n = lessons[k + 1], left = COURSE && dayTasks().find(t => !t.ok), done = lessons.filter(passed).length, last = l.steps.length - 1;
+    screen(`<section class="lesson done-page">${topBar('')}<div class="body">${skip ? '' : picks()}<div class="trophy">${headArt(!skip)}</div>
+      <h2>${skip ? 'Урок пропущено' : 'Урок пройдено!'}</h2><p>${l.title}. ${skip ? 'Тут ще нічого не зіграно. Повернися до нього, коли захочеш.' : hasDrill(l) ? `Відпрацювання: ${scoreText(l)}.` : 'Прогрес збережено.'}</p>
+      <div class="tally" role="img" aria-label="Пройдено уроків: ${done} з ${lessons.length}">${lessons.map(v => `<i class="${passed(v) ? 'on' : LS(v.id).skip ? 'miss' : ''}"></i>`).join('')}</div><p class="soft">${done} з ${lessons.length} уроків</p>
+      ${skip ? '<button class="main" data-a="back"><span>Зіграти цей урок</span></button>' : ''}<button class="btn" data-a="exit">До всіх уроків</button></div>
+      ${arrowBar({ i: 0, n: 99, label: COURSE ? left ? `Далі: ${left.name}` : 'На сьогодні все!' : n ? `Далі: ${n.title}` : 'Далі: пісні' }, true)}</section>`, { bar: false, onBack: home, full: true, arrows: { prev: () => lessonStep(l, last), next: () => left ? left.go() : COURSE ? home() : n ? openLesson(n.id) : go('songs') } });
+    view.onclick = e => { if (e.target.closest('[data-a=exit]')) home(); else if (e.target.closest('[data-a=back]')) lessonStep(l, 0); };
     again = () => lessonDone(l);
-    if (first('done ' + l.id)) Voice.say(n ? `Молодець! Урок пройдено. Далі: ${n.title}.` : 'Молодець! Усі уроки пройдено, далі на тебе чекають пісні.');
+    if (!skip && first('done ' + l.id)) Voice.say(n ? `Молодець! Урок пройдено. Далі: ${n.title}.` : 'Молодець! Усі уроки пройдено, далі на тебе чекають пісні.');
   }
   // кнопка голосу не має мовчати без пояснення
   const whyMute = () => Voice.status() === 'missing' ? voiceText() : '';
-  const explain = (step, o) => { if (o.drill ? !o.returning && first(o.key) : first(o.key)) Voice.say(`${step.title}. ${step.text}`); };
+  const explain = (step, o) => { if (o.drill ? !o.returning && first(o.key) : first(o.key)) return Voice.say(`${step.title}. ${step.text}`); return Promise.resolve(); };
   function infoStep(raw, o) {
     const step = { ...raw, text: hand(raw.text) };
     screen(`<section class="lesson info">${topBar(step.title)}<div class="body"><div class="scene"><div class="stage"><div class="pic"><div id="art">${ART[step.art]()}</div></div></div></div><div class="side"><p class="lead">${step.text}</p><div class="tools">${tool('say', 'talk', 'Прочитати вголос')}</div><p class="novoice" id="nv" role="status"></p></div></div>${EDGES}${arrowBar(o.pos, true)}</section>`, { bar: false, onBack: o.exit, full: true, arrows: o });
@@ -1706,8 +2062,15 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     let ex = new Engine.Exercise(items, chords, open()), demo = 0, lastHint = '', lastAt = 0, finished = false, micOk = null;
     let problems = [], calm = 0;                 // відпрацювання: що не вийшло в цьому колі; доки не чіпати коментар
     const spoken = new Set();
+    let shown = !(step.blind || step.echo);       // чи видно схему: у вправах на памʼять лише після помилки
     const draw = (i, focus) => {
       const it = items[Math.min(i, items.length - 1)];
+      if (!shown && i < items.length && !(demo && step.blind)) {
+        $('#what').textContent = step.echo ? demo ? 'Слухай' : 'Повтори' : describe(it);
+        $('#art').innerHTML = `<div class="guess">${step.echo ? ic('ear') : it.chord}</div>`; $('#fx').innerHTML = '';
+        const t = $('#tab'); if (t) { t.innerHTML = step.echo ? `<div class="ribbon" aria-hidden="true">${items.map((_, k) => `<span class="${k < i ? 'was' : k === i ? 'cur' : ''}">${k < i ? ic('ok') : '?'}</span>`).join('')}</div>` : ribbon(items, i); t.scrollLeft = Math.max(0, i - 2) * CW; }
+        return;
+      }
       $('#what').textContent = i < items.length ? describe(it) : 'Готово!';
       $('#art').innerHTML = it.chord ? chordSvg(chords[it.chord], { focus }) : neckSvg(it);
       const t = $('#tab'); if (!t) return;
@@ -1717,6 +2080,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     };
     // струна тремтить на схемі; tick: зараховано
     const fx = (it, tick) => { $('#fx').innerHTML = it.chord ? chordFx(tick) : neckFx(it, tick); };
+    const turn = () => step.echo && !shown ? 'Тепер ти.' : `Тепер ти. ${describe(ex.item)}`;
     const demoButton = on => { $('[data-a=demo]').innerHTML = `${ic(on ? 'stop' : 'play')}<span>${on ? 'Зупинити' : 'Приклад'}</span>`; };
     draw(0);
     const handler = (evs, level, muted) => {
@@ -1726,13 +2090,16 @@ nav button:not([aria-current]):hover{background:var(--chip)}
         const r = ex.feed(e); if (!r) continue;
         if (r.item.chord) { const c = S.chords[r.item.chord] || (S.chords[r.item.chord] = { ok: 0, bad: 0 }); c[r.good ? 'ok' : 'bad']++; save(); }
         if (r.good) {
-          fx(r.item, true);
+          o.mark?.();
+          if (step.blind) shown = false;
+          if (shown) fx(r.item, true);
           if (ex.done) return o.drill ? round() : finish(r.tip);
           draw(ex.i);
           // у відпрацюванні коментар лишається на екрані, а підказка зникає, щойно вийшло
-          if (!o.drill || lastHint || (r.tip && Date.now() > calm)) setSay(o.drill ? r.tip || 'Так, тепер правильно!' : `Так! ${r.tip ? r.tip + ' ' : ''}Далі: ${describe(ex.item)}`, 'good');
+          if (!o.drill || lastHint || (r.tip && Date.now() > calm)) setSay(o.drill ? r.tip || 'Так, тепер правильно!' : `Так! ${r.tip ? r.tip + ' ' : ''}${step.echo && !shown ? 'Далі.' : `Далі: ${describe(ex.item)}`}`, 'good');
           if (o.drill) lastHint = '';
         } else {
+          if (!shown) { shown = true; draw(ex.i); }
           if (o.drill) problems.push(Engine.drillProblem(r, chords));
           // обводимо струну, про яку йдеться в підказці
           const x = r.res && r.res.extra.find(v => v.string >= 0), miss = r.res ? r.res.missing : [];
@@ -1766,23 +2133,23 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     const redo = () => {
       const tail = finished && items[items.length - 1];
       Voice.stop(); Sound.stop(); if (demo) { demo = 0; demoButton(false); }
-      ex = new Engine.Exercise(items, chords, open()); finished = false; lastHint = ''; problems = []; spoken.clear(); $('.picks', view)?.remove();
+      ex = new Engine.Exercise(items, chords, open()); finished = false; lastHint = ''; problems = []; spoken.clear(); shown = !(step.blind || step.echo); $('.picks', view)?.remove();
       if (tail && !tail.chord) { ex.last = open()[tail.string] + tail.fret; ex.fresh = false; }   // остання нота ще може дзвеніти
-      logTime(); won(false); $('#fx').innerHTML = ''; draw(0); setSay(o.drill ? 'Грай!' : `Грай! ${describe(ex.item)}`);
+      logTime(); won(false); $('#fx').innerHTML = ''; draw(0); setSay(o.drill ? 'Грай!' : step.echo && !shown ? 'Грай!' : `Грай! ${describe(ex.item)}`);
       if (micOk === false) listen();
     };
     const playDemo = async () => {
-      if (demo) { demo = 0; Sound.stop(); demoButton(false); draw(ex.i); if (!finished) setSay(o.drill ? 'Тепер ти.' : `Тепер ти. ${describe(ex.item)}`); return; }
+      if (demo) { demo = 0; Sound.stop(); demoButton(false); draw(ex.i); if (!finished) setSay(o.drill ? 'Тепер ти.' : turn()); return; }
       const run = demo = ++demos; Voice.stop(); demoButton(true);
       const beat = 60 / (step.bpm || 80); if (!finished) setSay('Слухай і стеж за підсвіткою.');
       for (let i = 0; i < items.length && demo === run && my === session; i++) {
-        const it = items[i], b = (it.beats || 1) * beat; draw(i); fx(it, false);
+        const it = items[i], b = (it.beats || 1) * beat; draw(i); if (shown || step.blind) fx(it, false);
         if (it.chord) chords[it.chord].frets.forEach((f, s) => Sound.note(open()[s] + f, s * 0.02, Math.min(2, b + 0.3), S.settings.a4, 0.17));
         else Sound.note(open()[it.string] + it.fret, 0, Math.min(1.6, b + 0.25), S.settings.a4);
         await sleep(b * 1000);
       }
       if (my !== session || demo !== run) return;
-      demo = 0; demoButton(false); draw(ex.i); if (!finished) setSay(o.drill ? 'Тепер ти.' : `Тепер ти. ${describe(ex.item)}`);
+      demo = 0; demoButton(false); draw(ex.i); if (!finished) setSay(o.drill ? 'Тепер ти.' : turn());
     };
     view.onclick = e => {
       const a = e.target.closest('button')?.dataset.a; if (!a) return;
@@ -1792,6 +2159,70 @@ nav button:not([aria-current]):hover{background:var(--chip)}
       else if (a === 'exit') o.exit();
     };
     listen();
+    explain(step, o).then(() => { if (step.echo && my === session && !demo && !ex.i && !finished) playDemo(); });
+  }
+
+  /* ---------- вгадай на слух ---------- */
+  function earStep(step, o) {
+    const pitch = step.from === 'pitch', ALL = 5, names = pitch ? ['Перший', 'Другий'] : step.from;
+    const my = screen(`<section class="lesson">${topBar(step.title)}<div class="body"><div class="scene"><div class="stage"><p id="what"></p><div class="pic"><div id="art"><div class="guess">${ic('ear')}</div></div><div id="fx"></div></div></div></div>
+      <div class="side">${sayBox(step.text)}<div class="answers">${names.map((n, i) => `<button data-n="${i}">${n}</button>`).join('')}</div><div class="tools">${tool('hear', 'play', 'Послухати ще')}${tool('text', 'talk', 'Пояснення')}</div></div></div>${EDGES}${arrowBar(o.pos)}</section>`, { bar: false, onBack: o.exit, full: true, arrows: o });
+    started = Date.now(); let k = 0, right = 0, tries = 0, want = 0, sound = [], busy = false, old = -1;
+    const chord = c => chords[c].frets.forEach((f, s) => Sound.note(open()[s] + f, s * 0.03, 1.8, S.settings.a4, 0.17));
+    const hear = async () => {
+      if (busy) return; busy = true; Voice.stop(); Sound.stop();
+      if (pitch) { Sound.note(sound[0], 0, 0.9, S.settings.a4); await sleep(1000); if (my === session) Sound.note(sound[1], 0, 0.9, S.settings.a4); } else { chord(names[want]); await sleep(300); }
+      busy = false;
+    };
+    const ask = () => {
+      if (k >= ALL) {
+        k = 0; won(true); logTime(); const t = right >= 4 ? 'Чудовий слух!' : 'Добре! З кожним разом буде легше.';
+        $('#what').textContent = `Правильно з першого разу: ${right} з ${ALL}`; setSay(t, 'good'); if (first('praise ' + step.title)) Voice.say(t); k = ALL; return;
+      }
+      tries = 0; $('#what').textContent = `Питання ${k + 1} з ${ALL}`;
+      if (pitch) { const p = [60, 62, 64, 65, 67, 69, 72], a = Math.floor(Math.random() * p.length); let b; do b = Math.floor(Math.random() * p.length); while (b === a || Math.abs(p[a] - p[b]) < 3); sound = [p[a], p[b]]; want = p[a] > p[b] ? 0 : 1; }
+      else { do want = Math.floor(Math.random() * names.length); while (names.length > 2 && want === old); old = want; }
+      hear();
+    };
+    view.onclick = async e => {
+      const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
+      if (a === 'exit') o.exit(); else if (a === 'hear') { if (k < ALL) hear(); } else if (a === 'text') { setSay(step.text); Voice.say(step.text, true); }
+      else if (a === 'redo') { k = right = 0; won(false); $('.picks', view)?.remove(); setSay(step.text); ask(); }
+      else if (b.dataset.n !== undefined && k < ALL && !busy) {
+        const good = +b.dataset.n === want; tries++; if (good) o.mark?.(); if (good && tries === 1) right++;
+        if (!pitch && good) { $('#art').innerHTML = chordSvg(chords[names[want]]); }
+        setSay(good ? 'Правильно!' : 'Ні. Послухай ще раз.', good ? 'good' : 'bad');
+        if (good) { busy = true; k++; await sleep(1100); busy = false; if (my !== session) return; $('#art').innerHTML = `<div class="guess">${ic('ear')}</div>`; ask(); } else hear();
+      }
+    };
+    explain(step, o).then(() => { if (my === session && !sound.length && old < 0) ask(); });
+  }
+
+  /* ---------- скільки змін за хвилину ---------- */
+  function raceStep(step, o) {
+    const [A, B] = step.pair, key = [A, B].sort().join('-'), TIME = 60;
+    const my = screen(`<section class="lesson">${topBar(step.title, EAR)}<div class="body"><div class="scene"><div class="stage"><p id="what"></p><div class="pic"><div id="art"></div><div id="fx"></div></div></div><div class="race"><span><b id="secs">${TIME}</b><small>секунд</small></span><span><b id="count">0</b><small>змін</small></span><span><b id="best">${S.race[key] || 0}</b><small>рекорд</small></span></div></div>
+      <div class="side">${sayBox(step.text)}<div class="tools">${tool('text', 'talk', 'Пояснення')}${tool('redo', 'again', 'Спочатку')}</div></div></div>${EDGES}${arrowBar(o.pos)}</section>`, { bar: false, onBack: o.exit, full: true, arrows: o });
+    started = Date.now(); let ex, t0 = 0, n = 0, over = false;
+    const draw = () => { const c = ex.item.chord; $('#what').textContent = describe(ex.item); $('#art').innerHTML = chordSvg(chords[c]); };
+    const reset = () => { ex = new Engine.Exercise(Array.from({ length: 400 }, (_, i) => ({ chord: i % 2 ? B : A })), chords, open()); t0 = n = 0; over = false; $('#secs').textContent = TIME; $('#count').textContent = 0; draw(); };
+    const end = () => {
+      over = true; const best = S.race[key] || 0, record = n > best; if (record) { S.race[key] = n; save(); $('#best').textContent = n; }
+      won(true); logTime(); setSay(`${plural(n, 'зміна', 'зміни', 'змін')} за хвилину. ${record ? 'Новий рекорд!' : `Рекорд: ${best}. Спробуй побити!`}`, 'good'); Voice.say(record ? 'Новий рекорд!' : 'Час вийшов! Гарна робота.');
+    };
+    const timer = setInterval(() => { if (!t0 || over) return; const left = Math.max(0, TIME - Math.floor((performance.now() - t0) / 1000)); $('#secs').textContent = left; if (!left) end(); }, 200);
+    cleanup = () => clearInterval(timer);
+    reset();
+    Mic.start((evs, level, muted) => {
+      meter(level, muted); if (muted || over) return;
+      for (const e of evs) {
+        const r = ex.feed(e); if (!r) continue;
+        if (r.good) { o.mark?.(); fxOn(); if (!t0) { t0 = performance.now(); setSay('Час пішов! Міняй акорди.'); } else { n = ex.i - 1; $('#count').textContent = n; setSay('Так!', 'good'); } draw(); } else if (t0) setSay(hand(r.hint), 'bad');
+        break;
+      }
+    }, micOpts()).catch(e => { if (my === session) micError(e); });
+    const fxOn = () => { $('#fx').innerHTML = chordFx(true); };
+    view.onclick = e => { const a = e.target.closest('button')?.dataset.a; if (a === 'exit') o.exit(); else if (a === 'text') { setSay(step.text); Voice.say(step.text, true); } else if (a === 'redo') { Voice.stop(); $('.picks', view)?.remove(); won(false); reset(); setSay('Грай! Час піде з першого акорду.'); } };
     explain(step, o);
   }
 
@@ -1799,8 +2230,8 @@ nav button:not([aria-current]):hover{background:var(--chip)}
   function rhythmStep(step, o) {
     const pat = [...step.pattern], beat = 60000 / step.bpm, half = beat / 2;
     const stroke = p => p === 'D' ? '<svg viewBox="0 0 24 34" aria-hidden="true"><path d="M12 4V29M4 20l8 9 8-9"/></svg>' : p === 'U' ? '<svg viewBox="0 0 24 34" aria-hidden="true"><path d="M12 30V5M4 14l8-9 8 9"/></svg>' : '';
-    const D = o.drill, title = step.chord ? describe({ chord: step.chord }) : 'Струни відкриті';
-    const my = screen(`<section class="lesson">${topBar(step.title, EAR)}<div class="body"><div class="scene">${D ? scoreBar(D.score) : ''}<div class="stage"><p id="what">${title}</p><div class="pic"><div id="art">${step.chord ? chordSvg(chords[step.chord]) : ART.strum()}</div><div id="fx"></div></div></div>
+    const D = o.drill, turns = step.chords, title = turns ? turns.join(' → ') : step.chord ? describe({ chord: step.chord }) : 'Струни відкриті', lead0 = turns ? turns[0] : step.chord;
+    const my = screen(`<section class="lesson">${topBar(step.title, EAR)}<div class="body"><div class="scene">${D ? scoreBar(D.score) : ''}<div class="stage"><p id="what">${title}</p><div class="pic"><div id="art">${lead0 ? chordSvg(chords[lead0]) : ART.strum()}</div><div id="fx"></div></div></div>
       <div class="beats" role="img" aria-label="Схема бою: ${pat.map(p => p === 'D' ? 'униз' : p === 'U' ? 'угору' : 'пауза').join(', ')}">${pat.map((p, i) => `<span class="${p === '.' ? 'rest' : p === 'U' ? 'up' : ''}"><b>${stroke(p)}</b><small>${i % 2 ? 'і' : i / 2 + 1}</small></span>`).join('')}</div></div>
       <div class="side">${sayBox(openText(step, o))}<div class="tools">${tool('redo', 'play', 'Почати')}${tool('text', 'talk', 'Пояснення')}</div></div></div>${EDGES}${arrowBar(o.pos, D?.score >= 10)}</section>`, { bar: false, onBack: o.exit, full: true, arrows: o });
     started = Date.now();
@@ -1839,13 +2270,16 @@ nav button:not([aria-current]):hover{background:var(--chip)}
         await sleep(Math.max(0, s0 + i * half - performance.now()));
         if (gone()) return;
         if (i === 0) { if (lead === 4) setSay('Грай!'); $('#what').textContent = title; }
+        if (turns && i % pat.length === 0) { const c = turns[i / pat.length]; $('#what').textContent = `Акорд ${c}`; $('#art').innerHTML = chordSvg(chords[c]); }
+        if (turns && i % pat.length === pat.length / 2) { const n = turns[Math.floor(i / pat.length) + 1]; if (n) $('#what').textContent = `${turns[Math.floor(i / pat.length)]}, далі ${n}`; }
         cells.forEach((c, k) => c.classList.toggle('now', k === i % pat.length));
       }
       await sleep(half + 300); if (gone()) return;
-      rec = false; busy = false; cells.forEach(c => c.classList.remove('now'));
+      rec = false; busy = false; cells.forEach(c => c.classList.remove('now')); if (turns) { $('#what').textContent = title; $('#art').innerHTML = chordSvg(chords[lead0]); }
       const r = Engine.analyseRhythm(expected, onsets.filter(t => t > s0 - beat * 0.3), beat);
       const hint = PHONE ? r.hint : r.hint.replace('піднеси телефон ближче', 'сядь ближче до мікрофона');
-      const spark1 = () => { $('#fx').innerHTML = step.chord ? chordFx(true) : `<svg viewBox="0 0 320 176" aria-hidden="true">${spark(LX(214), 84)}</svg>`; };
+      if (r.hits) o.mark?.();
+      const spark1 = () => { $('#fx').innerHTML = lead0 ? chordFx(true) : `<svg viewBox="0 0 320 176" aria-hidden="true">${spark(LX(214), 84)}</svg>`; };
       if (D) {
         const v = bank(o.lesson, D, { rhythm: true, ...r, hint, total: expected.length }); logTime();
         if (v.points === 1) spark1();
@@ -1982,7 +2416,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
       const start = T.plucks !== plucks;
       if (start) { plucks = T.plucks; heard = 0; }
       heard++; demo = -1; advise = heard > 6 && !T.near && !(T.ok[T.target] && Math.abs(T.cents) <= 15);
-      if (T.ready >= 0) ready = T.ready;
+      if (T.ready >= 0) { ready = T.ready; o?.mark?.(); }
       sc.add(now, T.cents, T.near, start);
     }, { ...micOpts(), tuner: true }).catch(e => { if (my === session) { failed = true; micError(e); } });
 
