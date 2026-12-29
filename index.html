@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdJIFZe57Z2lGNo0akzfUVwtjvWVC+PrA1vt2V7Y59I=' 'sha256-hnpC7/6tBaVh3eHfOOZOtiGGvDRdM1LMBQVhdxHeRTo=' 'sha256-r0KLSm4l9owcpIBhVB+FmzvN0Ci0MuC7fQSrIMvX2uM=' 'sha256-4Zkj7zeHvHU1TvZLpTCYKk0rt44dxBeqLGCmqjBLTjU=' 'sha256-DAuheur4abv5aiGXV+4PJ6o8iyk2jiVbwJmO7XBw4HA='; style-src-elem 'sha256-ipG90opaDq4uxhlboeTTM0q7/2gNmRTI3Txl5JsWdvc=' 'sha256-61r7MNyRbMlC8LxTkhtYKPYgUl8oUyl1EXNk/8FoHII='; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdJIFZe57Z2lGNo0akzfUVwtjvWVC+PrA1vt2V7Y59I=' 'sha256-hnpC7/6tBaVh3eHfOOZOtiGGvDRdM1LMBQVhdxHeRTo=' 'sha256-r0KLSm4l9owcpIBhVB+FmzvN0Ci0MuC7fQSrIMvX2uM=' 'sha256-ZEHfVl1QD1z5QAMu4DVqQ5qXza4tXs9Vuc1ULR818HM=' 'sha256-z0e/dIj5Yr4FqKqOlR513AWL05C0bIj+zcAMZFAGgzU='; style-src-elem 'sha256-ipG90opaDq4uxhlboeTTM0q7/2gNmRTI3Txl5JsWdvc=' 'sha256-61r7MNyRbMlC8LxTkhtYKPYgUl8oUyl1EXNk/8FoHII='; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Укулеле: вчуся грати</title>
 <meta name="description" content="Уроки гри на укулеле, які слухають і підказують. Є тюнер, акорди й пісні.">
 <meta name="theme-color" content="#fdf1e3">
@@ -1485,12 +1485,14 @@ nav button:not([aria-current]):hover{background:var(--chip)}
   if (synth) synth.getVoices();   // просимо браузер почати завантаження списку
 
   /* Вшитий голос сайту: готові записи фраз. Є лише там, де сторінка про нього каже (meta name=voice) */
-  const base = !window.AndroidVoice && document.querySelector('meta[name=voice]')?.content;
+  // У застосунку записи лежать усередині, а системний голос лишається запасним
+  const base = document.querySelector('meta[name=voice]')?.content || (window.AndroidVoice ? 'voice/' : '');
   const Bank = {
     state: base ? 'wait' : 'none', clips: new Map(), packs: {}, urls: new Map(), audio: null,
     async load() {
       try {
-        const { packs } = await (await fetch(base + 'index.json')).json();
+        const r = await fetch(base + 'index.json'); if (!r.ok) throw new Error(r.status);
+        const { packs } = await r.json();
         for (const p in packs) for (const [text, at, len, dur] of packs[p].clips) this.clips.set(text, { file: packs[p].file, at, len, dur });
         this.hints = packs.hint.file; this.state = 'ok';
       } catch (e) { this.state = 'none'; }
@@ -1537,8 +1539,8 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     },
     enabled: true, rate: 1, pending: null, seq: 0,
     status() {
-      if (window.AndroidVoice) return AndroidVoice.status();
       if (Bank.state !== 'none') return Bank.state;
+      if (window.AndroidVoice) return AndroidVoice.status();
       return ukVoice() ? 'ok' : synth && now() - born < VOICE_WAIT ? 'wait' : 'missing';
     },
     finish(id) {
@@ -1555,12 +1557,12 @@ nav button:not([aria-current]):hover{background:var(--chip)}
         // запобіжник, якщо система не повідомить про кінець мовлення
         const guard = () => setTimeout(() => this.finish(id), 2500 + text.length * 110 / this.rate);
         const p = this.pending = { id, resolve, timer: guard() };
-        if (window.AndroidVoice) { if (!AndroidVoice.speak(text, this.rate, id)) this.finish(id); return; }
         const speak = () => {
           if (this.pending !== p) return;
           if (Bank.state === 'wait') { setTimeout(speak, 60); return; }
           const parts = Bank.parts(text);
           if (parts) { this.play(p, parts); return; }
+          if (window.AndroidVoice) { if (!AndroidVoice.speak(text, this.rate, id)) this.finish(id); return; }
           const voice = ukVoice();
           if (!voice) { if (synth && now() - born < VOICE_WAIT) setTimeout(speak, 100); else this.finish(id); return; }
           const u = p.utterance = new SpeechSynthesisUtterance(text);   // посилання тримаємо, інакше onend може не прийти
@@ -1574,7 +1576,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     },
     stop() {
       if (!this.pending) return;
-      if (window.AndroidVoice) AndroidVoice.stop(); else { if (this.pending.halt) this.pending.halt(); if (synth) synth.cancel(); }
+      if (this.pending.halt) this.pending.halt(); if (window.AndroidVoice) AndroidVoice.stop(); else if (synth) synth.cancel();
       this.finish();
     }
   };
@@ -1939,8 +1941,17 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     today()[k] = true; save(); home();
     if (dayTasks().every(t => t.ok) && first('day ' + day())) Voice.say('На сьогодні все! Повертайся завтра.');
   }
+  /* Урок, який проходимо зараз. Ідемо за справжнім прогресом: шукаємо в найдальшому тижні, до якого дійшли,
+     а незакінчене раніше не тримає на місці, воно лишається пропущеним */
+  function nextLesson() {
+    const left = lessons.filter(l => !LS(l.id).done); if (!COURSE) return left[0];
+    const got = weeks.map((_, i) => lessons.filter(l => l.week === i && LS(l.id).done).length);
+    let w = 0; got.forEach((n, i) => { if (n > 1 || (n && got[i - 1] > 3)) w = i; });
+    while (w < weeks.length - 1 && LS(weeks[w].ids[weeks[w].ids.length - 1]).done) w++;   // концерт зіграно: тиждень закрито
+    return left.find(l => l.week >= w) || left[0];
+  }
   function dayTasks() {
-    const p = today(), n = lessons.find(l => !LS(l.id).done), old = oldest(), any = lessons.some(passed), c = known(), t = [];
+    const p = today(), n = nextLesson(), old = oldest(), any = lessons.some(passed), c = known(), t = [];
     if (any) t.push({ k: 'warm', name: 'розминка', title: 'Розминка', sub: c.length ? `Акорди: ${c.slice(-4).join(', ')}` : 'Пальці й струни', ok: !!p.warm, go: () => series(warmSteps(), 0, () => taskDone('warm')) });
     if (n || p.lesson) t.push({ k: 'lesson', name: 'новий урок', title: p.lesson ? 'Новий урок' : n.title, sub: p.lesson ? 'Пройдено' : LS(n.id).step ? `Крок ${LS(n.id).step + 1} з ${n.steps.length}` : `Урок ${lessons.indexOf(n) + 1}`, ok: !!p.lesson, go: () => n && openLesson(n.id) });
     if (any && old) t.push({ k: 'rep', name: 'повторення', title: 'Повторення', sub: old.title, ok: !!p.rep, go: () => series(repeatSteps(old), 0, () => { LS(old.id).rep = Date.now(); taskDone('rep'); }) });
@@ -1959,12 +1970,13 @@ nav button:not([aria-current]):hover{background:var(--chip)}
   let shownWeek = null;
   function home(stay) {
     if (stay !== true) shownWeek = null;
-    const next = lessons.find(l => !LS(l.id).done), w = weak(), min = Math.round((S.days[day()] || 0) / 60), st = streak();
+    const next = nextLesson(), w = weak(), min = Math.round((S.days[day()] || 0) / 60), st = streak();
     const td = toDrill(next), bal = l => LS(l.id).drill ? `, ${scoreText(l)} балів` : '';
     const begun = Object.values(S.lessons).some(l => l.done || l.step), tasks = COURSE ? dayTasks() : [], now = tasks.find(t => !t.ok), rest = COURSE && !now;
-    const row = l => { const i = lessons.indexOf(l), p = LS(l.id), cur = l === next, miss = p.done && p.skip, all = l.steps.filter(toPlay).length, part = p.hit && hits(l) < all ? `, зіграно ${hits(l)} з ${all}` : ''; return `<button class="fret ${miss ? 'miss' : p.done ? 'done' : cur ? 'next' : ''}" data-l="${l.id}"><span class="lane"><span class="dot" style="--n:${[0, 1, 2, 3, 2, 1][i % 6]}">${miss ? ic('close') : p.done ? ic('ok') : i + 1}</span></span><span class="lc"><span class="txt"><b>${l.title}</b>${p.done || p.step ? '' : `<small>${l.sub}</small>`}${miss ? '<em>Пропущено. Можна повернутися</em>' : p.done ? `<em>Пройдено${LS(l.id).drill?.score ? bal(l) : part}</em>` : p.step ? `<em>Крок ${p.step + 1} з ${l.steps.length}${bal(l)}</em>` : ''}</span><span class="gox">${ic('more')}</span></span></button>`; };
+    const missed = l => LS(l.id).done ? !!LS(l.id).skip : COURSE && !!next && lessons.indexOf(l) < lessons.indexOf(next);
+    const row = l => { const i = lessons.indexOf(l), p = LS(l.id), cur = l === next, miss = missed(l), all = l.steps.filter(toPlay).length, part = p.hit && hits(l) < all ? `, зіграно ${hits(l)} з ${all}` : ''; return `<button class="fret ${miss ? 'miss' : p.done ? 'done' : cur ? 'next' : ''}" data-l="${l.id}"><span class="lane"><span class="dot" style="--n:${[0, 1, 2, 3, 2, 1][i % 6]}">${miss ? ic('close') : p.done ? ic('ok') : i + 1}</span></span><span class="lc"><span class="txt"><b>${l.title}</b>${p.done || p.step || miss ? '' : `<small>${l.sub}</small>`}${miss ? '<em>Пропущено. Можна повернутися</em>' : p.done ? `<em>Пройдено${LS(l.id).drill?.score ? bal(l) : part}</em>` : p.step ? `<em>Крок ${p.step + 1} з ${l.steps.length}${bal(l)}</em>` : ''}</span><span class="gox">${ic('more')}</span></span></button>`; };
     const openW = shownWeek ?? (next ? next.week : weeks.length - 1);
-    const list = COURSE ? weeks.map((k, i) => { const own = lessons.filter(l => l.week === i), n = own.filter(passed).length, lost = own.filter(l => LS(l.id).skip).length, on = i === openW; return `<section class="wk"><button class="week ${n === own.length ? 'full' : ''}" data-w="${i}" aria-expanded="${on}"><span class="wn">${n === own.length ? ic('ok') : i + 1}</span><span class="txt"><b>Тиждень ${i + 1}. ${k.title}</b><small>Пройдено ${n} з ${own.length}${lost ? `, пропущено ${lost}` : ''}</small></span>${ic('more')}</button>${on ? `<div class="frets">${own.map(row).join('')}</div>` : ''}</section>`; }).join('') : lessons.map(row).join('');
+    const list = COURSE ? weeks.map((k, i) => { const own = lessons.filter(l => l.week === i), n = own.filter(passed).length, lost = own.filter(missed).length, on = i === openW; return `<section class="wk"><button class="week ${n === own.length ? 'full' : ''}" data-w="${i}" aria-expanded="${on}"><span class="wn">${n === own.length ? ic('ok') : i + 1}</span><span class="txt"><b>Тиждень ${i + 1}. ${k.title}</b><small>Пройдено ${n} з ${own.length}${lost ? `, пропущено ${lost}` : ''}</small></span>${ic('more')}</button>${on ? `<div class="frets">${own.map(row).join('')}</div>` : ''}</section>`; }).join('') : lessons.map(row).join('');
     const main = (attr, small, title) => `<button class="main" ${attr}><span><small>${small}</small>${title}</span>${ic('next')}</button>`;
     screen(`${notes([[1.5, 9, 44, 8], [1, 32, 50, 6], [1.5, 68, 44, 10], [95, 40, 46, 8], [94, 74, 40, -8]])}<header class="hometop">${logo(38)}<button class="round" data-theme-btn aria-label="Світлі або темні кольори">${ic(isDark() ? 'moon' : 'sun')}</button></header><section class="hero dark"><div class="hero-art">${headArt()}</div>
       <h1>${rest && begun ? 'На сьогодні все!' : next ? (begun ? 'Граймо далі' : 'Вчимося грати на\u00a0укулеле') : 'Усі уроки пройдено'}</h1>
@@ -1979,7 +1991,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     view.onclick = e => {
       const b = e.target.closest('button'); if (!b || 'themeBtn' in b.dataset) return; unlockAudio(); const v = b.dataset;
       if (v.l) openLesson(v.l); else if (v.t) tasks.find(t => t.k === v.t).go(); else if (v.drill) { const l = lessons.find(x => x.id === v.drill); lessonStep(l, l.steps.length - 1); } else if (v.weak) chordPage(v.weak); else if ('songs' in v) go('songs');
-      else if (v.w) { const y = view.scrollTop; shownWeek = +v.w === openW ? -1 : +v.w; home(true); view.scrollTop = y; $(`[data-w="${v.w}"]`, view)?.focus({ preventScroll: true }); }
+      else if (v.w) { const y = view.scrollTop; shownWeek = +v.w === openW ? -1 : +v.w; home(true); view.scrollTop = y; $(`.week[data-w="${v.w}"]`, view)?.focus({ preventScroll: true }); }
     };
   }
   function openLesson(id) { const p = LS(id); lessonStep(lessons.find(l => l.id === id), p.done ? 0 : p.step); }
@@ -2014,7 +2026,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
   function lessonDone(l) {
     const skip = LS(l.id).skip;
     if (COURSE && !skip) { today().lesson = true; save(); }
-    const k = lessons.indexOf(l), n = lessons[k + 1], left = COURSE && dayTasks().find(t => !t.ok), done = lessons.filter(passed).length, last = l.steps.length - 1;
+    const k = lessons.indexOf(l), n = COURSE ? nextLesson() : lessons[k + 1], left = COURSE && dayTasks().find(t => !t.ok), done = lessons.filter(passed).length, last = l.steps.length - 1;
     screen(`<section class="lesson done-page">${topBar('')}<div class="body">${skip ? '' : picks()}<div class="trophy">${headArt(!skip)}</div>
       <h2>${skip ? 'Урок пропущено' : 'Урок пройдено!'}</h2><p>${l.title}. ${skip ? 'Тут ще нічого не зіграно. Повернися до нього, коли захочеш.' : hasDrill(l) ? `Відпрацювання: ${scoreText(l)}.` : 'Прогрес збережено.'}</p>
       <div class="tally" role="img" aria-label="Пройдено уроків: ${done} з ${lessons.length}">${lessons.map(v => `<i class="${passed(v) ? 'on' : LS(v.id).skip ? 'miss' : ''}"></i>`).join('')}</div><p class="soft">${done} з ${lessons.length} уроків</p>
