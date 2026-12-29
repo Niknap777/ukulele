@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdJIFZe57Z2lGNo0akzfUVwtjvWVC+PrA1vt2V7Y59I=' 'sha256-hnpC7/6tBaVh3eHfOOZOtiGGvDRdM1LMBQVhdxHeRTo=' 'sha256-hmKXphfgepIILFUOYmfar5rnl7ACuM1Sjb1Q/HYSwVg=' 'sha256-ZEHfVl1QD1z5QAMu4DVqQ5qXza4tXs9Vuc1ULR818HM=' 'sha256-eFNwk/OYihyG1rcxohcjNyDAEp3RcE9HKOPXNRT/T9w=' 'sha256-mCRZX+yuqykqVvk6ABX0eYgqGPmgobQgGwdM0nIFuys='; style-src-elem 'sha256-e1HMJuRlTAUJRBdkdsYDH2pewarFVDkOMu34lJqVJ+w=' 'sha256-61r7MNyRbMlC8LxTkhtYKPYgUl8oUyl1EXNk/8FoHII='; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xdJIFZe57Z2lGNo0akzfUVwtjvWVC+PrA1vt2V7Y59I=' 'sha256-6SVWwTVKjiPcgbIJLlPfuOog83/T4S2/1Xs7hyccnqM=' 'sha256-hmKXphfgepIILFUOYmfar5rnl7ACuM1Sjb1Q/HYSwVg=' 'sha256-ZEHfVl1QD1z5QAMu4DVqQ5qXza4tXs9Vuc1ULR818HM=' 'sha256-eFNwk/OYihyG1rcxohcjNyDAEp3RcE9HKOPXNRT/T9w=' 'sha256-XEles3A0ec/Z95vJldtocQg41OmubW7oUh1uepXaDp8='; style-src-elem 'sha256-beNrbl4dOyWLi9/9/TjAqf96COXL/Nc1fWSGdmEcDu4=' 'sha256-61r7MNyRbMlC8LxTkhtYKPYgUl8oUyl1EXNk/8FoHII='; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Укулеле: вчуся грати</title>
 <meta name="description" content="Уроки гри на укулеле, які слухають і підказують. Є тюнер, акорди й пісні.">
 <meta name="theme-color" content="#fdf1e3">
@@ -217,6 +217,7 @@ select{font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--
 .tn .say{min-height:40px;margin:0;padding:4px 18px;border-radius:0;background:none;box-shadow:none;justify-content:center;text-align:center;font-size:21px;line-height:1.25;font-weight:750;color:var(--ink)}
 .tn .say.good{color:var(--good)}.tn .say.bad{font-size:16px;font-weight:600;color:#ffbd98}
 .tn .say.up::before,.tn .say.down::before,.tn .say.good::before{content:"↑";margin-right:8px}.tn .say.down::before{content:"↓"}.tn .say.good::before{content:"✓"}
+.tn-tip{flex:none;min-height:38px;margin:0 auto;padding:0 18px;max-width:560px;text-align:center;font-size:15px;line-height:19px;font-weight:600;color:var(--soft)}
 .tn-axis{display:grid;grid-template-columns:1fr auto 1fr;padding:8px 18px 4px;font-size:14px;font-weight:600;color:var(--soft)}.tn-axis span:last-child{text-align:right}
 .tn-scope{flex:1;min-height:0;position:relative}.tn-scope canvas{position:absolute;inset:0;width:100%;height:100%}
 .tn-head{position:relative;flex:none;align-self:center;height:min(31vh,250px,66vw);aspect-ratio:340/252}
@@ -224,6 +225,7 @@ select{font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--
 .sb{position:absolute;color:#1b0f06;transform:translate(-50%,-50%);width:58px;height:58px;padding:0;border-radius:50%;background:var(--c);border:3px solid #fff6e9;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
 .sb b{font-size:16px;font-weight:750}.sb small{font-size:13px;font-weight:650}
 .sb.on{box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 45%,transparent)}
+.sb.pin{outline:3px dashed #fff6e9;outline-offset:4px}
 .sb.ok::after{content:"✓";position:absolute;right:-7px;top:-7px;width:23px;height:23px;border-radius:50%;background:var(--good);color:var(--bg);font-size:15px;font-weight:800;line-height:23px;border:0}
 @media (max-height:700px){.sb{width:53px;height:53px}.sb b{font-size:15px}.sb.ok::after{right:-11px;top:-10px}}
 .mark{display:none}.mark.up,.mark.down,.mark.ok{display:inline}.mark circle{fill:var(--ink)}.mark.ok circle{fill:var(--good)}
@@ -759,8 +761,9 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     constructor(sr, opts = {}) {
       this.sr = sr;
       this.a4 = opts.a4 || 440;
-      this.threshold = opts.threshold || 0.008;
+      this.threshold = this.top = opts.threshold || 0.008;
       this.tuner = !!opts.tuner;   // тюнеру потрібна лише висота, зате якнайшвидше
+      this.floor = this.top / 6;   // шум кімнати. У тиші тюнер чує й слабкий щипок: справжні мікрофони часто дуже тихі
       this.N = 16384;
       this.ear = this.tuner ? null : new Ear(sr, this.a4, opts.lowG);
       this.buf = new Float32Array(this.N);
@@ -790,7 +793,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
     }
     /* Дві струни разом (До й Соль) повторюються зі спільним періодом, і визначник чує низьку ноту, якої ніхто не грав: її основного тону
        в звуці майже немає. Повертає справжні ноти, гучніша перша, або null, якщо нота одна */
-    voices(f) {
+    voices(f, faint = 0.3) {
       const m = toMidi(f, this.a4);
       if (m > 59.5) return null;   // спільний період майже завжди нижчий за найнижчу струну
       const W = 2048, o = this.N - W, K = [1, 2, 3, 4, 5, 6], h = K.map(k => {
@@ -800,7 +803,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
       });
       const top = Math.max(...h);
       // нижче за низьку Соль нот не буває. Трохи вище бувають, тож там не має бути ні основного тону, ні пʼятої гармоніки (квінта: 2 і 3)
-      if (h[0] > top * (m < 53.5 ? 0.3 : 0.05) || (m >= 53.5 && h[4] > top * 0.05)) return null;
+      if (h[0] > top * (m < 53.5 ? faint : 0.05) || (m >= 53.5 && h[4] > top * 0.05)) return null;
       const strong = K.filter(k => k > 1 && h[k - 1] > top * 0.2);
       return strong.filter(k => !strong.some(q => q < k && k % q === 0)).sort((a, b) => h[b - 1] - h[a - 1])
         .map(k => ({ midi: toMidi(f * k, this.a4), freq: f * k, jump: () => this.jump(f * k) }));
@@ -848,6 +851,10 @@ nav button:not([aria-current]):hover{background:var(--chip)}
       }
       this.count += L;
       this.level = rms(block);
+      if (this.tuner && this.level > 0) {
+        this.floor = this.level < this.floor ? this.floor + (this.level - this.floor) * 0.2 : Math.min(this.floor * (1 + 0.15 * L / sr), this.level);
+        this.threshold = Math.max(this.top * 0.2, Math.min(this.top, this.floor * 5));
+      }
       // у тюнері стежимо за струною, доки вона зовсім не стихне
       const ringing = this.tuner && this.count - this.heard < sr * 0.3;
       if (this.level > this.threshold * (ringing ? 0.12 : 0.5)) {
@@ -862,7 +869,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
         if (p && p.clarity > 0.86) this.heard = this.count;
         if (p) {
           const e = { type: 'pitch', midi: toMidi(p.freq, this.a4), freq: p.freq, clarity: p.clarity, t, jump: () => this.jump(p.freq) };
-          const voices = this.tuner || p.clarity < 0.87 ? null : this.voices(p.freq);
+          const voices = p.clarity < (this.tuner ? 0.86 : 0.87) ? null : this.voices(p.freq, this.tuner ? 0.1 : 0.3);
           ev.push(voices ? Object.assign(e, voices[0], { voices }) : e);
         }
       }
@@ -885,20 +892,31 @@ nav button:not([aria-current]):hover{background:var(--chip)}
      Перша оцінка приймається одразу, а поодинокі стрибки (зокрема на октаву) відкидаються. */
   class Tuner {
     constructor(open) {
-      this.open = open; this.ok = [false, false, false, false];
+      this.open = open; this.ok = [false, false, false, false]; this.was = [null, null, null, null];   // was: де струна стояла, коли стала готовою
       this.target = -1; this.pin = -1; this.pinUntil = 0; this.midi = null; this.cents = 0; this.near = false;
       this.at = -1e9; this.fresh = true; this.alt = null; this.altN = 0; this.good = 0; this.off = 0; this.plucks = 0;
+      this.sure = false; this.steady = 0; this.struck = -1e9; this.turn();
     }
     get done() { return this.ok.every(Boolean); }
-    /* Натиснута кнопка: далі чекаємо саме цю струну, навіть якщо вона ближча до сусідньої ноти */
-    prefer(s, now) { this.pin = s; this.pinUntil = now + 15000; }
-    pick(m) {
-      const far = i => Math.abs(m - this.open[i]);
+    turn() { this.best = this.worst = null; this.away = false; this.held = null; this.same = 0; }
+    get stuck() { return this.same >= 4; }
+    /* Натиснута кнопка: далі чекаємо саме цю струну, хоч би як далеко вона була */
+    prefer(s, now) { this.pin = s; this.pinUntil = now + 15000; this.turn(); }
+    pick(m, start, gap) {
+      const far = i => Math.abs(m - this.open[i]), t = this.target;
       let b = 0;
       for (let i = 1; i < 4; i++) if (far(i) < far(b)) b = i;
-      if (this.pin >= 0 && this.pin !== b && far(this.pin) < 3.5 && far(b) > 0.3) return this.pin;
-      if (this.target >= 0 && far(this.target) < far(b) + 0.2) return this.target;
-      return b;
+      // та сама нота ще звучить, лише пливе за кілком, або новий щипок почався там, де скінчився попередній
+      const same = t >= 0 && far(t) < 7 && (!start || (gap < 4000 && Math.abs(m - this.midi) < (this.ok[t] ? 0.35 : 0.5)));
+      const known = i => this.ok[i] && m - this.was[i] < 0.35 && m - this.was[i] > -0.6;   // готова струна могла трохи послабшати
+      if (this.pin >= 0) { if (far(this.pin) < 6.5 && !(start && t !== this.pin && known(b) && Math.abs(m - this.was[b]) < 0.12)) return this.pin; }
+      else if (same) return t;
+      if (this.ok[b] && !known(b)) {   // ця струна вже готова й так далеко не втекла б: отже, звучить якась із ненастроєних
+        let n = -1;
+        for (let i = 0; i < 4; i++) if (!this.ok[i] && far(i) < 6.5 && (n < 0 || far(i) < far(n))) n = i;
+        if (n >= 0) return n;
+      }
+      return t >= 0 && far(t) < far(b) + 0.2 ? t : b;
     }
     /* Повертає true, якщо є нова висота. this.ready: струна, яка щойно стала готовою, або -1 */
     feed(evs, now) {
@@ -906,7 +924,7 @@ nav button:not([aria-current]):hover{background:var(--chip)}
       this.ready = -1;
       if (now > this.pinUntil) this.pin = -1;
       for (const e of evs) {
-        if (e.type === 'onset') { this.fresh = true; this.alt = null; this.good = 0; this.plucks++; continue; }
+        if (e.type === 'onset') { this.fresh = true; this.alt = null; this.good = 0; this.plucks++; this.struck = now; this.counted = false; continue; }
         if (e.type !== 'pitch' || e.clarity < 0.86) continue;
         const m = e.midi, start = this.fresh || this.midi === null || now - this.at > 300;
         const jump = start ? 0 : Math.abs(m - this.midi);
@@ -917,19 +935,36 @@ nav button:not([aria-current]):hover{background:var(--chip)}
           this.alt = m;
           if (this.altN < need) continue;
         }
+        const s = this.pick(m, start || need > 1, now - this.at);
+        this.steady = !start && jump < 0.25 ? this.steady + 1 : 0;   // у розмові висота весь час стрибає
         this.midi = start || need > 1 ? m : this.midi + (m - this.midi) * 0.45;
         this.alt = null; this.fresh = false; this.at = now; got = true;
-        const s = this.pick(this.midi);
-        if (s !== this.target) { this.target = s; this.good = this.off = 0; this.near = false; }
+        if (s !== this.target) { this.target = s; this.good = this.off = 0; this.near = this.sure = false; this.turn(); }
+        if (s === this.pin) { this.sure = true; this.pinUntil = Math.max(this.pinUntil, now + 15000); }
         this.cents = (this.midi - this.open[s]) * 100;
         const c = Math.abs(this.cents);
+        if (c < 50) this.sure = true;
         this.near = c <= (this.near ? 8 : 6);
         this.good = c <= 6 ? this.good + 1 : 0;
         this.off = c > 15 ? this.off + 1 : 0;
         if (this.good >= 10 && !this.ok[s]) { this.ok[s] = true; this.ready = s; if (this.pin === s) this.pin = -1; }
+        if (this.ok[s] && c <= 15) this.was[s] = this.midi;
         if (this.off >= 12) this.ok[s] = false;
+        if (now - this.struck > 280 && this.steady > 4) this.follow();
       }
       return got;
+    }
+    /* Чи наближається струна до потрібної висоти, коли крутять кілок. Початок щипка завжди трохи вищий, тож його не рахуємо */
+    follow() {
+      const c = this.cents, a = Math.abs(c);
+      if (a <= 15) { this.turn(); return; }
+      if (this.best !== null && Math.sign(c) !== Math.sign(this.best)) this.turn();
+      if (this.best === null || a < Math.abs(this.best)) this.best = c;
+      if (a - Math.abs(this.best) > 30) { this.worst = Math.max(this.worst || 0, a); this.away = true; }
+      if (this.away && a < this.worst - 12) { this.away = false; this.worst = null; this.best = c; }
+      if (this.counted) return;   // раз на щипок: чи змінилося щось від попередніх
+      this.counted = true;
+      if (this.held !== null && Math.abs(c - this.held) < 6) this.same++; else { this.same = 0; this.held = c; }
     }
   }
 
@@ -2497,18 +2532,21 @@ document.querySelector('.defs defs').insertAdjacentHTML('beforeend', `
 
   function tuner(o) {
     const L = !!(o && o.step), T = new Engine.Tuner(open()), names = Engine.STRINGS;
-    let level = 0, plucks = 0, heard = 0, advise = false, ready = -1, demo = -1, demoTill = 0, failed = false, small = false, raf = 0, text = '', dom = '', bent = -1, said = '', saidAt = -1e9;
+    let level = 0, plucks = 0, heard = 0, held = false, advise = false, ready = -1, demo = -1, demoTill = 0, failed = false, small = false, far = false, asked = false, tip = '', raf = 0, text = '', dom = '', bent = -1, said = '', saidAt = -1e9;
     const my = screen(`<section class="tn">${L ? topBar(o.step.title, voiceBtn()) : `<div class="tn-top"><h1>Тюнер</h1>${voiceBtn()}</div>`}
       <div class="panel dark"><div class="tnote" id="tnote" aria-hidden="true"><b>♪</b>&nbsp;</div>
       <div class="tn-axis" aria-hidden="true"><span>♭ низько</span><span>точно</span><span>високо ♯</span></div>
       <div class="tn-scope"><canvas aria-hidden="true"></canvas></div>
       <div class="say" id="say" role="status">${L ? o.step.text : 'Зіграй одну струну'}</div>
+      <p class="tn-tip" id="tip"></p>
       <div class="tn-head" role="group" aria-label="Струни: натисни, щоб почути зразок">${headSvg()}</div></div>
       ${L ? arrowBar(o.pos) : ''}</section>`, { bar: !L, onBack: L ? o.exit : null, full: true, arrows: L ? o : null });
     const sc = scope($('canvas', view)), calm = matchMedia('(prefers-reduced-motion:reduce)');
     const all = q => [...view.querySelectorAll(q)].sort((a, b) => Object.values(a.dataset)[0] - Object.values(b.dataset)[0]);
     const btns = all('.sb'), marks = all('.mark'), wires = all('.str');
     cleanup = () => { cancelAnimationFrame(raf); sc.stop(); };
+    const born = performance.now(), setTip = t => { if (t !== tip) { tip = t; $('#tip').textContent = t; } };
+    setTip('Натисни на струну, щоб почути, як вона має звучати.');
     const talk = (t, now) => { said = t; saidAt = now; Voice.say(t); };
     const next = () => names.filter((_, i) => !T.ok[i])[0];
 
@@ -2518,8 +2556,8 @@ document.querySelector('.defs defs').insertAdjacentHTML('beforeend', `
       const now = performance.now();
       if (!T.feed(evs, now)) return;
       const start = T.plucks !== plucks;
-      if (start) { plucks = T.plucks; heard = 0; }
-      heard++; demo = -1; advise = heard > 6 && !T.near && !(T.ok[T.target] && Math.abs(T.cents) <= 15);
+      if (start) { plucks = T.plucks; heard = 0; held = false; }
+      heard++; demo = -1; if (T.steady >= 8) held = true; advise = heard > 6 && held && !T.near && !(T.ok[T.target] && Math.abs(T.cents) <= 15);
       if (T.ready >= 0) { ready = T.ready; o?.mark?.(); }
       sc.add(now, T.cents, T.near, start);
     }, { ...micOpts(), tuner: true }).catch(e => { if (my === session) { failed = true; micError(e); } });
@@ -2539,32 +2577,39 @@ document.querySelector('.defs defs').insertAdjacentHTML('beforeend', `
       }
 
       const on = demo >= 0 ? demo : shown ? s : -1, dir = shown && !good ? (c < 0 ? 'up' : 'down') : '';
-      const key = [on, dir, sound, T.ok].join();
+      const pin = T.pin, key = [on, dir, sound, pin, T.ok].join();
       if (key !== dom) {
         dom = key;
         $('#tnote').innerHTML = on < 0 ? '<b>♪</b>&nbsp;' : `<b>${LETTER[on]}${on || !S.settings.lowG ? 4 : 3}</b>Струна ${names[on]}`;
         for (let i = 0; i < 4; i++) {
           const kind = i === on && dir ? dir : T.ok[i] ? 'ok' : '', cls = (i === on ? ' on' : '') + (kind ? ' ' + kind : '');
-          btns[i].className = 'sb' + cls; marks[i].setAttribute('class', 'mark' + cls);
+          btns[i].className = 'sb' + cls + (i === pin ? ' pin' : ''); marks[i].setAttribute('class', 'mark' + cls);
           wires[i].setAttribute('class', 'str' + (i === on ? ' on' : '') + (T.ok[i] ? ' ok' : '')); wires[i].style.stroke = i === on || T.ok[i] ? (T.ok[i] || (i === on && good && shown) ? 'var(--good)' : col(i)) : '';
           btns[i].setAttribute('aria-label', `${names[i]}, ${LETTER[i]}${T.ok[i] ? ', готова' : ''}`);
         }
       }
 
       if (s >= 0 && demo < 0 && !failed) {
-        const a = Math.abs(c); small = a < (small ? 30 : 22);
+        const a = Math.abs(c); small = a < (small ? 30 : 22); far = a > (far ? 110 : 130);
         let t, kind = 'good';
         if (T.done && good) t = 'Усе налаштовано. Грай!';
         else if (good) t = T.ok[s] ? `${names[s]} готова${next() ? `. Далі: ${next()}` : ''}` : `${names[s]}: точно`;
-        else { kind = c < 0 ? 'up' : 'down'; const verb = c < 0 ? 'підтягни' : 'ослаб'; t = `${names[s]}: ${small ? 'ще трохи ' : ''}${verb}`; }
+        else { kind = c < 0 ? 'up' : 'down'; const verb = c < 0 ? 'підтягни' : 'ослаб'; t = `${names[s]}: ${small ? 'ще трохи ' : ''}${verb}${far ? ', ще далеко' : ''}`; }
         if (t !== text) { text = t; setSay(t, kind); }
-      }
+        setTip(T.done && good ? 'Струни ще трохи тягнуться. Зіграй кожну ще раз і перевір.' : good ? ''
+          : T.away ? 'Стає далі від потрібного. Крути кілок в інший бік.'
+          : c > 150 ? 'Струну перетягнуто, вона може луснути. Ослаб її.'
+          : !T.sure && a > 80 ? `Це точно ${names[s]}? Якщо ні, натисни на свою струну.`
+          : T.stuck ? 'Звук не змінюється. Чи той кілок ти крутиш?'
+          : s === T.pin ? `Чекаю саме на струну ${names[s]}.` : '');
+      } else if (demo < 0 && !failed && now - born > 9000) setTip(Mic.listener?.floor > 0.004 ? 'Тут шумно. Грай ближче до мікрофона.' : 'Ще не чую струн. Грай ближче до мікрофона.');
 
       // голос: лише коли струна стала готовою або вже стихла, щоб не заглушати мікрофон під час настроювання
       if (ready >= 0) { const r = ready; ready = -1; advise = false; if (T.done && L) light(); talk(T.done ? 'Усе налаштовано' : `${names[r]} готова`, now); }
       else if (advise && quiet > 500) {
         advise = false;
-        const t = c < 0 ? 'Підтягни' : 'Ослаб';
+        const ask = !T.sure && c < -80 && !asked, t = T.away ? 'Крути в інший бік.' : ask ? 'Якщо це інша струна, натисни на неї.' : c < 0 ? 'Підтягни' : 'Ослаб';
+        if (ask && !T.away) asked = true;
         if (t !== said || now - saidAt > 5000) talk(t, now);
       }
     }
@@ -2576,7 +2621,7 @@ document.querySelector('.defs defs').insertAdjacentHTML('beforeend', `
         const s = +b.dataset.s, now = performance.now();
         unlockAudio(); Voice.stop(); Sound.stop(); Sound.note(open()[s], 0.03, 1.5, S.settings.a4);
         T.prefer(s, now); demo = s; demoTill = now + 1500; advise = false; text = '';
-        if (!failed) setSay(`Так звучить ${names[s]}. Повтори`);
+        if (!failed) { setSay(`Так звучить ${names[s]}. Повтори`); setTip(`Чекаю саме на струну ${names[s]}.`); }
       } else if (b.dataset.a === 'voice') {
         const v = S.settings.voice = !S.settings.voice;
         if (!v) Voice.stop();
